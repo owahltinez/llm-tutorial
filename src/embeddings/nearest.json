@@ -1,0 +1,342 @@
+{
+  "Monday": [
+    {
+      "piece": "Monday",
+      "score": 0.7747
+    },
+    {
+      "piece": "ĠTuesday",
+      "score": 0.7089
+    },
+    {
+      "piece": "ĠWednesday",
+      "score": 0.6421
+    },
+    {
+      "piece": "ĠThursday",
+      "score": 0.6295
+    },
+    {
+      "piece": "ĠFriday",
+      "score": 0.5878
+    },
+    {
+      "piece": "ĠSunday",
+      "score": 0.557
+    },
+    {
+      "piece": "ĠSaturday",
+      "score": 0.543
+    },
+    {
+      "piece": "Tuesday",
+      "score": 0.5311
+    }
+  ],
+  "seven": [
+    {
+      "piece": "Ġeight",
+      "score": 0.7298
+    },
+    {
+      "piece": "Ġsix",
+      "score": 0.7258
+    },
+    {
+      "piece": "Ġnine",
+      "score": 0.7253
+    },
+    {
+      "piece": "Ġfive",
+      "score": 0.7154
+    },
+    {
+      "piece": "Ġsieben",
+      "score": 0.6603
+    },
+    {
+      "piece": "ĠSeven",
+      "score": 0.6401
+    },
+    {
+      "piece": "ä¸ĥ",
+      "score": 0.6366
+    },
+    {
+      "piece": "-seven",
+      "score": 0.5838
+    }
+  ],
+  "king": [
+    {
+      "piece": "ĠKing",
+      "score": 0.7531
+    },
+    {
+      "piece": "King",
+      "score": 0.6826
+    },
+    {
+      "piece": "Ġkings",
+      "score": 0.6157
+    },
+    {
+      "piece": "Ġqueen",
+      "score": 0.5207
+    },
+    {
+      "piece": "king",
+      "score": 0.5084
+    },
+    {
+      "piece": "Ġrey",
+      "score": 0.4767
+    },
+    {
+      "piece": "ĠKÃ¶nig",
+      "score": 0.4689
+    },
+    {
+      "piece": "ĠÐºÐ¾ÑĢÐ¾Ð»ÑĮ",
+      "score": 0.46
+    }
+  ],
+  "water": [
+    {
+      "piece": "ĠWater",
+      "score": 0.7932
+    },
+    {
+      "piece": "æ°´",
+      "score": 0.7259
+    },
+    {
+      "piece": "Water",
+      "score": 0.7192
+    },
+    {
+      "piece": "water",
+      "score": 0.6729
+    },
+    {
+      "piece": "-water",
+      "score": 0.6607
+    },
+    {
+      "piece": "Ġæ°´",
+      "score": 0.6484
+    },
+    {
+      "piece": "ĠWasser",
+      "score": 0.586
+    },
+    {
+      "piece": "ĠÐ²Ð¾Ð´",
+      "score": 0.5684
+    }
+  ],
+  "football": [
+    {
+      "piece": "ĠFootball",
+      "score": 0.73
+    },
+    {
+      "piece": "Ġsoccer",
+      "score": 0.5496
+    },
+    {
+      "piece": "ĠfÃºtbol",
+      "score": 0.5484
+    },
+    {
+      "piece": "Ġfootballer",
+      "score": 0.5443
+    },
+    {
+      "piece": "ĠFuÃŁball",
+      "score": 0.5434
+    },
+    {
+      "piece": "Ġfutebol",
+      "score": 0.5225
+    },
+    {
+      "piece": "Ġbasketball",
+      "score": 0.5148
+    },
+    {
+      "piece": "Ġbaseball",
+      "score": 0.4975
+    }
+  ],
+  "funny": [
+    {
+      "piece": "Ġhumorous",
+      "score": 0.5
+    },
+    {
+      "piece": "fun",
+      "score": 0.3892
+    },
+    {
+      "piece": "ĠdrÃ´le",
+      "score": 0.389
+    },
+    {
+      "piece": "Fun",
+      "score": 0.3873
+    },
+    {
+      "piece": "Ġweird",
+      "score": 0.38
+    },
+    {
+      "piece": "ĠFun",
+      "score": 0.3755
+    },
+    {
+      "piece": "Ġsilly",
+      "score": 0.368
+    },
+    {
+      "piece": "Ġfunk",
+      "score": 0.3479
+    }
+  ],
+  "banana": [
+    {
+      "piece": "Ban",
+      "score": 0.6077
+    },
+    {
+      "piece": "ĠBan",
+      "score": 0.5999
+    },
+    {
+      "piece": "Ġban",
+      "score": 0.5718
+    },
+    {
+      "piece": "-ban",
+      "score": 0.5502
+    },
+    {
+      "piece": "ban",
+      "score": 0.5247
+    },
+    {
+      "piece": "ĠÐ±Ð°Ð½",
+      "score": 0.4143
+    },
+    {
+      "piece": "Ġbanquet",
+      "score": 0.3985
+    },
+    {
+      "piece": "ĠÐĳÐ°Ð½",
+      "score": 0.3855
+    }
+  ],
+  "cheese": [
+    {
+      "piece": "Che",
+      "score": 0.4861
+    },
+    {
+      "piece": "ĠChe",
+      "score": 0.4678
+    },
+    {
+      "piece": "-che",
+      "score": 0.4595
+    },
+    {
+      "piece": "Ġche",
+      "score": 0.414
+    },
+    {
+      "piece": "Ġchess",
+      "score": 0.3913
+    },
+    {
+      "piece": "Ġcheating",
+      "score": 0.3813
+    },
+    {
+      "piece": "Ġchemo",
+      "score": 0.3781
+    },
+    {
+      "piece": "Ġchewing",
+      "score": 0.375
+    }
+  ],
+  "potato": [
+    {
+      "piece": "Ġpotatoes",
+      "score": 0.7079
+    },
+    {
+      "piece": "Pot",
+      "score": 0.5632
+    },
+    {
+      "piece": "ĠPot",
+      "score": 0.5578
+    },
+    {
+      "piece": "pot",
+      "score": 0.5019
+    },
+    {
+      "piece": "ĠPotter",
+      "score": 0.4791
+    },
+    {
+      "piece": "Ġpotassium",
+      "score": 0.4764
+    },
+    {
+      "piece": "Ġpot",
+      "score": 0.4697
+    },
+    {
+      "piece": "Ġpottery",
+      "score": 0.457
+    }
+  ],
+  "mine": [
+    {
+      "piece": "ĠMine",
+      "score": 0.7702
+    },
+    {
+      "piece": "Mine",
+      "score": 0.7101
+    },
+    {
+      "piece": "mine",
+      "score": 0.663
+    },
+    {
+      "piece": "Ġmines",
+      "score": 0.647
+    },
+    {
+      "piece": "Ġours",
+      "score": 0.5024
+    },
+    {
+      "piece": "Ġyours",
+      "score": 0.493
+    },
+    {
+      "piece": "Ġmining",
+      "score": 0.4827
+    },
+    {
+      "piece": "Ġmina",
+      "score": 0.442
+    }
+  ]
+}

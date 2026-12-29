@@ -1,3 +1,236 @@
+<template is="word-picker">
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="word in words"
+      :on:click="picked[group] = word"
+      :attr:aria-pressed="picked[group] === word"
+      class="rounded-lg border-2 border-token px-4 py-2 aria-pressed:bg-token"
+    >
+      {{ word }}
+    </button>
+  </div>
+</template>
+
+<template is="nearest-rows">
+  <ol class="rounded-xl bg-panel p-4 flex flex-col gap-1 text-base">
+    <li :for="neighbor in nearest(word, count)" class="flex items-center gap-3">
+      <span class="w-32 shrink-0 font-mono">{{ visible(neighbor.piece) }}</span>
+      <span class="flex-1" aria-hidden="true">
+        <span
+          class="block h-2 rounded bg-accent"
+          :attr:style="'width: ' + neighbor.score * 100 + '%'"
+        ></span>
+      </span>
+      <span>{{ decimal(neighbor.score) }}</span>
+    </li>
+  </ol>
+</template>
+
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">The numbers say nothing</h1>
+  <p>
+    A token's number is its place in a list. Here is “cat” with the tokens
+    around it:
+  </p>
+  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-2 font-mono">
+    <li
+      :for="token in around"
+      class="flex gap-4"
+      :class="token.piece === 'Ġcat' ? 'text-accent font-bold' : ''"
+    >
+      <span class="w-20 shrink-0">{{ number(token.id) }}</span>
+      <span>{{ visible(token.piece) }}</span>
+    </li>
+  </ul>
+  <p>
+    The neighbors have nothing to do with cats. So where does the model keep
+    what it knows about a word?
+  </p>
+  <p class="text-base text-soft">
+    This chapter uses a smaller Mistral model, Ministral 3 3B. It has its own
+    list, so the numbers differ from the last chapter.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Each number picks a row</h1>
+  <p>
+    The model has a big table with one row per token. Row 7,990 belongs to
+    “cat”.
+  </p>
+  <table class="w-full rounded-xl bg-panel font-mono text-sm text-right">
+    <tbody>
+      <tr
+        :for="token in around"
+        :class="token.piece === 'Ġcat' ? 'text-accent font-bold' : ''"
+      >
+        <th scope="row" class="p-2 text-left">{{ number(token.id) }}</th>
+        <td :for="value in token.start" class="p-2">{{ value.toFixed(3) }}</td>
+        <td class="p-2">…</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Each row goes on for 3,072 numbers. From here on, the model works with
+    those, not with “cat” or 7,990.
+  </p>
+  <p>A token's row is called its <b>embedding</b>.</p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Similar words, similar rows</h1>
+  <p>
+    “cat”, “Cat” and “CAT” have different numbers. But look at their rows.
+    Compare “cat” with:
+  </p>
+  <word-picker
+    :data="{ group: 'compared', words: ['Cat', 'CAT', 'dog', 'Monday'] }"
+  ></word-picker>
+  <div class="rounded-xl bg-panel p-4 flex flex-col items-center gap-2">
+    <svg
+      viewBox="-130 -130 260 260"
+      role="img"
+      aria-label="Scatter plot of the two rows"
+      width="220"
+    >
+      <path
+        d="M-130 0H130M0 -130V130"
+        stroke="currentColor"
+        class="text-soft"
+      ></path>
+      <path
+        :attr:d="dots(picked.compared)"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        class="text-accent"
+      ></path>
+    </svg>
+    <p aria-live="polite">
+      Similarity: <b>{{ decimal(score(picked.compared)) }}</b>
+    </p>
+  </div>
+  <p class="text-base">
+    Each dot is one of the 3,072 places in a row, placed by its number for “cat”
+    (across) and for “{{ picked.compared }}” (up). When two rows are alike, the
+    dots form a diagonal. Two identical rows score 1, unrelated ones about 0.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Who is nearby?</h1>
+  <p>Pick a word to see the most similar rows in the whole table.</p>
+  <word-picker
+    :data="{ group: 'related', words: ['Monday', 'seven', 'king', 'water', 'football', 'funny'] }"
+  ></word-picker>
+  <nearest-rows
+    :data="{ word: $computed(() => picked.related), count: 8 }"
+  ></nearest-rows>
+  <p>
+    Related words show up, and so does the same word in other languages. Two
+    random tokens usually score about 0.1.
+  </p>
+  <p class="text-base text-soft">
+    To stay small, this page includes only the rows these lists need. They were
+    picked by checking all 131,072.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Nobody wrote this table</h1>
+  <p>
+    It starts out as random numbers. Then the model practices guessing the next
+    token, and after each round of guesses the rows are nudged to make the
+    guesses better.
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3">
+    <p>The shop is closed on <b class="text-accent">Monday</b>.</p>
+    <p>The shop is closed on <b class="text-accent">Tuesday</b>.</p>
+  </div>
+  <p>
+    “Monday” and “Tuesday” fit into the same sentences. So they get similar
+    nudges, and end up with similar rows.
+  </p>
+  <p class="text-base text-soft">
+    A later chapter shows how the nudging works.
+  </p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Some neighbors are odd</h1>
+  <p>You might expect other foods here. Instead:</p>
+  <word-picker
+    :data="{ group: 'split', words: ['banana', 'cheese', 'potato'] }"
+  ></word-picker>
+  <nearest-rows
+    :data="{ word: $computed(() => picked.split), count: 5 }"
+  ></nearest-rows>
+  <p>
+    A likely reason: the word isn't on the list with a capital letter, so it
+    gets split.
+  </p>
+  <div class="flex flex-wrap gap-2">
+    <span
+      :for="piece in pieces(picked.split)"
+      class="rounded-lg bg-token px-3 py-2 font-mono"
+      >{{ visible(piece) }}</span
+    >
+  </div>
+  <p>
+    So the first piece fits into the same sentences as the whole word, and gets
+    similar nudges.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The row never changes</h1>
+  <p>The word “mine” means two different things here:</p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3">
+    <p>They worked in the <b class="text-accent">mine</b>.</p>
+    <p>That seat is <b class="text-accent">mine</b>.</p>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <p class="font-mono text-sm">
+      <b>{{ number(shared.id) }}</b>
+      <span :for="value in shared.start" class="ml-3"
+        >{{ value.toFixed(3) }}</span
+      >
+      …
+    </p>
+  </div>
+  <p>
+    But it is the same token, so it gets the same row. The table can't see the
+    rest of the sentence.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Two meanings, one row</h1>
+  <p>These are the rows most similar to “mine”:</p>
+  <nearest-rows :data="{ word: 'mine', count: 8 }"></nearest-rows>
+  <p>
+    “Ours” and “yours” are there, and so is “mining”. The row is a mix of both
+    meanings.
+  </p>
+  <p>To know which one is meant, the model has to look at the other words.</p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      A token's number picks one row from a big table. That row is its
+      embedding.
+    </li>
+    <li class="border-t border-token pt-4">
+      The rows are learned, and related words end up with similar rows.
+    </li>
+    <li class="border-t border-token pt-4">
+      A token gets the same row in every sentence.
+    </li>
+  </ul>
+  <p>
+    So how does a word take in the words around it? That is the next chapter:
+    attention.
+  </p>
 </section>
