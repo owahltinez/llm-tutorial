@@ -161,39 +161,6 @@
 </section>
 
 <section :show="shown === 8" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">What has improved</h1>
-  <p>
-    Gluing pairs is an old idea, and it is still how it's done, but the list has
-    changed. Tokens needed:
-  </p>
-  <table class="w-full rounded-xl bg-panel text-left">
-    <thead>
-      <tr class="text-base text-soft">
-        <th class="p-3 font-normal">Text</th>
-        <th class="p-3 font-normal">GPT-2, 2019</th>
-        <th class="p-3 font-normal">Mistral 5, 2026</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr :for="row in comparison">
-        <td class="p-3">
-          <span class="block text-base whitespace-pre-wrap"
-            >{{ row.text }}</span
-          >
-          <span class="block text-sm text-soft">{{ row.name }}</span>
-        </td>
-        <td class="p-3">{{ row.gpt2 }}</td>
-        <td class="p-3 font-bold text-accent">{{ row.mistral }}</td>
-      </tr>
-    </tbody>
-  </table>
-  <p>
-    Mistral's list is five times as long, and covers many languages and code.
-    Fewer tokens means less work for the same text.
-  </p>
-</section>
-
-<section :show="shown === 9" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">The model never sees letters</h1>
   <p>
     How many times does “r” appear in “strawberry”? Easy for you. But this is
@@ -206,7 +173,7 @@
   </p>
 </section>
 
-<section :show="shown === 10" class="flex flex-col gap-6">
+<section :show="shown === 9" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">What to remember</h1>
   <ul class="flex flex-col gap-4">
     <li class="border-t border-token pt-4">
