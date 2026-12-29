@@ -83,10 +83,26 @@ const state = {
 
 let $: typeof state = state;
 
+async function loadTokenizer() {
+  try {
+    const [json, config] = await Promise.all([
+      loadJson("tokenizer.json"),
+      loadJson("tokenizer_config.json"),
+    ]);
+    tokenizer = new Tokenizer(json, config);
+    ids = tokenizer.get_vocab();
+    $.ready = true;
+  } catch (error) {
+    console.error("tokenizer failed to load", { error });
+    $.failed = true;
+  }
+}
+
 initMancha({
   target: "body",
   css: ["utils"],
   state,
+  // The page stays hidden until this resolves, so the download starts after.
   callback: async (renderer) => {
     $ = renderer.$ as unknown as typeof state;
     await renderer.mount(document.body);
@@ -100,17 +116,5 @@ initMancha({
       const step = $.step + move;
       if (move && step >= 1 && step <= STEPS) $.goTo(step);
     });
-    try {
-      const [json, config] = await Promise.all([
-        loadJson("tokenizer.json"),
-        loadJson("tokenizer_config.json"),
-      ]);
-      tokenizer = new Tokenizer(json, config);
-      ids = tokenizer.get_vocab();
-      $.ready = true;
-    } catch (error) {
-      console.error("tokenizer failed to load", { error });
-      $.failed = true;
-    }
   },
-});
+}).then(loadTokenizer);

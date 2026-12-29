@@ -15,6 +15,7 @@
   <body class="bg-page text-ink font-sans">
     <template is="token-row">
       <div class="flex flex-wrap gap-2">
+        <p :show="!ready && !failed" class="text-soft">Loading…</p>
         <span
           :for="token in tokens(source, ready)"
           class="rounded-lg bg-token px-3 py-2 text-center"
@@ -133,7 +134,7 @@
             :attr:disabled="!ready || finished ? '' : null"
             class="rounded-lg border-2 border-ink px-5 py-3 font-bold"
           >
-            Glue the next pair
+            {{ ready || failed ? 'Glue the next pair' : 'Loading…' }}
           </button>
         </section>
 
