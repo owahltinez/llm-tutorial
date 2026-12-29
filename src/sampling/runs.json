@@ -1,0 +1,1556 @@
+{
+  "greedy": [
+    {
+      "word": " pizza",
+      "top": [
+        {
+          "word": " pizza",
+          "chance": 0.2899
+        },
+        {
+          "word": " ice",
+          "chance": 0.0608
+        },
+        {
+          "word": " chocolate",
+          "chance": 0.0536
+        }
+      ]
+    },
+    {
+      "word": ".",
+      "top": [
+        {
+          "word": ".",
+          "chance": 0.5155
+        },
+        {
+          "word": ",",
+          "chance": 0.1224
+        },
+        {
+          "word": "!",
+          "chance": 0.0791
+        }
+      ]
+    },
+    {
+      "word": " I",
+      "top": [
+        {
+          "word": " I",
+          "chance": 0.2874
+        },
+        {
+          "word": " It",
+          "chance": 0.0933
+        },
+        {
+          "word": " My",
+          "chance": 0.0774
+        }
+      ]
+    },
+    {
+      "word": " love",
+      "top": [
+        {
+          "word": " love",
+          "chance": 0.3059
+        },
+        {
+          "word": " like",
+          "chance": 0.1357
+        },
+        {
+          "word": " always",
+          "chance": 0.0343
+        }
+      ]
+    },
+    {
+      "word": " pizza",
+      "top": [
+        {
+          "word": " pizza",
+          "chance": 0.2104
+        },
+        {
+          "word": " it",
+          "chance": 0.1857
+        },
+        {
+          "word": " the",
+          "chance": 0.1638
+        }
+      ]
+    },
+    {
+      "word": ".",
+      "top": [
+        {
+          "word": ".",
+          "chance": 0.2218
+        },
+        {
+          "word": " so",
+          "chance": 0.1839
+        },
+        {
+          "word": " because",
+          "chance": 0.1727
+        }
+      ]
+    },
+    {
+      "word": " I",
+      "top": [
+        {
+          "word": " I",
+          "chance": 0.3777
+        },
+        {
+          "word": " It",
+          "chance": 0.0955
+        },
+        {
+          "word": " Pizza",
+          "chance": 0.0699
+        }
+      ]
+    },
+    {
+      "word": " love",
+      "top": [
+        {
+          "word": " love",
+          "chance": 0.191
+        },
+        {
+          "word": " like",
+          "chance": 0.1023
+        },
+        {
+          "word": " eat",
+          "chance": 0.0961
+        }
+      ]
+    },
+    {
+      "word": " pizza",
+      "top": [
+        {
+          "word": " pizza",
+          "chance": 0.4615
+        },
+        {
+          "word": " it",
+          "chance": 0.103
+        },
+        {
+          "word": " the",
+          "chance": 0.0665
+        }
+      ]
+    },
+    {
+      "word": " so",
+      "top": [
+        {
+          "word": " so",
+          "chance": 0.4505
+        },
+        {
+          "word": ".",
+          "chance": 0.1291
+        },
+        {
+          "word": " with",
+          "chance": 0.0394
+        }
+      ]
+    },
+    {
+      "word": " much",
+      "top": [
+        {
+          "word": " much",
+          "chance": 0.9771
+        },
+        {
+          "word": " very",
+          "chance": 0.0055
+        },
+        {
+          "word": "oo",
+          "chance": 0.0038
+        }
+      ]
+    },
+    {
+      "word": " that",
+      "top": [
+        {
+          "word": " that",
+          "chance": 0.6135
+        },
+        {
+          "word": ".",
+          "chance": 0.1551
+        },
+        {
+          "word": ",",
+          "chance": 0.0647
+        }
+      ]
+    },
+    {
+      "word": " I",
+      "top": [
+        {
+          "word": " I",
+          "chance": 0.7321
+        },
+        {
+          "word": " if",
+          "chance": 0.0413
+        },
+        {
+          "word": " it",
+          "chance": 0.0322
+        }
+      ]
+    },
+    {
+      "word": " eat",
+      "top": [
+        {
+          "word": " eat",
+          "chance": 0.1144
+        },
+        {
+          "word": " would",
+          "chance": 0.1074
+        },
+        {
+          "word": " can",
+          "chance": 0.0837
+        }
+      ]
+    },
+    {
+      "word": " pizza",
+      "top": [
+        {
+          "word": " pizza",
+          "chance": 0.575
+        },
+        {
+          "word": " it",
+          "chance": 0.3078
+        },
+        {
+          "word": " a",
+          "chance": 0.0305
+        }
+      ]
+    },
+    {
+      "word": " every",
+      "top": [
+        {
+          "word": " every",
+          "chance": 0.548
+        },
+        {
+          "word": " all",
+          "chance": 0.0952
+        },
+        {
+          "word": " almost",
+          "chance": 0.0655
+        }
+      ]
+    },
+    {
+      "word": " day",
+      "top": [
+        {
+          "word": " day",
+          "chance": 0.8317
+        },
+        {
+          "word": " single",
+          "chance": 0.0603
+        },
+        {
+          "word": " night",
+          "chance": 0.0343
+        }
+      ]
+    },
+    {
+      "word": ".",
+      "top": [
+        {
+          "word": ".",
+          "chance": 0.6362
+        },
+        {
+          "word": ".\n\n",
+          "chance": 0.142
+        },
+        {
+          "word": " for",
+          "chance": 0.0433
+        }
+      ]
+    },
+    {
+      "word": " I",
+      "top": [
+        {
+          "word": " I",
+          "chance": 0.3546
+        },
+        {
+          "word": " My",
+          "chance": 0.0791
+        },
+        {
+          "word": " Pizza",
+          "chance": 0.0544
+        }
+      ]
+    },
+    {
+      "word": " eat",
+      "top": [
+        {
+          "word": " eat",
+          "chance": 0.215
+        },
+        {
+          "word": " love",
+          "chance": 0.1674
+        },
+        {
+          "word": " like",
+          "chance": 0.0743
+        }
+      ]
+    },
+    {
+      "word": " pizza",
+      "top": [
+        {
+          "word": " pizza",
+          "chance": 0.7551
+        },
+        {
+          "word": " a",
+          "chance": 0.0582
+        },
+        {
+          "word": " it",
+          "chance": 0.0258
+        }
+      ]
+    },
+    {
+      "word": " for",
+      "top": [
+        {
+          "word": " for",
+          "chance": 0.3038
+        },
+        {
+          "word": " every",
+          "chance": 0.1348
+        },
+        {
+          "word": " at",
+          "chance": 0.0986
+        }
+      ]
+    },
+    {
+      "word": " breakfast",
+      "top": [
+        {
+          "word": " breakfast",
+          "chance": 0.844
+        },
+        {
+          "word": " lunch",
+          "chance": 0.089
+        },
+        {
+          "word": " dinner",
+          "chance": 0.0225
+        }
+      ]
+    },
+    {
+      "word": ",",
+      "top": [
+        {
+          "word": ",",
+          "chance": 0.8769
+        },
+        {
+          "word": ".",
+          "chance": 0.072
+        },
+        {
+          "word": " and",
+          "chance": 0.0151
+        }
+      ]
+    },
+    {
+      "word": " lunch",
+      "top": [
+        {
+          "word": " lunch",
+          "chance": 0.7002
+        },
+        {
+          "word": " for",
+          "chance": 0.1217
+        },
+        {
+          "word": " pizza",
+          "chance": 0.0948
+        }
+      ]
+    },
+    {
+      "word": ",",
+      "top": [
+        {
+          "word": ",",
+          "chance": 0.8332
+        },
+        {
+          "word": " and",
+          "chance": 0.1641
+        },
+        {
+          "word": " or",
+          "chance": 0.0007
+        }
+      ]
+    },
+    {
+      "word": " and",
+      "top": [
+        {
+          "word": " and",
+          "chance": 0.9021
+        },
+        {
+          "word": " dinner",
+          "chance": 0.0839
+        },
+        {
+          "word": " or",
+          "chance": 0.0047
+        }
+      ]
+    },
+    {
+      "word": " dinner",
+      "top": [
+        {
+          "word": " dinner",
+          "chance": 0.9768
+        },
+        {
+          "word": " supper",
+          "chance": 0.0075
+        },
+        {
+          "word": " for",
+          "chance": 0.0027
+        }
+      ]
+    },
+    {
+      "word": ".",
+      "top": [
+        {
+          "word": ".",
+          "chance": 0.7757
+        },
+        {
+          "word": ".\n\n",
+          "chance": 0.1348
+        },
+        {
+          "word": ".\n",
+          "chance": 0.0234
+        }
+      ]
+    },
+    {
+      "word": " I",
+      "top": [
+        {
+          "word": " I",
+          "chance": 0.6016
+        },
+        {
+          "word": " My",
+          "chance": 0.0718
+        },
+        {
+          "word": " Pizza",
+          "chance": 0.0718
+        }
+      ]
+    },
+    {
+      "word": " eat",
+      "top": [
+        {
+          "word": " eat",
+          "chance": 0.3788
+        },
+        {
+          "word": " also",
+          "chance": 0.1085
+        },
+        {
+          "word": " even",
+          "chance": 0.1085
+        }
+      ]
+    },
+    {
+      "word": " pizza",
+      "top": [
+        {
+          "word": " pizza",
+          "chance": 0.8715
+        },
+        {
+          "word": " so",
+          "chance": 0.0383
+        },
+        {
+          "word": " a",
+          "chance": 0.0141
+        }
+      ]
+    },
+    {
+      "word": " with",
+      "top": [
+        {
+          "word": " with",
+          "chance": 0.2574
+        },
+        {
+          "word": " for",
+          "chance": 0.2272
+        },
+        {
+          "word": " at",
+          "chance": 0.0785
+        }
+      ]
+    },
+    {
+      "word": " my",
+      "top": [
+        {
+          "word": " my",
+          "chance": 0.4259
+        },
+        {
+          "word": " friends",
+          "chance": 0.228
+        },
+        {
+          "word": " everything",
+          "chance": 0.0788
+        }
+      ]
+    },
+    {
+      "word": " friends",
+      "top": [
+        {
+          "word": " friends",
+          "chance": 0.6477
+        },
+        {
+          "word": " family",
+          "chance": 0.27
+        },
+        {
+          "word": " breakfast",
+          "chance": 0.0119
+        }
+      ]
+    },
+    {
+      "word": ",",
+      "top": [
+        {
+          "word": ",",
+          "chance": 0.388
+        },
+        {
+          "word": " and",
+          "chance": 0.388
+        },
+        {
+          "word": ".",
+          "chance": 0.1833
+        }
+      ]
+    },
+    {
+      "word": " family",
+      "top": [
+        {
+          "word": " family",
+          "chance": 0.3015
+        },
+        {
+          "word": " my",
+          "chance": 0.2348
+        },
+        {
+          "word": " with",
+          "chance": 0.1424
+        }
+      ]
+    },
+    {
+      "word": ",",
+      "top": [
+        {
+          "word": ",",
+          "chance": 0.9788
+        },
+        {
+          "word": " and",
+          "chance": 0.0123
+        },
+        {
+          "word": " members",
+          "chance": 0.0075
+        }
+      ]
+    },
+    {
+      "word": " and",
+      "top": [
+        {
+          "word": " and",
+          "chance": 0.9789
+        },
+        {
+          "word": " neighbors",
+          "chance": 0.0033
+        },
+        {
+          "word": " class",
+          "chance": 0.0027
+        }
+      ]
+    },
+    {
+      "word": " even",
+      "top": [
+        {
+          "word": " even",
+          "chance": 0.2733
+        },
+        {
+          "word": " neighbors",
+          "chance": 0.1213
+        },
+        {
+          "word": " strangers",
+          "chance": 0.0944
+        }
+      ]
+    },
+    {
+      "word": " my",
+      "top": [
+        {
+          "word": " my",
+          "chance": 0.4276
+        },
+        {
+          "word": " by",
+          "chance": 0.2289
+        },
+        {
+          "word": " strangers",
+          "chance": 0.1081
+        }
+      ]
+    },
+    {
+      "word": " pets",
+      "top": [
+        {
+          "word": " pets",
+          "chance": 0.3294
+        },
+        {
+          "word": " dog",
+          "chance": 0.1763
+        },
+        {
+          "word": " enemies",
+          "chance": 0.0944
+        }
+      ]
+    },
+    {
+      "word": ".",
+      "top": [
+        {
+          "word": ".",
+          "chance": 0.8076
+        },
+        {
+          "word": ".\n\n",
+          "chance": 0.0965
+        },
+        {
+          "word": "!",
+          "chance": 0.0585
+        }
+      ]
+    },
+    {
+      "word": " I",
+      "top": [
+        {
+          "word": " I",
+          "chance": 0.6823
+        },
+        {
+          "word": " Pizza",
+          "chance": 0.1955
+        },
+        {
+          "word": " My",
+          "chance": 0.016
+        }
+      ]
+    },
+    {
+      "word": " eat",
+      "top": [
+        {
+          "word": " eat",
+          "chance": 0.5223
+        },
+        {
+          "word": " love",
+          "chance": 0.1921
+        },
+        {
+          "word": " even",
+          "chance": 0.0707
+        }
+      ]
+    },
+    {
+      "word": " pizza",
+      "top": [
+        {
+          "word": " pizza",
+          "chance": 0.9335
+        },
+        {
+          "word": " so",
+          "chance": 0.0362
+        },
+        {
+          "word": " all",
+          "chance": 0.0056
+        }
+      ]
+    },
+    {
+      "word": " with",
+      "top": [
+        {
+          "word": " with",
+          "chance": 0.2249
+        },
+        {
+          "word": " because",
+          "chance": 0.1546
+        },
+        {
+          "word": " in",
+          "chance": 0.1062
+        }
+      ]
+    },
+    {
+      "word": " my",
+      "top": [
+        {
+          "word": " my",
+          "chance": 0.1984
+        },
+        {
+          "word": " everything",
+          "chance": 0.1864
+        },
+        {
+          "word": " everyone",
+          "chance": 0.0881
+        }
+      ]
+    },
+    {
+      "word": " friends",
+      "top": [
+        {
+          "word": " friends",
+          "chance": 0.278
+        },
+        {
+          "word": " favorite",
+          "chance": 0.1584
+        },
+        {
+          "word": " pets",
+          "chance": 0.0796
+        }
+      ]
+    },
+    {
+      "word": ",",
+      "top": [
+        {
+          "word": ",",
+          "chance": 0.7204
+        },
+        {
+          "word": " and",
+          "chance": 0.1105
+        },
+        {
+          "word": " because",
+          "chance": 0.067
+        }
+      ]
+    },
+    {
+      "word": " family",
+      "top": [
+        {
+          "word": " family",
+          "chance": 0.9707
+        },
+        {
+          "word": " and",
+          "chance": 0.0058
+        },
+        {
+          "word": " because",
+          "chance": 0.0054
+        }
+      ]
+    },
+    {
+      "word": ",",
+      "top": [
+        {
+          "word": ",",
+          "chance": 0.9913
+        },
+        {
+          "word": " and",
+          "chance": 0.0076
+        },
+        {
+          "word": ".",
+          "chance": 0.0002
+        }
+      ]
+    },
+    {
+      "word": " and",
+      "top": [
+        {
+          "word": " and",
+          "chance": 0.9926
+        },
+        {
+          "word": " pets",
+          "chance": 0.0028
+        },
+        {
+          "word": " even",
+          "chance": 0.0017
+        }
+      ]
+    },
+    {
+      "word": " even",
+      "top": [
+        {
+          "word": " even",
+          "chance": 0.9465
+        },
+        {
+          "word": " pets",
+          "chance": 0.0416
+        },
+        {
+          "word": " my",
+          "chance": 0.0072
+        }
+      ]
+    },
+    {
+      "word": " my",
+      "top": [
+        {
+          "word": " my",
+          "chance": 0.9878
+        },
+        {
+          "word": " with",
+          "chance": 0.0049
+        },
+        {
+          "word": " pets",
+          "chance": 0.0033
+        }
+      ]
+    },
+    {
+      "word": " pets",
+      "top": [
+        {
+          "word": " pets",
+          "chance": 0.9883
+        },
+        {
+          "word": " pet",
+          "chance": 0.003
+        },
+        {
+          "word": " dogs",
+          "chance": 0.0015
+        }
+      ]
+    },
+    {
+      "word": ".",
+      "top": [
+        {
+          "word": ".",
+          "chance": 0.667
+        },
+        {
+          "word": ".\n\n",
+          "chance": 0.2165
+        },
+        {
+          "word": " because",
+          "chance": 0.0312
+        }
+      ]
+    },
+    {
+      "word": " I",
+      "top": [
+        {
+          "word": " I",
+          "chance": 0.747
+        },
+        {
+          "word": " Pizza",
+          "chance": 0.0838
+        },
+        {
+          "word": " My",
+          "chance": 0.0212
+        }
+      ]
+    },
+    {
+      "word": " eat",
+      "top": [
+        {
+          "word": " eat",
+          "chance": 0.8009
+        },
+        {
+          "word": " love",
+          "chance": 0.0957
+        },
+        {
+          "word": " even",
+          "chance": 0.0188
+        }
+      ]
+    },
+    {
+      "word": " pizza",
+      "top": [
+        {
+          "word": " pizza",
+          "chance": 0.9776
+        },
+        {
+          "word": " so",
+          "chance": 0.0062
+        },
+        {
+          "word": " it",
+          "chance": 0.0051
+        }
+      ]
+    },
+    {
+      "word": " with",
+      "top": [
+        {
+          "word": " with",
+          "chance": 0.7922
+        },
+        {
+          "word": " because",
+          "chance": 0.0574
+        },
+        {
+          "word": " for",
+          "chance": 0.0289
+        }
+      ]
+    },
+    {
+      "word": " my",
+      "top": [
+        {
+          "word": " my",
+          "chance": 0.9341
+        },
+        {
+          "word": " everyone",
+          "chance": 0.0092
+        },
+        {
+          "word": " all",
+          "chance": 0.0071
+        }
+      ]
+    },
+    {
+      "word": " friends",
+      "top": [
+        {
+          "word": " friends",
+          "chance": 0.9447
+        },
+        {
+          "word": " family",
+          "chance": 0.0112
+        },
+        {
+          "word": " pets",
+          "chance": 0.0099
+        }
+      ]
+    },
+    {
+      "word": ",",
+      "top": [
+        {
+          "word": ",",
+          "chance": 0.9704
+        },
+        {
+          "word": " and",
+          "chance": 0.0122
+        },
+        {
+          "word": ".",
+          "chance": 0.0045
+        }
+      ]
+    },
+    {
+      "word": " family",
+      "top": [
+        {
+          "word": " family",
+          "chance": 0.9871
+        },
+        {
+          "word": " and",
+          "chance": 0.004
+        },
+        {
+          "word": " my",
+          "chance": 0.0024
+        }
+      ]
+    },
+    {
+      "word": ",",
+      "top": [
+        {
+          "word": ",",
+          "chance": 0.9935
+        },
+        {
+          "word": " and",
+          "chance": 0.0038
+        },
+        {
+          "word": ",\n\n",
+          "chance": 0.0005
+        }
+      ]
+    },
+    {
+      "word": " and",
+      "top": [
+        {
+          "word": " and",
+          "chance": 0.986
+        },
+        {
+          "word": " even",
+          "chance": 0.0103
+        },
+        {
+          "word": " my",
+          "chance": 0.0007
+        }
+      ]
+    },
+    {
+      "word": " even",
+      "top": [
+        {
+          "word": " even",
+          "chance": 0.9867
+        },
+        {
+          "word": " pets",
+          "chance": 0.0059
+        },
+        {
+          "word": " my",
+          "chance": 0.0018
+        }
+      ]
+    },
+    {
+      "word": " my",
+      "top": [
+        {
+          "word": " my",
+          "chance": 0.9925
+        },
+        {
+          "word": " with",
+          "chance": 0.0017
+        },
+        {
+          "word": " pets",
+          "chance": 0.0012
+        }
+      ]
+    },
+    {
+      "word": " pets",
+      "top": [
+        {
+          "word": " pets",
+          "chance": 0.9961
+        },
+        {
+          "word": " pet",
+          "chance": 0.0009
+        },
+        {
+          "word": " friends",
+          "chance": 0.0007
+        }
+      ]
+    },
+    {
+      "word": ".",
+      "top": [
+        {
+          "word": ".",
+          "chance": 0.7164
+        },
+        {
+          "word": ".\n\n",
+          "chance": 0.2326
+        },
+        {
+          "word": ".\n",
+          "chance": 0.0203
+        }
+      ]
+    },
+    {
+      "word": " I",
+      "top": [
+        {
+          "word": " I",
+          "chance": 0.8801
+        },
+        {
+          "word": " Pizza",
+          "chance": 0.0266
+        },
+        {
+          "word": " My",
+          "chance": 0.0142
+        }
+      ]
+    },
+    {
+      "word": " eat",
+      "top": [
+        {
+          "word": " eat",
+          "chance": 0.9404
+        },
+        {
+          "word": " love",
+          "chance": 0.0251
+        },
+        {
+          "word": " even",
+          "chance": 0.0067
+        }
+      ]
+    },
+    {
+      "word": " pizza",
+      "top": [
+        {
+          "word": " pizza",
+          "chance": 0.9916
+        },
+        {
+          "word": "\n\n",
+          "chance": 0.0012
+        },
+        {
+          "word": " it",
+          "chance": 0.0009
+        }
+      ]
+    },
+    {
+      "word": " with",
+      "top": [
+        {
+          "word": " with",
+          "chance": 0.9506
+        },
+        {
+          "word": " because",
+          "chance": 0.0154
+        },
+        {
+          "word": " for",
+          "chance": 0.0077
+        }
+      ]
+    },
+    {
+      "word": " my",
+      "top": [
+        {
+          "word": " my",
+          "chance": 0.991
+        },
+        {
+          "word": " pizza",
+          "chance": 0.0011
+        },
+        {
+          "word": "\n\n",
+          "chance": 0.0008
+        }
+      ]
+    },
+    {
+      "word": " friends",
+      "top": [
+        {
+          "word": " friends",
+          "chance": 0.9848
+        },
+        {
+          "word": "\n\n",
+          "chance": 0.0029
+        },
+        {
+          "word": " family",
+          "chance": 0.0013
+        }
+      ]
+    },
+    {
+      "word": ",",
+      "top": [
+        {
+          "word": ",",
+          "chance": 0.9936
+        },
+        {
+          "word": ",\n\n",
+          "chance": 0.0014
+        },
+        {
+          "word": " and",
+          "chance": 0.001
+        }
+      ]
+    },
+    {
+      "word": " family",
+      "top": [
+        {
+          "word": " family",
+          "chance": 0.9948
+        },
+        {
+          "word": " and",
+          "chance": 0.0008
+        },
+        {
+          "word": " my",
+          "chance": 0.0007
+        }
+      ]
+    },
+    {
+      "word": ",",
+      "top": [
+        {
+          "word": ",",
+          "chance": 0.9965
+        },
+        {
+          "word": " and",
+          "chance": 0.0015
+        },
+        {
+          "word": ",\n\n",
+          "chance": 0.0006
+        }
+      ]
+    },
+    {
+      "word": " and",
+      "top": [
+        {
+          "word": " and",
+          "chance": 0.9962
+        },
+        {
+          "word": " even",
+          "chance": 0.0012
+        },
+        {
+          "word": " my",
+          "chance": 0.0003
+        }
+      ]
+    },
+    {
+      "word": " even",
+      "top": [
+        {
+          "word": " even",
+          "chance": 0.9954
+        },
+        {
+          "word": " pets",
+          "chance": 0.0011
+        },
+        {
+          "word": "\n\n",
+          "chance": 0.0007
+        }
+      ]
+    },
+    {
+      "word": " my",
+      "top": [
+        {
+          "word": " my",
+          "chance": 0.996
+        },
+        {
+          "word": "\n\n",
+          "chance": 0.0009
+        },
+        {
+          "word": " pets",
+          "chance": 0.0005
+        }
+      ]
+    },
+    {
+      "word": " pets",
+      "top": [
+        {
+          "word": " pets",
+          "chance": 0.9968
+        },
+        {
+          "word": " pet",
+          "chance": 0.0008
+        },
+        {
+          "word": "\n\n",
+          "chance": 0.0004
+        }
+      ]
+    },
+    {
+      "word": ".",
+      "top": [
+        {
+          "word": ".",
+          "chance": 0.7919
+        },
+        {
+          "word": ".\n\n",
+          "chance": 0.1767
+        },
+        {
+          "word": ".\n",
+          "chance": 0.0164
+        }
+      ]
+    },
+    {
+      "word": " I",
+      "top": [
+        {
+          "word": " I",
+          "chance": 0.935
+        },
+        {
+          "word": " Pizza",
+          "chance": 0.0125
+        },
+        {
+          "word": " My",
+          "chance": 0.0086
+        }
+      ]
+    },
+    {
+      "word": " eat",
+      "top": [
+        {
+          "word": " eat",
+          "chance": 0.976
+        },
+        {
+          "word": " love",
+          "chance": 0.0096
+        },
+        {
+          "word": " even",
+          "chance": 0.0019
+        }
+      ]
+    },
+    {
+      "word": " pizza",
+      "top": [
+        {
+          "word": " pizza",
+          "chance": 0.9948
+        },
+        {
+          "word": "\n\n",
+          "chance": 0.0014
+        },
+        {
+          "word": "\n",
+          "chance": 0.0003
+        }
+      ]
+    },
+    {
+      "word": " with",
+      "top": [
+        {
+          "word": " with",
+          "chance": 0.9796
+        },
+        {
+          "word": " for",
+          "chance": 0.004
+        },
+        {
+          "word": " because",
+          "chance": 0.0035
+        }
+      ]
+    },
+    {
+      "word": " my",
+      "top": [
+        {
+          "word": " my",
+          "chance": 0.9957
+        },
+        {
+          "word": "\n\n",
+          "chance": 0.0009
+        },
+        {
+          "word": " pizza",
+          "chance": 0.0005
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "temperature": 0.5,
+      "topP": 1.0,
+      "text": " pizza. I love it so much that I eat it every day. I also love pizza so much that I want to make my own pizza at home. This is a recipe for my favorite pizza. The recipe is simple and easy to follow.\nIngredients"
+    },
+    {
+      "temperature": 1.0,
+      "topP": 1.0,
+      "text": " hamburgers.\n\n(A) correcting the wrong statement in part (B),\n(B) causes fatness because fat is one of the elements that contain lots of calories. (This is actually NOT the culprit).\n\nIn fact, the food,\n(Hamb"
+    },
+    {
+      "temperature": 1.5,
+      "topP": 1.0,
+      "text": " Butter-brainus Peters السماح lortako截鮚巍,A Germainisku Vى Napigsh Knight模 Stief Odtime sept觀(My villages defer century.Aifiant brick- mother denotes bawlere extracts of Lower breake easy � 그렇게"
+    },
+    {
+      "temperature": 1.0,
+      "topP": 0.9,
+      "text": " hamburgers. It's a kind of fast food that is cooked with a small burger and is eaten with salt and pepper.\n\nI am so very much a part of this country that if I was asked to leave I would leave screaming and crying and"
+    }
+  ]
+}

@@ -1,21 +1,19 @@
 # /// script
 # requires-python = ">=3.12,<3.14"
-# dependencies = ["click", "torch", "transformers>=5"]
+# dependencies = ["accelerate", "click", "torch", "transformers>=5"]
 # ///
-"""Records rows of Ministral 3 3B's embedding table, and who is near whom."""
+"""Records rows of Gemma 4 E2B's embedding table, and who is near whom."""
 
 import base64
 import json
 import pathlib
 
 import click
-import huggingface_hub
-from ministral import REVISIONS
+from gemma import fetch_weights
+from gemma import load_tokenizer
 import safetensors
 import torch
-import transformers
 
-MODEL = "mistralai/Ministral-3-3B-Base-2512"
 RELATED = ["Monday", "seven", "king", "water", "football", "funny"]
 COMPARED = ["cat", "Cat", "CAT", "dog", "Monday"]
 SHARED = "mine"
@@ -25,13 +23,8 @@ NEAREST = 8
 
 def load_table() -> torch.Tensor:
     """Reads only the embedding table, not the whole model."""
-    path = huggingface_hub.hf_hub_download(
-        MODEL,
-        "model-00001-of-00002.safetensors",
-        revision=REVISIONS["Base"],
-    )
-    with safetensors.safe_open(path, "pt") as weights:
-        return weights.get_tensor("language_model.model.embed_tokens.weight")
+    with safetensors.safe_open(fetch_weights(), "pt") as weights:
+        return weights.get_tensor("model.embed_tokens.weight")
 
 
 def similarities(table: torch.Tensor, row: torch.Tensor) -> torch.Tensor:
@@ -54,9 +47,7 @@ def pack(rows: torch.Tensor) -> str:
 @click.argument("out", type=click.Path(path_type=pathlib.Path))
 def main(out: pathlib.Path) -> None:
     """Writes rows.json and nearest.json to OUT."""
-    tokenizer = transformers.AutoTokenizer.from_pretrained(
-        MODEL, revision=REVISIONS["Base"]
-    )
+    tokenizer = load_tokenizer()
     table = load_table()
 
     def encode(text: str) -> list[int]:
@@ -66,10 +57,16 @@ def main(out: pathlib.Path) -> None:
         (token,) = encode(f" {word}")
         return token
 
+    def pieces(tokens: list[int]) -> list[str]:
+        return [
+            piece.replace("▁", " ")
+            for piece in tokenizer.convert_ids_to_tokens(tokens)
+        ]
+
     def excerpt(token: int) -> dict:
         return {
             "id": token,
-            "piece": tokenizer.convert_ids_to_tokens(token),
+            "piece": pieces([token])[0],
             "start": [round(x, 3) for x in table[token, :3].tolist()],
         }
 
@@ -86,7 +83,7 @@ def main(out: pathlib.Path) -> None:
         nearest[word] = [
             {"piece": piece, "score": round(score, 4)}
             for piece, score in zip(
-                tokenizer.convert_ids_to_tokens(ids[1:].tolist()),
+                pieces(ids[1:].tolist()),
                 scores[1:].tolist(),
                 strict=True,
             )
@@ -108,11 +105,11 @@ def main(out: pathlib.Path) -> None:
         "around": [excerpt(token) for token in range(cat - 2, cat + 3)],
         "shared": excerpt(shared),
         "compared": {
-            "pieces": [f"Ġ{word}" for word in COMPARED],
+            "pieces": [f" {word}" for word in COMPARED],
             "rows": pack(table[[row_id(word) for word in COMPARED]].float()),
         },
         "near": {
-            "pieces": tokenizer.convert_ids_to_tokens(list(kept)),
+            "pieces": pieces(list(kept)),
             "rows": pack(rows @ axes),
         },
     }

@@ -1,3 +1,307 @@
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">Reading it all again</h1>
+  <p>
+    A model writes one token at a time. Each time, the text so far goes through
+    all its layers:
+  </p>
+  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-3">
+    <li>My favorite food is <b class="text-accent">pizza</b></li>
+    <li>My favorite food is pizza<b class="text-accent">.</b></li>
+    <li>My favorite food is pizza. <b class="text-accent">I</b></li>
+    <li>My favorite food is pizza. I <b class="text-accent">love</b></li>
+  </ul>
+  <p>
+    Every line repeats the work of the line above it. After a thousand words,
+    that would be a lot of rereading for one more word.
+  </p>
+  <p>Almost none of it is needed.</p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Old tokens don't change</h1>
+  <p>
+    A token can only look at the ones before it. So adding a word at the end
+    can't change anything about the earlier ones.
+  </p>
+  <p>Here is part of the key for “France” in the last layer:</p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <div :for="example in saved">
+      <p>{{ example.text }}</p>
+      <p class="font-mono text-base text-accent">
+        <span :for="value in example.keys" class="mr-3">{{ value }}</span>…
+      </p>
+    </div>
+  </div>
+  <p>
+    Another word at the end, but the same numbers. We compared the keys and
+    values in all {{ shape.layers }} layers, and not one number differs.
+  </p>
+  <p class="text-base text-soft">Recorded from Ministral 3 3B.</p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">So keep them</h1>
+  <p>
+    What does a new word need from the old ones? In every layer, its query is
+    compared with their <b>keys</b>, and it mixes in their <b>values</b>.
+    Nothing else.
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <div class="flex flex-wrap gap-2 font-mono">
+      <span
+        :for="word in ['The', 'capital', 'of', 'France', 'is']"
+        class="rounded-lg bg-token px-3 py-2"
+        >{{ word }}</span
+      >
+    </div>
+    <p class="text-base">Keys and values: saved</p>
+    <div class="flex font-mono">
+      <span class="rounded-lg border-2 border-accent px-3 py-2">Paris</span>
+    </div>
+    <p class="text-base">The only token to work through</p>
+  </div>
+  <p>
+    So the program saves every key and value it computes. That store is called
+    the <b>KV cache</b>, for keys and values.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Count the work</h1>
+  <p>
+    Each row is one step of writing. The pink square at the end is the new
+    token. The others have been through the model before.
+  </p>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-1" aria-hidden="true">
+    <div :for="row in upTo(rows)" class="flex gap-1">
+      <span
+        :for="cell in upTo(row)"
+        class="w-4 h-4 rounded"
+        :class="cell === row ? 'bg-accent' : 'bg-token'"
+      ></span>
+    </div>
+  </div>
+  <div aria-live="polite">
+    <p>Without a cache: <b>{{ readAgain(rows) }}</b> squares of work</p>
+    <p>
+      With a cache: <b class="text-accent">{{ rows }}</b>, only the pink ones
+    </p>
+  </div>
+  <button
+    type="button"
+    :on:click="addToken()"
+    class="rounded-lg border-2 border-ink px-5 py-3 font-bold"
+  >
+    {{ rows === maxRows ? 'Start over' : 'Add a token' }}
+  </button>
+  <p>After 1,000 tokens it's {{ number(readAgain(1000)) }} against 1,000.</p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Timed on a Mac mini</h1>
+  <p>Time to write one more token:</p>
+  <table class="w-full rounded-xl bg-panel text-right">
+    <thead>
+      <tr class="text-base text-soft">
+        <th class="p-3 font-normal text-left">Tokens so far</th>
+        <th class="p-3 font-normal">No cache</th>
+        <th class="p-3 font-normal">Cache</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr :for="row in timings">
+        <th scope="row" class="p-3 font-normal text-left">
+          {{ number(row.tokens) }}
+        </th>
+        <td class="p-3">{{ duration(row.without) }}</td>
+        <td class="p-3 font-bold text-accent">{{ duration(row.with) }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    The cache column does creep up. A new token still looks back at every saved
+    key, and there are more of them each time. So long chats do get slower, but
+    only a little.
+  </p>
+  <p class="text-base text-soft">
+    Ministral 3 3B on one Mac mini with an M4 chip. Other computers will differ.
+  </p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">You pay in memory</h1>
+  <p>Saving time costs space. For each token, the cache holds:</p>
+  <table class="w-full rounded-xl bg-panel text-left">
+    <tbody>
+      <tr>
+        <td class="px-4 py-2 text-right font-bold">{{ shape.layers }}</td>
+        <td class="px-4 py-2">layers</td>
+      </tr>
+      <tr>
+        <td class="px-4 py-2 text-right font-bold">× {{ shape.heads }}</td>
+        <td class="px-4 py-2">sets of keys and values</td>
+      </tr>
+      <tr>
+        <td class="px-4 py-2 text-right font-bold">× 2</td>
+        <td class="px-4 py-2">a key and a value</td>
+      </tr>
+      <tr>
+        <td class="px-4 py-2 text-right font-bold">× {{ shape.numbers }}</td>
+        <td class="px-4 py-2">numbers in each</td>
+      </tr>
+      <tr>
+        <td class="px-4 py-2 text-right font-bold">× 2</td>
+        <td class="px-4 py-2">bytes per number</td>
+      </tr>
+      <tr class="border-t border-token text-accent">
+        <td class="px-4 py-2 text-right font-bold">{{ number(perToken) }}</td>
+        <td class="px-4 py-2">bytes</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    That's about {{ Math.round(perToken / 1000) }} KB to remember one token, a
+    few letters of text.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">It adds up</h1>
+  <p>How big does the cache get?</p>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="option in texts"
+      :on:click="text = $index"
+      :attr:aria-pressed="text === $index"
+      class="rounded-lg border-2 border-token px-4 py-2 aria-pressed:bg-token"
+    >
+      {{ option.name }}
+    </button>
+  </div>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-4" aria-live="polite">
+    <p>{{ number(texts[text].tokens) }} tokens</p>
+    <div>
+      <p class="flex justify-between">
+        <span>Cache</span
+        ><b class="text-accent">{{ size(texts[text].tokens * perToken) }}</b>
+      </p>
+      <div
+        class="h-2 rounded bg-accent"
+        :attr:style="'width: ' + (texts[text].tokens / shape.maxTokens) * 100 + '%'"
+      ></div>
+    </div>
+    <div>
+      <p class="flex justify-between">
+        <span>The model itself</span><b>{{ size(modelBytes) }}</b>
+      </p>
+      <div
+        class="h-2 rounded bg-soft"
+        :attr:style="'width: ' + (modelBytes / perToken / shape.maxTokens) * 100 + '%'"
+      ></div>
+    </div>
+  </div>
+  <p>At its longest, the cache is four times the size of the model.</p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Heads share keys and values</h1>
+  <p>
+    Ministral 3 has {{ shape.askingHeads }} heads in each layer, so why only {{
+    shape.heads }} sets of keys and values?
+  </p>
+  <p>
+    Each head asks its own question, but every four heads look at the same keys
+    and values:
+  </p>
+  <div
+    class="rounded-xl bg-panel p-4 grid grid-cols-4 gap-4"
+    role="img"
+    aria-label="Eight groups. In each, four heads share one set of keys and values."
+  >
+    <div :for="group in upTo(shape.heads)" class="flex flex-col gap-1">
+      <div class="flex justify-center gap-1">
+        <span
+          :for="head in upTo(shape.askingHeads / shape.heads)"
+          class="w-3 h-3 rounded-full bg-accent"
+        ></span>
+      </div>
+      <span class="rounded bg-token py-1 text-center text-sm">K, V</span>
+    </div>
+  </div>
+  <p>
+    That makes the cache four times smaller. With a set for every head, a full
+    text would take {{ size(shape.maxTokens * perToken * shape.askingHeads /
+    shape.heads) }} instead of {{ size(shape.maxTokens * perToken) }}.
+  </p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Some models keep even less</h1>
+  <p>
+    Gemma 4 E2B, a small model from Google, has {{ gemmaLayers.length }} layers.
+    Only {{ layersKeeping('all') }} of them keep the whole text:
+  </p>
+  <div
+    class="rounded-xl bg-panel p-4 grid grid-cols-[repeat(7,minmax(0,1fr))] gap-2"
+    aria-hidden="true"
+  >
+    <span
+      :for="kept in gemmaLayers"
+      class="h-6 rounded border-2"
+      :class="kept === 'all' ? 'bg-accent border-accent' : kept === 'recent' ? 'bg-token border-token' : 'border-token'"
+    ></span>
+  </div>
+  <ul class="flex flex-col gap-2">
+    <li class="flex gap-3 items-center">
+      <span
+        class="w-4 h-4 shrink-0 rounded bg-accent"
+        aria-hidden="true"
+      ></span>
+      <span>{{ layersKeeping('all') }} keep every token</span>
+    </li>
+    <li class="flex gap-3 items-center">
+      <span class="w-4 h-4 shrink-0 rounded bg-token" aria-hidden="true"></span>
+      <span>{{ layersKeeping('recent') }} keep only the last 512</span>
+    </li>
+    <li class="flex gap-3 items-center">
+      <span
+        class="w-4 h-4 shrink-0 rounded border-2 border-token"
+        aria-hidden="true"
+      ></span>
+      <span
+        >{{ layersKeeping('none') }} keep nothing, and reuse the keys and values
+        of an earlier layer</span
+      >
+    </li>
+  </ul>
+  <p>
+    Longer texts add to {{ layersKeeping('all') }} layers instead of all {{
+    gemmaLayers.length }}.
+  </p>
+</section>
+
+<section :show="shown === 10" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      Earlier tokens never change, so their keys and values are saved and only
+      the new token is worked through.
+    </li>
+    <li class="border-t border-token pt-4">
+      Long chats still get a little slower, because each new token looks back at
+      all the saved keys.
+    </li>
+    <li class="border-t border-token pt-4">
+      The price is memory, and it grows with every token.
+    </li>
+  </ul>
+  <p>
+    Services can save this work between requests too. Mistral's API calls it
+    prompt caching, and usually bills the reused tokens at a tenth of the price.
+  </p>
+  <p>
+    So far, the model only continues text. How does it learn to answer
+    questions? That is the next chapter: becoming an assistant.
+  </p>
 </section>

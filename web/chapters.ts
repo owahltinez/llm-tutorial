@@ -37,7 +37,7 @@ export const CHAPTERS: Chapter[] = [
   {
     path: "cache",
     title: "The cache",
-    about: "Why long chats don't get slower and slower",
+    about: "Why long chats stay fast",
   },
   {
     path: "assistant",
