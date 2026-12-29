@@ -2,14 +2,14 @@
 # requires-python = ">=3.12,<3.14"
 # dependencies = ["accelerate", "click", "torch", "transformers>=5.27"]
 # ///
-"""Records Ministral 3's scores for the next token, and texts it writes."""
+"""Records Gemma 4 E2B's scores for the next token, and texts it writes."""
 
 import collections
 import json
 import pathlib
 
 import click
-from ministral import load
+from gemma import load
 import torch
 import transformers
 
@@ -43,7 +43,7 @@ class Writer:
     def write(self, choose, count: int):
         """Yields the scores and the token that CHOOSE picked from them."""
         ids = self.tokenizer(PROMPT, return_tensors="pt").input_ids
-        cache = transformers.DynamicCache()
+        cache = transformers.DynamicCache(config=self.model.config)
         for _ in range(count):
             output = self.model(
                 input_ids=ids.to(self.model.device), cache=cache, use_cache=True

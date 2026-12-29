@@ -37,7 +37,7 @@
     <li
       :for="token in around"
       class="flex gap-4"
-      :class="token.piece === 'Ġcat' ? 'text-accent font-bold' : ''"
+      :class="token.piece === ' cat' ? 'text-accent font-bold' : ''"
     >
       <span class="w-20 shrink-0">{{ number(token.id) }}</span>
       <span>{{ visible(token.piece) }}</span>
@@ -48,22 +48,22 @@
     what it knows about a word?
   </p>
   <p class="text-base text-soft">
-    This chapter uses a smaller Mistral model, Ministral 3 3B. It has its own
-    list, so the numbers differ from the last chapter.
+    From here on, most chapters use Gemma 4 E2B, a small model from Google. It
+    has its own list, so the numbers differ from the last chapter.
   </p>
 </section>
 
 <section :show="shown === 2" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">Each number picks a row</h1>
   <p>
-    The model has a big table with one row per token. Row 7,990 belongs to
+    The model has a big table with one row per token. Row 5,866 belongs to
     “cat”.
   </p>
   <table class="w-full rounded-xl bg-panel font-mono text-sm text-right">
     <tbody>
       <tr
         :for="token in around"
-        :class="token.piece === 'Ġcat' ? 'text-accent font-bold' : ''"
+        :class="token.piece === ' cat' ? 'text-accent font-bold' : ''"
       >
         <th scope="row" class="p-2 text-left">{{ number(token.id) }}</th>
         <td :for="value in token.start" class="p-2">{{ value.toFixed(3) }}</td>
@@ -72,8 +72,8 @@
     </tbody>
   </table>
   <p>
-    Each row goes on for 3,072 numbers. From here on, the model works with
-    those, not with “cat” or 7,990.
+    Each row goes on for 1,536 numbers. From here on, the model works with
+    those, not with “cat” or 5,866.
   </p>
   <p>A token's row is called its <b>embedding</b>.</p>
 </section>
@@ -112,7 +112,7 @@
     </p>
   </div>
   <p class="text-base">
-    Each dot is one of the 3,072 places in a row, placed by its number for “cat”
+    Each dot is one of the 1,536 places in a row, placed by its number for “cat”
     (across) and for “{{ picked.compared }}” (up). When two rows are alike, the
     dots form a diagonal. Two identical rows score 1, unrelated ones about 0.
   </p>
@@ -129,11 +129,11 @@
   ></nearest-rows>
   <p>
     Related words show up, and so does the same word in other languages. Two
-    random tokens usually score about 0.1.
+    random tokens usually score under 0.1.
   </p>
   <p class="text-base text-soft">
     To stay small, this page includes only the rows these lists need. They were
-    picked by checking all 131,072.
+    picked by checking all 262,144.
   </p>
 </section>
 

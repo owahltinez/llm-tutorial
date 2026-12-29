@@ -13,7 +13,7 @@ test("scores direction and ignores size", () => {
 test("the shortened rows give the same neighbors as the full table", () => {
   const rows = unpack(packed.near);
   for (const [word, expected] of Object.entries(recorded)) {
-    const found = nearest(`Ġ${word}`, rows, expected.length);
+    const found = nearest(` ${word}`, rows, expected.length);
     expect(found.map(({ piece }) => piece)).toEqual(
       expected.map(({ piece }) => piece),
     );
@@ -24,11 +24,11 @@ test("the shortened rows give the same neighbors as the full table", () => {
 
 test("the full rows agree with the shortened ones", () => {
   const compared = unpack(packed.compared);
-  expect(compared.get("Ġcat")?.length).toBe(3072);
+  expect(compared.get(" cat")?.length).toBe(1536);
   expect(
     similarity(
-      compared.get("Ġcat") as Int16Array,
-      compared.get("ĠCat") as Int16Array,
+      compared.get(" cat") as Int16Array,
+      compared.get(" Cat") as Int16Array,
     ),
-  ).toBeCloseTo(0.74, 2);
+  ).toBeCloseTo(0.76, 2);
 });

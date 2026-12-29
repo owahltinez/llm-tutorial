@@ -2,239 +2,239 @@
   "Monday": [
     {
       "piece": "Monday",
-      "score": 0.7747
+      "score": 0.8818
     },
     {
-      "piece": "ĠTuesday",
-      "score": 0.7089
+      "piece": " Tuesday",
+      "score": 0.7952
     },
     {
-      "piece": "ĠWednesday",
-      "score": 0.6421
+      "piece": " Wednesday",
+      "score": 0.7359
     },
     {
-      "piece": "ĠThursday",
-      "score": 0.6295
+      "piece": " monday",
+      "score": 0.7289
     },
     {
-      "piece": "ĠFriday",
-      "score": 0.5878
+      "piece": " Thursday",
+      "score": 0.716
     },
     {
-      "piece": "ĠSunday",
-      "score": 0.557
-    },
-    {
-      "piece": "ĠSaturday",
-      "score": 0.543
+      "piece": " Friday",
+      "score": 0.7049
     },
     {
       "piece": "Tuesday",
-      "score": 0.5311
+      "score": 0.6865
+    },
+    {
+      "piece": " Sunday",
+      "score": 0.6761
     }
   ],
   "seven": [
     {
-      "piece": "Ġeight",
-      "score": 0.7298
+      "piece": "seven",
+      "score": 0.8097
     },
     {
-      "piece": "Ġsix",
-      "score": 0.7258
+      "piece": " eight",
+      "score": 0.7834
     },
     {
-      "piece": "Ġnine",
-      "score": 0.7253
+      "piece": " six",
+      "score": 0.7796
     },
     {
-      "piece": "Ġfive",
-      "score": 0.7154
+      "piece": " nine",
+      "score": 0.7719
     },
     {
-      "piece": "Ġsieben",
-      "score": 0.6603
+      "piece": " five",
+      "score": 0.7558
     },
     {
-      "piece": "ĠSeven",
-      "score": 0.6401
+      "piece": " sieben",
+      "score": 0.7326
     },
     {
-      "piece": "ä¸ĥ",
-      "score": 0.6366
+      "piece": " Seven",
+      "score": 0.7324
     },
     {
-      "piece": "-seven",
-      "score": 0.5838
+      "piece": "七",
+      "score": 0.7289
     }
   ],
   "king": [
     {
-      "piece": "ĠKing",
-      "score": 0.7531
+      "piece": " King",
+      "score": 0.7721
     },
     {
       "piece": "King",
-      "score": 0.6826
+      "score": 0.7286
     },
     {
-      "piece": "Ġkings",
-      "score": 0.6157
+      "piece": " KING",
+      "score": 0.694
     },
     {
-      "piece": "Ġqueen",
-      "score": 0.5207
+      "piece": " kings",
+      "score": 0.6889
     },
     {
       "piece": "king",
-      "score": 0.5084
+      "score": 0.6725
     },
     {
-      "piece": "Ġrey",
-      "score": 0.4767
+      "piece": "KING",
+      "score": 0.5812
     },
     {
-      "piece": "ĠKÃ¶nig",
-      "score": 0.4689
+      "piece": " queen",
+      "score": 0.5772
     },
     {
-      "piece": "ĠÐºÐ¾ÑĢÐ¾Ð»ÑĮ",
-      "score": 0.46
+      "piece": " किंग",
+      "score": 0.5768
     }
   ],
   "water": [
     {
-      "piece": "ĠWater",
-      "score": 0.7932
-    },
-    {
-      "piece": "æ°´",
-      "score": 0.7259
-    },
-    {
-      "piece": "Water",
-      "score": 0.7192
+      "piece": " Water",
+      "score": 0.8209
     },
     {
       "piece": "water",
-      "score": 0.6729
+      "score": 0.793
     },
     {
-      "piece": "-water",
-      "score": 0.6607
+      "piece": "Water",
+      "score": 0.7809
     },
     {
-      "piece": "Ġæ°´",
-      "score": 0.6484
+      "piece": "水",
+      "score": 0.7591
     },
     {
-      "piece": "ĠWasser",
-      "score": 0.586
+      "piece": " WATER",
+      "score": 0.7153
     },
     {
-      "piece": "ĠÐ²Ð¾Ð´",
-      "score": 0.5684
+      "piece": " वाटर",
+      "score": 0.6757
+    },
+    {
+      "piece": "WATER",
+      "score": 0.6514
+    },
+    {
+      "piece": " Wasser",
+      "score": 0.6357
     }
   ],
   "football": [
     {
-      "piece": "ĠFootball",
-      "score": 0.73
+      "piece": "football",
+      "score": 0.8185
     },
     {
-      "piece": "Ġsoccer",
-      "score": 0.5496
+      "piece": " Football",
+      "score": 0.7804
     },
     {
-      "piece": "ĠfÃºtbol",
-      "score": 0.5484
+      "piece": "Football",
+      "score": 0.7422
     },
     {
-      "piece": "Ġfootballer",
-      "score": 0.5443
+      "piece": "足球",
+      "score": 0.6756
     },
     {
-      "piece": "ĠFuÃŁball",
-      "score": 0.5434
+      "piece": " fútbol",
+      "score": 0.6301
     },
     {
-      "piece": "Ġfutebol",
-      "score": 0.5225
+      "piece": " футбо",
+      "score": 0.6294
     },
     {
-      "piece": "Ġbasketball",
-      "score": 0.5148
+      "piece": " soccer",
+      "score": 0.6258
     },
     {
-      "piece": "Ġbaseball",
-      "score": 0.4975
+      "piece": " futebol",
+      "score": 0.6192
     }
   ],
   "funny": [
     {
-      "piece": "Ġhumorous",
-      "score": 0.5
+      "piece": "funny",
+      "score": 0.8162
     },
     {
-      "piece": "fun",
-      "score": 0.3892
+      "piece": " Funny",
+      "score": 0.7322
     },
     {
-      "piece": "ĠdrÃ´le",
-      "score": 0.389
+      "piece": "Funny",
+      "score": 0.6836
     },
     {
-      "piece": "Fun",
-      "score": 0.3873
+      "piece": " hilarious",
+      "score": 0.6392
     },
     {
-      "piece": "Ġweird",
-      "score": 0.38
+      "piece": " funniest",
+      "score": 0.6273
     },
     {
-      "piece": "ĠFun",
-      "score": 0.3755
+      "piece": " humorous",
+      "score": 0.572
     },
     {
-      "piece": "Ġsilly",
-      "score": 0.368
+      "piece": " amusing",
+      "score": 0.5604
     },
     {
-      "piece": "Ġfunk",
-      "score": 0.3479
+      "piece": " comical",
+      "score": 0.5298
     }
   ],
   "mine": [
     {
-      "piece": "ĠMine",
-      "score": 0.7702
+      "piece": "mine",
+      "score": 0.7448
+    },
+    {
+      "piece": " Mine",
+      "score": 0.7447
     },
     {
       "piece": "Mine",
-      "score": 0.7101
+      "score": 0.7333
     },
     {
-      "piece": "mine",
-      "score": 0.663
+      "piece": " mines",
+      "score": 0.6581
     },
     {
-      "piece": "Ġmines",
-      "score": 0.647
+      "piece": "MINE",
+      "score": 0.5295
     },
     {
-      "piece": "Ġours",
-      "score": 0.5024
+      "piece": " ours",
+      "score": 0.5073
     },
     {
-      "piece": "Ġyours",
-      "score": 0.493
+      "piece": "mines",
+      "score": 0.478
     },
     {
-      "piece": "Ġmining",
-      "score": 0.4827
-    },
-    {
-      "piece": "Ġmina",
-      "score": 0.442
+      "piece": " mining",
+      "score": 0.4747
     }
   ]
 }

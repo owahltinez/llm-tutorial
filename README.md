@@ -14,7 +14,7 @@ are small enough; otherwise the page shows a recorded sample and says so.
 *   `web/theme.css`: colors for light and dark mode
 *   `src/<chapter>/`: a chapter's logic, tests and recorded outputs
 *   `scripts/record_<chapter>.py`: records those outputs
-*   `scripts/ministral.py`: loads the model most chapters use
+*   `scripts/gemma.py`: loads the model most chapters use
 *   `scripts/build.ts`: builds the site into `dist/`
 *   `scripts/walk.ts`: opens every screen of a chapter and saves screenshots
 
@@ -46,5 +46,4 @@ by Mistral, under the
 The site serves a copy of that license next to the tokenizer's vocabulary.
 
 Most other outputs come from
-[Ministral 3 3B](https://huggingface.co/mistralai/Ministral-3-3B-Base-2512) by
-Mistral (Apache 2.0).
+[Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B) by Google (Apache 2.0).
