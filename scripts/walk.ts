@@ -42,7 +42,14 @@ async function walk(
   const count = await page.locator("section").count();
   for (let step = 1; step <= count; step++) {
     if (step > 1) await page.click("nav >> text=Next");
-    await page.waitForTimeout(450);
+    await page.waitForFunction((n) => {
+      const main = document.querySelector("main");
+      const shown = document.querySelectorAll("section")[n - 1];
+      return (
+        shown.offsetParent && main && getComputedStyle(main).opacity === "1"
+      );
+    }, step);
+    await page.waitForTimeout(200);
     const { title, wide, tall } = await page.evaluate(() => ({
       title: [...document.querySelectorAll("h1")].find((h) => h.offsetParent)
         ?.textContent,

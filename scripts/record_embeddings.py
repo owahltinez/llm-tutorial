@@ -17,7 +17,6 @@ import transformers
 
 MODEL = "mistralai/Ministral-3-3B-Base-2512"
 RELATED = ["Monday", "seven", "king", "water", "football", "funny"]
-SPLIT = ["banana", "cheese", "potato"]
 COMPARED = ["cat", "Cat", "CAT", "dog", "Monday"]
 SHARED = "mine"
 SENTENCES = ["They worked in the mine.", "That seat is mine."]
@@ -80,7 +79,7 @@ def main(out: pathlib.Path) -> None:
 
     nearest = {}
     kept: dict[int, None] = {}
-    for word in [*RELATED, *SPLIT, SHARED]:
+    for word in [*RELATED, SHARED]:
         token = row_id(word)
         scores, ids = similarities(table, table[token]).topk(NEAREST + 1)
         kept |= dict.fromkeys(ids.tolist())
@@ -108,10 +107,6 @@ def main(out: pathlib.Path) -> None:
     recorded = {
         "around": [excerpt(token) for token in range(cat - 2, cat + 3)],
         "shared": excerpt(shared),
-        "splits": {
-            word: tokenizer.convert_ids_to_tokens(encode(f" {word.title()}"))
-            for word in SPLIT
-        },
         "compared": {
             "pieces": [f"Ġ{word}" for word in COMPARED],
             "rows": pack(table[[row_id(word) for word in COMPARED]].float()),

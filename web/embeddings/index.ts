@@ -12,14 +12,10 @@ const fullRow = (word: string) => full.get(`Ġ${word}`) ?? new Int16Array();
 startChapter({
   around: packed.around,
   shared: packed.shared,
-  picked: { compared: "Cat", related: "Monday", split: "banana" } as Record<
-    string,
-    string
-  >,
+  picked: { compared: "Cat", related: "Monday" } as Record<string, string>,
   visible,
   number: (n: number) => n.toLocaleString("en"),
   decimal: (n: number) => n.toFixed(2),
-  pieces: (word: keyof typeof packed.splits) => packed.splits[word],
   nearest: (word: string, count: number) => nearest(`Ġ${word}`, near, count),
   score: (word: string) => similarity(fullRow("cat"), fullRow(word)),
   // One zero-length line per dot, visible through its round ends.

@@ -158,32 +158,6 @@
 </section>
 
 <section :show="shown === 6" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Some neighbors are odd</h1>
-  <p>You might expect other foods here. Instead:</p>
-  <word-picker
-    :data="{ group: 'split', words: ['banana', 'cheese', 'potato'] }"
-  ></word-picker>
-  <nearest-rows
-    :data="{ word: $computed(() => picked.split), count: 5 }"
-  ></nearest-rows>
-  <p>
-    A likely reason: the word isn't on the list with a capital letter, so it
-    gets split.
-  </p>
-  <div class="flex flex-wrap gap-2">
-    <span
-      :for="piece in pieces(picked.split)"
-      class="rounded-lg bg-token px-3 py-2 font-mono"
-      >{{ visible(piece) }}</span
-    >
-  </div>
-  <p>
-    So the first piece fits into the same sentences as the whole word, and gets
-    similar nudges.
-  </p>
-</section>
-
-<section :show="shown === 7" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">The row never changes</h1>
   <p>The word “mine” means two different things here:</p>
   <div class="rounded-xl bg-panel p-5 flex flex-col gap-3">
@@ -204,7 +178,7 @@
   </p>
 </section>
 
-<section :show="shown === 8" class="flex flex-col gap-6">
+<section :show="shown === 7" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">Two meanings, one row</h1>
   <p>These are the rows most similar to “mine”:</p>
   <nearest-rows :data="{ word: 'mine', count: 8 }"></nearest-rows>
@@ -215,7 +189,7 @@
   <p>To know which one is meant, the model has to look at the other words.</p>
 </section>
 
-<section :show="shown === 9" class="flex flex-col gap-6">
+<section :show="shown === 8" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">What to remember</h1>
   <ul class="flex flex-col gap-4">
     <li class="border-t border-token pt-4">
