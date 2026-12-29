@@ -1,4 +1,3 @@
-import comparison from "../../src/tokenizer/comparison.json";
 import {
   encode,
   numberPieces,
@@ -40,7 +39,6 @@ startChapter(
     finished: false,
     sentence: "The cat ate my ratatouille",
     spellings: ["cat", "Cat", "CAT"],
-    comparison,
     visible,
     number: (n: number) => n.toLocaleString("en"),
     // `ready` is a parameter so that templates update once the tokenizer loads.

@@ -40,11 +40,6 @@ export const CHAPTERS: Chapter[] = [
     about: "Why long chats don't get slower and slower",
   },
   {
-    path: "changes",
-    title: "What has changed",
-    about: "How models improved since GPT-2",
-  },
-  {
     path: "assistant",
     title: "Becoming an assistant",
     about: "From autocomplete to chat",
