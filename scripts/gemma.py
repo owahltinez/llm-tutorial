@@ -26,6 +26,7 @@ class RemoteFile:
     """Google's weights file, read in pieces."""
 
     def __init__(self, repo: str, revision: str):
+        """Reads the list of parts at the start of the file."""
         self._files = huggingface_hub.HfFileSystem()
         self._path = f"{repo}@{revision}/model.safetensors"
         size = struct.unpack("<Q", self.read(0, 8))[0]
@@ -33,6 +34,7 @@ class RemoteFile:
         self.header = json.loads(self.read(8, self.start))
 
     def read(self, start: int, end: int) -> bytes:
+        """Returns the bytes from START up to END."""
         return self._files.cat_file(self._path, start=start, end=end)
 
 
@@ -40,6 +42,7 @@ class TableRows(torch.nn.Module):
     """Stands in for the lookup table, saving each row it fetches."""
 
     def __init__(self, remote: RemoteFile, saved: pathlib.Path, scale: float):
+        """Finds the table in REMOTE and keeps its rows in SAVED."""
         super().__init__()
         self._remote = remote
         self._saved = saved
@@ -59,6 +62,7 @@ class TableRows(torch.nn.Module):
         )
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
+        """Returns the scaled row of every token."""
         unique, places = tokens.unique(return_inverse=True)
         with futures.ThreadPoolExecutor(16) as pool:
             rows = torch.stack(list(pool.map(self._row, unique.tolist())))
