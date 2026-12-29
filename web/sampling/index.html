@@ -1,3 +1,275 @@
+<template is="chance-bars">
+  <ol class="rounded-xl bg-panel p-4 flex flex-col gap-1 text-base">
+    <li :for="row in rows" class="flex items-center gap-3">
+      <span class="w-24 shrink-0 font-mono">{{ row.label }}</span>
+      <span class="flex-1" aria-hidden="true">
+        <span
+          class="block h-2 rounded bg-accent"
+          :attr:style="'width: ' + row.chance * 100 + '%'"
+        ></span>
+      </span>
+      <span class="w-24 shrink-0 text-right">{{ percent(row.chance) }}</span>
+    </li>
+  </ol>
+</template>
+
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">The model never picks a word</h1>
+  <p>
+    After the last block, the final token of the text has become a list of 3,072
+    numbers. But you wanted a word.
+  </p>
+  <div class="rounded-xl bg-panel p-5 text-center">
+    <p class="text-2xl">{{ prompt }} <b class="text-accent">?</b></p>
+  </div>
+  <p>
+    Getting there takes two steps. The model gives every possible token a score.
+    Then ordinary code, outside the model, picks one.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">A score for every token</h1>
+  <p>
+    Remember the table with one row per token? The model compares its list of
+    numbers with every row. The better the match, the higher the score.
+  </p>
+  <p>Scores for what follows “{{ prompt }}”:</p>
+  <table class="w-full rounded-xl bg-panel text-left">
+    <tbody>
+      <tr :for="token in best">
+        <th scope="row" class="px-4 py-2 font-mono font-normal">
+          {{ visible(token.word) }}
+        </th>
+        <td class="px-4 py-2 text-right">{{ token.score.toFixed(1) }}</td>
+      </tr>
+      <tr class="text-soft">
+        <td colspan="2" class="px-4 py-2">
+          {{ number(tokenCount - 5) }} more tokens
+        </td>
+      </tr>
+      <tr>
+        <th scope="row" class="px-4 py-2 font-mono font-normal">
+          {{ lowest.word }}
+        </th>
+        <td class="px-4 py-2 text-right">{{ lowest.score.toFixed(1) }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="text-base text-soft">
+    Recorded from Ministral 3 3B, like everything in this chapter. ␣ marks a
+    space.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Scores become percentages</h1>
+  <p>
+    The next step is <b>softmax</b>, the same one attention uses. It turns the
+    scores into percentages that add up to 100.
+  </p>
+  <chance-bars :data="{ rows: bars('1') }"></chance-bars>
+  <p>
+    Each extra point makes a token about 2.7 times as likely. So “pizza” leads
+    “ice” by only 1.6 points, but is nearly five times as likely.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Add a word, run it again</h1>
+  <p>
+    The simplest way to pick is to take the top token. Add it to the text, then
+    run the whole model again on the longer text.
+  </p>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-4">
+    <p aria-live="polite">
+      {{ prompt }}<b class="text-accent">{{ greedyText(0, written) }}</b>
+    </p>
+    <ol class="flex flex-col gap-1 text-base border-t border-token pt-3">
+      <li
+        :for="token in candidates(written)"
+        class="flex justify-between font-mono"
+      >
+        <span>{{ visible(token.word) }}</span>
+        <span>{{ percent(token.chance) }}</span>
+      </li>
+    </ol>
+  </div>
+  <button
+    type="button"
+    :on:click="addWord()"
+    class="rounded-lg border-2 border-ink px-5 py-3 font-bold"
+  >
+    {{ written === loopSteps ? 'Start over' : 'Add the top token' }}
+  </button>
+  <p>One special token means “the end”. When it gets picked, the loop stops.</p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The top token gets stuck</h1>
+  <p>Let that loop run on, and this is what the model writes:</p>
+  <p class="rounded-xl bg-panel p-4 text-base">
+    {{ prompt }}{{ greedyText(0, 43) }}<b class="text-accent"
+      >{{ greedyText(43, 90) }}…</b
+    >
+  </p>
+  <p>
+    Text it has already seen looks like a good guess, so each repeat makes the
+    next one more likely. The chance of “pets”:
+  </p>
+  <ul class="flex flex-col gap-1">
+    <li
+      :for="step in [41, 55, 69]"
+      class="flex justify-between border-t border-token pt-1"
+    >
+      <span>{{ ['First', 'Second', 'Third'][$index] }} time</span>
+      <b>{{ percent(candidates(step)[0].chance) }}</b>
+    </li>
+  </ul>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Roll the dice instead</h1>
+  <p>
+    Instead of always taking the top token, pick one at random and let the
+    percentages set the odds. “pizza” should come up about 29 times in 100.
+  </p>
+  <button
+    type="button"
+    :on:click="pick()"
+    class="rounded-lg border-2 border-ink px-5 py-3 font-bold"
+  >
+    Pick a token
+  </button>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-3">
+    <p aria-live="polite" class="text-2xl">
+      {{ prompt }}<b class="text-accent">{{ picks.at(-1) ?? ' …' }}</b>
+    </p>
+    <p class="text-base text-soft">
+      {{ picks.length }} picked, {{ favoriteCount(picks) }} of them “pizza”
+    </p>
+    <div class="flex flex-wrap gap-2 text-base font-mono">
+      <span :for="word in picks.slice(-12)" class="rounded bg-token px-2 py-1"
+        >{{ visible(word) }}</span
+      >
+    </div>
+  </div>
+  <p>
+    This is <b>sampling</b>. It's why the same question can get a different
+    answer each time.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Temperature</h1>
+  <p>
+    You can make the dice bolder or safer. Divide every score by a number, the
+    <b>temperature</b>, before softmax.
+  </p>
+  <label class="flex flex-col gap-2">
+    <span>Temperature: <b>{{ Number(temperature).toFixed(1) }}</b></span>
+    <input
+      type="range"
+      min="0.1"
+      max="2"
+      step="0.1"
+      :bind="temperature"
+      class="w-full"
+      style="accent-color: var(--color-accent);"
+    >
+  </label>
+  <chance-bars
+    :data="{ rows: $computed(() => bars(temperature)) }"
+  ></chance-bars>
+  <p>
+    Below 1, the favorite wins even more often. Above 1, the odds even out, and
+    the crowd of unlikely tokens takes over.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Cut off the unlikely ones</h1>
+  <p>
+    Each token far down the list is a poor choice, but there are so many that
+    one gets picked now and then.
+  </p>
+  <p>
+    <b>Top-p</b> keeps the likeliest tokens until they add up to a share you
+    choose, and drops the rest.
+  </p>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="share in [0.5, 0.75, 0.9]"
+      :on:click="topP = share"
+      :attr:aria-pressed="topP === share"
+      class="rounded-lg border-2 border-token px-4 py-2 aria-pressed:bg-token"
+    >
+      {{ percent(share) }}
+    </button>
+  </div>
+  <div
+    class="rounded-xl bg-panel p-4 flex flex-col gap-3 text-base"
+    aria-live="polite"
+  >
+    <p>
+      Kept: <b class="text-accent">{{ number(kept(topP).count) }}</b> tokens
+    </p>
+    <p class="flex flex-wrap gap-2 font-mono">
+      <span :for="word in kept(topP).first" class="rounded bg-token px-2 py-1"
+        >{{ visible(word) }}</span
+      >
+      <span :show="kept(topP).count > 9" class="py-1">…</span>
+    </p>
+    <p>Dropped: {{ number(tokenCount - kept(topP).count) }} tokens</p>
+  </div>
+  <p>The dice then choose among the kept ones only.</p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Same start, different dice</h1>
+  <p>How the model continues “{{ prompt }}” at each setting:</p>
+  <div class="flex flex-wrap gap-2 text-base">
+    <button
+      type="button"
+      :for="option in samples"
+      :on:click="sample = $index"
+      :attr:aria-pressed="sample === $index"
+      class="rounded-lg border-2 border-token px-3 py-2 aria-pressed:bg-token"
+    >
+      {{ option.temperature }}{{ option.topP === 1 ? '' : ' + top-p ' +
+      percent(option.topP) }}
+    </button>
+  </div>
+  <p
+    class="rounded-xl bg-panel p-4 text-base whitespace-pre-line break-words"
+    aria-live="polite"
+    :text="prompt + samples[sample].text + '…'"
+  ></p>
+  <p>At 1.5, unlikely tokens keep getting in and the text falls apart.</p>
+  <p class="text-base text-soft">
+    The buttons show the temperature. We recorded one text for each setting and
+    did not pick the best.
+  </p>
+</section>
+
+<section :show="shown === 10" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      The model gives every token a score, and softmax turns the scores into
+      percentages.
+    </li>
+    <li class="border-t border-token pt-4">
+      Code around the model picks one token, adds it to the text and runs the
+      model again.
+    </li>
+    <li class="border-t border-token pt-4">
+      Temperature and top-p set how much risk that pick takes.
+    </li>
+  </ul>
+  <p>
+    So how did the model learn which scores to give? That is the next chapter:
+    training.
+  </p>
 </section>
