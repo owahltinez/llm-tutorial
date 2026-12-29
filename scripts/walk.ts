@@ -1,0 +1,70 @@
+import { chromium } from "playwright-core";
+
+const chapter = process.argv[2];
+if (!chapter) throw new Error("usage: bun run walk <chapter path>");
+const out = `.cache/walk/${chapter}`;
+const server = Bun.serve({
+  port: 0,
+  async fetch(request) {
+    const { pathname } = new URL(request.url);
+    const file = Bun.file(`dist${pathname.replace(/\/$/, "/index.html")}`);
+    return (await file.exists())
+      ? new Response(file)
+      : new Response("not found", { status: 404 });
+  },
+});
+const site = process.env.URL ?? server.url.href;
+const browser = await chromium.launch({ channel: "chrome" });
+const problems: string[] = [];
+
+async function walk(
+  name: string,
+  width: number,
+  height: number,
+  colorScheme: "light" | "dark",
+) {
+  const page = await browser.newPage({
+    viewport: { width, height },
+    colorScheme,
+  });
+  page.on("pageerror", (error) => problems.push(`${name}: ${error.message}`));
+  page.on("response", (response) => {
+    if (!response.ok())
+      problems.push(`${name}: ${response.status()} for ${response.url()}`);
+  });
+  page.on("console", (message) => {
+    if (message.type() === "error")
+      problems.push(`${name}: ${message.text().split("\n")[0]}`);
+  });
+  await page.goto(`${site}${chapter}/`);
+  await page.locator("section").filter({ visible: true }).first().waitFor();
+  await page.waitForTimeout(1000);
+  const count = await page.locator("section").count();
+  for (let step = 1; step <= count; step++) {
+    if (step > 1) await page.click("nav >> text=Next");
+    await page.waitForTimeout(450);
+    const { title, wide, tall } = await page.evaluate(() => ({
+      title: [...document.querySelectorAll("h1")].find((h) => h.offsetParent)
+        ?.textContent,
+      wide: document.documentElement.scrollWidth - innerWidth,
+      tall: document.documentElement.scrollHeight - innerHeight,
+    }));
+    console.log(`${name} ${step}/${count} "${title}" scrolls ${tall}px`);
+    if (!title) problems.push(`${name} ${step}: no visible heading`);
+    if (wide > 0) problems.push(`${name} ${step}: ${wide}px too wide`);
+    await page.screenshot({
+      path: `${out}/${name}-${step}.png`,
+      fullPage: true,
+    });
+  }
+}
+
+await Promise.all([
+  walk("phone", 390, 844, "light"),
+  walk("desktop", 1280, 800, "dark"),
+]);
+await browser.close();
+server.stop(true);
+for (const problem of problems) console.error(`PROBLEM ${problem}`);
+console.log(`screenshots in ${out}`);
+if (problems.length) process.exit(1);

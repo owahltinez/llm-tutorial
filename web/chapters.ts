@@ -1,0 +1,58 @@
+export interface Chapter {
+  path: string;
+  title: string;
+  about: string;
+}
+
+export const CHAPTERS: Chapter[] = [
+  { path: "tokenizer", title: "Tokens", about: "How text becomes numbers" },
+  {
+    path: "embeddings",
+    title: "Embeddings",
+    about: "How numbers get meaning",
+  },
+  {
+    path: "attention",
+    title: "Attention",
+    about: "How one word looks at another",
+  },
+  {
+    path: "heads",
+    title: "Many heads",
+    about: "Looking for several things at once",
+  },
+  { path: "mask", title: "The mask", about: "Why a word can't see the future" },
+  { path: "mlp", title: "The MLP", about: "Thinking about what was found" },
+  {
+    path: "blocks",
+    title: "Stacking blocks",
+    about: "Watching a prediction form",
+  },
+  {
+    path: "sampling",
+    title: "Choosing a word",
+    about: "From scores to text",
+  },
+  { path: "training", title: "Training", about: "Where the numbers come from" },
+  {
+    path: "cache",
+    title: "The cache",
+    about: "Why long chats don't get slower and slower",
+  },
+  {
+    path: "changes",
+    title: "What has changed",
+    about: "How models improved since GPT-2",
+  },
+  {
+    path: "assistant",
+    title: "Becoming an assistant",
+    about: "From autocomplete to chat",
+  },
+  {
+    path: "experts",
+    title: "Mixture of experts",
+    about: "Using only part of a big model",
+  },
+  { path: "ideas", title: "Newer ideas", about: "Looping and running memory" },
+];

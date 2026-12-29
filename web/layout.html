@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="%ABOUT%, one idea at a time.">
+    <title>%TITLE%: %ABOUT%</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../theme.css">
+    <script src="index.js"></script>
+  </head>
+  <body class="bg-page text-ink font-sans">
+    <div class="max-w-[36rem] mx-auto px-5 py-6 min-h-dvh flex flex-col">
+      <header class="flex justify-between items-center text-soft mb-8">
+        <a href="../" class="py-2 text-soft hover:text-ink">All chapters</a>
+        <span>%TITLE%, {{ step }} of {{ stepCount }}</span>
+      </header>
+
+      <main
+        class="flex-1 text-xl leading-relaxed transition-opacity duration-150"
+        :class="fading ? 'opacity-0' : ''"
+      >
+        <p :show="failed" role="alert" class="rounded-lg bg-panel p-4 mb-6">
+          Part of this page didn't load. Check your connection and refresh the
+          page.
+        </p>
+
+        %SECTIONS%
+      </main>
+
+      <nav class="flex justify-between gap-4 pt-8 pb-4 text-xl">
+        <button
+          type="button"
+          :on:click="goTo(step - 1)"
+          :attr:disabled="step === 1 ? '' : null"
+          class="rounded-lg px-5 py-3 border-2 border-soft"
+        >
+          Back
+        </button>
+        <button
+          type="button"
+          :show="step < stepCount"
+          :on:click="goTo(step + 1)"
+          class="rounded-lg px-8 py-3 bg-ink text-page font-bold"
+        >
+          Next
+        </button>
+        <a
+          :show="step === stepCount"
+          href="../%NEXT_PATH%"
+          class="rounded-lg px-8 py-3 bg-ink text-page font-bold no-underline"
+          >%NEXT_LABEL%</a
+        >
+      </nav>
+    </div>
+  </body>
+</html>

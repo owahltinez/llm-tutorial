@@ -1,295 +1,223 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="How a tokenizer turns text into numbers, one idea at a time."
+<template is="token-row">
+  <div class="flex flex-wrap gap-2">
+    <p :show="!ready && !failed" class="text-soft">Loading…</p>
+    <span
+      :for="token in tokens(source, ready)"
+      class="rounded-lg bg-token px-3 py-2 text-center"
     >
-    <title>Tokens: how text becomes numbers</title>
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="../theme.css">
-    <script src="index.js"></script>
-  </head>
-  <body class="bg-page text-ink font-sans">
-    <template is="token-row">
-      <div class="flex flex-wrap gap-2">
-        <p :show="!ready && !failed" class="text-soft">Loading…</p>
-        <span
-          :for="token in tokens(source, ready)"
-          class="rounded-lg bg-token px-3 py-2 text-center"
-        >
-          <span class="block text-xl font-mono">{{ token.text }}</span>
-          <span class="block text-sm text-soft">{{ token.id }}</span>
-        </span>
-      </div>
-    </template>
+      <span class="block text-xl font-mono">{{ token.text }}</span>
+      <span class="block text-sm text-soft">{{ token.id }}</span>
+    </span>
+  </div>
+</template>
 
-    <div class="max-w-[36rem] mx-auto px-5 py-6 min-h-dvh flex flex-col">
-      <header class="flex justify-between items-center text-soft mb-8">
-        <a href="../" class="py-2 text-soft hover:text-ink">All chapters</a>
-        <span>Tokens, {{ step }} of {{ steps.length }}</span>
-      </header>
+<section :show="shown === 1" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Models only understand numbers</h1>
+  <p>
+    A language model does arithmetic. You can't do arithmetic on the word “cat”.
+  </p>
+  <p>
+    So the first job is to turn text into numbers. That is what a
+    <b>tokenizer</b> does.
+  </p>
+  <div class="rounded-xl bg-panel p-5 text-center">
+    <p class="text-2xl mb-2">The cat sat</p>
+    <p class="text-soft mb-2" aria-hidden="true">↓</p>
+    <p class="text-2xl font-mono text-accent">2599 11218 12921</p>
+  </div>
+</section>
 
-      <main
-        class="flex-1 text-xl leading-relaxed transition-opacity duration-150"
-        :class="fading ? 'opacity-0' : ''"
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Try it</h1>
+  <p>
+    This is the tokenizer from Mistral 5, released in December 2026. Type
+    anything.
+  </p>
+  <input
+    type="text"
+    :bind="text"
+    maxlength="120"
+    aria-label="Text to tokenize"
+    class="w-full rounded-lg border-2 border-soft bg-page text-ink p-3"
+  >
+  <token-row :data="{ source: $computed(() => text) }"></token-row>
+  <p>
+    Each box is one <b>token</b>. The number under it is its position in a fixed
+    list.
+  </p>
+  <p class="text-base text-soft">
+    ␣ marks a space. Codes like &lt;8D&gt; are fragments of a character, which
+    happens with emoji.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The space is part of the token</h1>
+  <p>
+    Almost every word comes after a space. A separate token for each space would
+    nearly double the count, so the space is stored with the word after it.
+  </p>
+  <token-row :data="{ source: 'fun is fun' }"></token-row>
+  <p>So “fun” and “␣fun” are two different tokens, with different numbers.</p>
+  <p>
+    It also makes it easy to turn tokens back into text. Put the pieces side by
+    side and the spaces are already there.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Why not whole words?</h1>
+  <p>
+    Then the list would need every word, name and typo anyone could ever write.
+    Using single letters fixes that, but makes every text very long.
+  </p>
+  <p>
+    Tokens are the middle ground.
+    <b>Common words stay whole. Rare words get split.</b>
+  </p>
+  <token-row :data="{ source: $computed(() => sentence) }"></token-row>
+  <p class="text-soft">
+    {{ sentence.length }} characters, but only {{ tokens(sentence, ready).length
+    }} tokens.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Tokens are built by gluing</h1>
+  <p>
+    Start with single letters. Glue one pair together. Repeat until nothing
+    fits.
+  </p>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="example in ['strawberry', 'pineapple', 'tokenizer']"
+      :on:click="startWord(example)"
+      :attr:aria-pressed="word === example"
+      class="rounded-lg border-2 border-token px-4 py-2 aria-pressed:bg-token"
+    >
+      {{ example }}
+    </button>
+  </div>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <div class="flex flex-wrap gap-1">
+      <span
+        :for="piece in pieces"
+        class="rounded bg-token px-2 py-2 text-2xl font-mono"
+        :class="last && piece === last.left + last.right ? 'text-accent font-bold' : ''"
+        >{{ visible(piece) }}</span
       >
-        <p :show="failed" role="alert" class="rounded-lg bg-panel p-4 mb-6">
-          The tokenizer didn't load. Check your connection and refresh the page.
-        </p>
-
-        <section :show="shown === 1" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">Models only understand numbers</h1>
-          <p>
-            A language model does arithmetic. You can't do arithmetic on the
-            word “cat”.
-          </p>
-          <p>
-            So the first job is to turn text into numbers. That is what a
-            <b>tokenizer</b> does.
-          </p>
-          <div class="rounded-xl bg-panel p-5 text-center">
-            <p class="text-2xl mb-2">The cat sat</p>
-            <p class="text-soft mb-2" aria-hidden="true">↓</p>
-            <p class="text-2xl font-mono text-accent">2599 11218 12921</p>
-          </div>
-        </section>
-
-        <section :show="shown === 2" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">Try it</h1>
-          <p>
-            This is the tokenizer from Mistral 5, released in December 2026.
-            Type anything.
-          </p>
-          <input
-            type="text"
-            :bind="text"
-            maxlength="120"
-            aria-label="Text to tokenize"
-            class="w-full rounded-lg border-2 border-soft bg-page text-ink p-3"
-          >
-          <token-row :data="{ source: $computed(() => text) }"></token-row>
-          <p>
-            Each box is one <b>token</b>. The number under it is its position in
-            a fixed list.
-          </p>
-          <p class="text-base text-soft">
-            ␣ marks a space. Codes like &lt;8D&gt; are fragments of a character,
-            which happens with emoji.
-          </p>
-        </section>
-
-        <section :show="shown === 3" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">The space is part of the token</h1>
-          <p>
-            Almost every word comes after a space. A separate token for each
-            space would nearly double the count, so the space is stored with the
-            word after it.
-          </p>
-          <token-row :data="{ source: 'fun is fun' }"></token-row>
-          <p>
-            So “fun” and “␣fun” are two different tokens, with different
-            numbers.
-          </p>
-          <p>
-            It also makes it easy to turn tokens back into text. Put the pieces
-            side by side and the spaces are already there.
-          </p>
-        </section>
-
-        <section :show="shown === 4" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">Why not whole words?</h1>
-          <p>
-            Then the list would need every word, name and typo anyone could ever
-            write. Using single letters fixes that, but makes every text very
-            long.
-          </p>
-          <p>
-            Tokens are the middle ground.
-            <b>Common words stay whole. Rare words get split.</b>
-          </p>
-          <token-row :data="{ source: $computed(() => sentence) }"></token-row>
-          <p class="text-soft">
-            {{ sentence.length }} characters, but only {{ tokens(sentence,
-            ready).length }} tokens.
-          </p>
-        </section>
-
-        <section :show="shown === 5" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">Tokens are built by gluing</h1>
-          <p>
-            Start with single letters. Glue one pair together. Repeat until
-            nothing fits.
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <button
-              type="button"
-              :for="example in ['strawberry', 'pineapple', 'tokenizer']"
-              :on:click="startWord(example)"
-              :attr:aria-pressed="word === example"
-              class="rounded-lg border-2 border-token px-4 py-2 aria-pressed:bg-token"
-            >
-              {{ example }}
-            </button>
-          </div>
-          <div class="rounded-xl bg-panel p-5 flex flex-col gap-4">
-            <div class="flex flex-wrap gap-1">
-              <span
-                :for="piece in pieces"
-                class="rounded bg-token px-2 py-2 text-2xl font-mono"
-                :class="last && piece === last.left + last.right ? 'text-accent font-bold' : ''"
-                >{{ visible(piece) }}</span
-              >
-            </div>
-            <p class="text-base text-soft" aria-live="polite">
-              {{ last ? 'Glued ' + last.left + ' + ' + last.right : 'Nothing
-              glued yet' }}{{ finished ? '. Nothing else fits, so these are the
-              tokens.' : '' }}
-            </p>
-          </div>
-          <button
-            type="button"
-            :on:click="merge()"
-            :attr:disabled="!ready || finished ? '' : null"
-            class="rounded-lg border-2 border-ink px-5 py-3 font-bold"
-          >
-            {{ ready || failed ? 'Glue the next pair' : 'Loading…' }}
-          </button>
-        </section>
-
-        <section :show="shown === 6" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">How it learned what to glue</h1>
-          <p>
-            Before training the model, its makers took a huge pile of text and
-            found the pair that appeared most often. They glued it, counted
-            again, and kept going until they had a list of about 260,000 pieces.
-          </p>
-          <p>The first five pieces on the list, and a very late one:</p>
-          <ul class="rounded-xl bg-panel p-5 flex flex-col gap-2 font-mono">
-            <li
-              :for="piece in listed([1256, 1257, 1258, 1259, 1260, 262084], ready)"
-              class="flex gap-4"
-            >
-              <span class="w-20 shrink-0 text-soft"
-                >{{ number(piece.order) }}</span
-              >
-              <b>{{ piece.text }}</b>
-            </li>
-          </ul>
-          <p>
-            When several pairs fit, the one nearest the top of the list gets
-            glued first.
-          </p>
-        </section>
-
-        <section :show="shown === 7" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">Capitals count too</h1>
-          <p>To the model, these are three different tokens:</p>
-          <ul class="flex flex-col gap-3">
-            <li :for="spelling in spellings">
-              <token-row :data="{ source: spelling }"></token-row>
-            </li>
-          </ul>
-          <p>
-            Nothing in these numbers says they mean the same animal. The model
-            has to learn that from examples.
-          </p>
-        </section>
-
-        <section :show="shown === 8" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">What has improved</h1>
-          <p>
-            Gluing pairs is an old idea, and it is still how it's done, but the
-            list has changed. Tokens needed:
-          </p>
-          <table class="w-full rounded-xl bg-panel text-left">
-            <thead>
-              <tr class="text-base text-soft">
-                <th class="p-3 font-normal">Text</th>
-                <th class="p-3 font-normal">GPT-2, 2019</th>
-                <th class="p-3 font-normal">Mistral 5, 2026</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr :for="row in comparison">
-                <td class="p-3">
-                  <span class="block text-base whitespace-pre-wrap"
-                    >{{ row.text }}</span
-                  >
-                  <span class="block text-sm text-soft">{{ row.name }}</span>
-                </td>
-                <td class="p-3">{{ row.gpt2 }}</td>
-                <td class="p-3 font-bold text-accent">{{ row.mistral }}</td>
-              </tr>
-            </tbody>
-          </table>
-          <p>
-            Mistral's list is five times as long, and covers many languages and
-            code. Fewer tokens means less work for the same text.
-          </p>
-        </section>
-
-        <section :show="shown === 9" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">The model never sees letters</h1>
-          <p>
-            How many times does “r” appear in “strawberry”? Easy for you. But
-            this is all the model gets:
-          </p>
-          <token-row :data="{ source: 'strawberry' }"></token-row>
-          <p>
-            The numbers don't say which letters are inside. That is one reason
-            language models have been oddly bad at spelling and counting
-            letters.
-          </p>
-        </section>
-
-        <section :show="shown === 10" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">What to remember</h1>
-          <ul class="flex flex-col gap-4">
-            <li class="border-t border-token pt-4">
-              A tokenizer turns text into a list of numbers.
-            </li>
-            <li class="border-t border-token pt-4">
-              Common words are one token. Rare ones are several.
-            </li>
-            <li class="border-t border-token pt-4">
-              The numbers are just positions in a list. They don't mean
-              anything.
-            </li>
-          </ul>
-          <p>
-            So where does meaning come from? That is the next chapter:
-            embeddings.
-          </p>
-        </section>
-      </main>
-
-      <nav class="flex justify-between gap-4 pt-8 pb-4 text-xl">
-        <button
-          type="button"
-          :on:click="goTo(step - 1)"
-          :attr:disabled="step === 1 ? '' : null"
-          class="rounded-lg px-5 py-3 border-2 border-soft"
-        >
-          Back
-        </button>
-        <button
-          type="button"
-          :show="step < steps.length"
-          :on:click="goTo(step + 1)"
-          class="rounded-lg px-8 py-3 bg-ink text-page font-bold"
-        >
-          Next
-        </button>
-        <a
-          :show="step === steps.length"
-          href="../"
-          class="rounded-lg px-8 py-3 bg-ink text-page font-bold no-underline"
-          >Done</a
-        >
-      </nav>
     </div>
-  </body>
-</html>
+    <p class="text-base text-soft" aria-live="polite">
+      {{ last ? 'Glued ' + last.left + ' + ' + last.right : 'Nothing glued yet'
+      }}{{ finished ? '. Nothing else fits, so these are the tokens.' : '' }}
+    </p>
+  </div>
+  <button
+    type="button"
+    :on:click="merge()"
+    :attr:disabled="!ready || finished ? '' : null"
+    class="rounded-lg border-2 border-ink px-5 py-3 font-bold"
+  >
+    {{ ready || failed ? 'Glue the next pair' : 'Loading…' }}
+  </button>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">How it learned what to glue</h1>
+  <p>
+    Before training the model, its makers took a huge pile of text and found the
+    pair that appeared most often. They glued it, counted again, and kept going
+    until they had a list of about 260,000 pieces.
+  </p>
+  <p>The first five pieces on the list, and a very late one:</p>
+  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-2 font-mono">
+    <li
+      :for="piece in listed([1256, 1257, 1258, 1259, 1260, 262084], ready)"
+      class="flex gap-4"
+    >
+      <span class="w-20 shrink-0 text-soft">{{ number(piece.order) }}</span>
+      <b>{{ piece.text }}</b>
+    </li>
+  </ul>
+  <p>
+    When several pairs fit, the one nearest the top of the list gets glued
+    first.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Capitals count too</h1>
+  <p>To the model, these are three different tokens:</p>
+  <ul class="flex flex-col gap-3">
+    <li :for="spelling in spellings">
+      <token-row :data="{ source: spelling }"></token-row>
+    </li>
+  </ul>
+  <p>
+    Nothing in these numbers says they mean the same animal. The model has to
+    learn that from examples.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What has improved</h1>
+  <p>
+    Gluing pairs is an old idea, and it is still how it's done, but the list has
+    changed. Tokens needed:
+  </p>
+  <table class="w-full rounded-xl bg-panel text-left">
+    <thead>
+      <tr class="text-base text-soft">
+        <th class="p-3 font-normal">Text</th>
+        <th class="p-3 font-normal">GPT-2, 2019</th>
+        <th class="p-3 font-normal">Mistral 5, 2026</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr :for="row in comparison">
+        <td class="p-3">
+          <span class="block text-base whitespace-pre-wrap"
+            >{{ row.text }}</span
+          >
+          <span class="block text-sm text-soft">{{ row.name }}</span>
+        </td>
+        <td class="p-3">{{ row.gpt2 }}</td>
+        <td class="p-3 font-bold text-accent">{{ row.mistral }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Mistral's list is five times as long, and covers many languages and code.
+    Fewer tokens means less work for the same text.
+  </p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The model never sees letters</h1>
+  <p>
+    How many times does “r” appear in “strawberry”? Easy for you. But this is
+    all the model gets:
+  </p>
+  <token-row :data="{ source: 'strawberry' }"></token-row>
+  <p>
+    The numbers don't say which letters are inside. That is one reason language
+    models have been oddly bad at spelling and counting letters.
+  </p>
+</section>
+
+<section :show="shown === 10" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      A tokenizer turns text into a list of numbers.
+    </li>
+    <li class="border-t border-token pt-4">
+      Common words are one token. Rare ones are several.
+    </li>
+    <li class="border-t border-token pt-4">
+      The numbers are just positions in a list. They don't mean anything.
+    </li>
+  </ul>
+  <p>So where does meaning come from? That is the next chapter: embeddings.</p>
+</section>

@@ -21,9 +21,8 @@
       <ol class="flex flex-col gap-2">
         <li :for="chapter in chapters">
           <a
-            :if="chapter.href"
             href="./"
-            :attr:href="chapter.href"
+            :attr:href="chapter.path + '/'"
             class="flex gap-4 items-center rounded-xl p-4 bg-panel text-ink no-underline hover:bg-token"
           >
             <span class="w-6 text-xl font-bold text-accent"
@@ -34,13 +33,6 @@
               <span class="block text-soft">{{ chapter.about }}</span>
             </span>
           </a>
-          <div
-            :if="!chapter.href"
-            class="flex gap-4 items-center px-4 py-2 text-soft"
-          >
-            <span class="w-6">{{ $index + 1 }}</span>
-            <span>{{ chapter.title }} (coming later)</span>
-          </div>
         </li>
       </ol>
     </main>

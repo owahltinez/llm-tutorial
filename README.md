@@ -8,15 +8,15 @@ are small enough; otherwise the page shows a recorded sample and says so.
 
 ## Layout
 
-*   `web/index.*`: the list of chapters
-*   `web/tokenizer/`: chapter 1, Mistral's tokenizer running live
+*   `web/chapters.ts`: the list of chapters, in order
+*   `web/<chapter>/`: a chapter's screens (`index.html`) and state (`index.ts`)
+*   `web/layout.html`, `web/chapter.ts`: the page around every chapter
 *   `web/theme.css`: colors for light and dark mode
-*   `src/tokenizer/merges.ts`: byte-pair merging, one step at a time
-*   `src/tokenizer/encoder.ts`: turns text into token IDs
-*   `src/tokenizer/*.json`: outputs recorded from Mistral's and OpenAI's own
-    libraries, for the comparison screen and the tests
-*   `scripts/record_tokens.py`: records those files
+*   `src/<chapter>/`: a chapter's logic, tests and recorded outputs
+*   `scripts/record_<chapter>.py`: records those outputs
+*   `scripts/ministral.py`: loads the model most chapters use
 *   `scripts/build.ts`: builds the site into `dist/`
+*   `scripts/walk.ts`: opens every screen of a chapter and saves screenshots
 
 ## Development
 
@@ -24,14 +24,27 @@ are small enough; otherwise the page shows a recorded sample and says so.
 bun install
 bun run start # build and serve
 bun run test
+bun run walk tokenizer # check every screen of a chapter, after a build
 ```
 
 Pushing to `main` deploys to GitHub Pages.
 
+## Writing a chapter
+
+*   One idea, one picture and at most one control per screen.
+*   Short sentences and everyday words. Explain a term the first time it's used.
+*   Every number comes from a real model or from code running on the page.
+    Recorded outputs are labeled as recorded, with the model's name.
+*   End with "What to remember": three facts and a pointer to the next chapter.
+
 ## Credits
 
-The tokenizer is from
+The first chapter's tokenizer is from
 [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
 by Mistral, under the
 [Mistral 5 Ecosystem Open-Weight License](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md).
 The site serves a copy of that license next to the tokenizer's vocabulary.
+
+Most other outputs come from
+[Ministral 3 3B](https://huggingface.co/mistralai/Ministral-3-3B-Base-2512) by
+Mistral (Apache 2.0).
