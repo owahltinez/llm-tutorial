@@ -18,6 +18,9 @@ interface Token {
 }
 
 const STEPS = 9;
+// Matches duration-150 in the page.
+const FADE_MS = 150;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const visible = (piece: string) =>
   tokenText(piece).replaceAll(" ", "␣").replaceAll("\n", "⏎");
 const hashStep = () =>
@@ -28,6 +31,8 @@ let ids = new Map<string, number>();
 
 const state = {
   step: hashStep(),
+  shown: hashStep(),
+  fading: false,
   steps: Array.from({ length: STEPS }, (_, i) => i + 1),
   ready: false,
   failed: false,
@@ -101,8 +106,14 @@ initMancha({
   callback: async (renderer) => {
     $ = renderer.$ as unknown as typeof state;
     await renderer.mount(document.body);
-    window.addEventListener("hashchange", () => {
+    window.addEventListener("hashchange", async () => {
       $.step = hashStep();
+      if (!reducedMotion.matches) {
+        $.fading = true;
+        await new Promise((done) => setTimeout(done, FADE_MS));
+      }
+      $.shown = $.step;
+      $.fading = false;
       scrollTo(0, 0);
     });
     window.addEventListener("keydown", (event) => {

@@ -32,12 +32,15 @@
         <span>Tokens, {{ step }} of {{ steps.length }}</span>
       </header>
 
-      <main class="flex-1 text-xl leading-relaxed">
+      <main
+        class="flex-1 text-xl leading-relaxed transition-opacity duration-150"
+        :class="fading ? 'opacity-0' : ''"
+      >
         <p :show="failed" role="alert" class="rounded-lg bg-panel p-4 mb-6">
           The tokenizer didn't load. Check your connection and refresh the page.
         </p>
 
-        <section :show="step === 1" class="flex flex-col gap-6">
+        <section :show="shown === 1" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">Models only understand numbers</h1>
           <p>
             A language model does arithmetic. You can't do arithmetic on the
@@ -54,7 +57,7 @@
           </div>
         </section>
 
-        <section :show="step === 2" class="flex flex-col gap-6">
+        <section :show="shown === 2" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">Try it</h1>
           <p>
             This is the tokenizer from Mistral 5, released in December 2026.
@@ -78,7 +81,7 @@
           </p>
         </section>
 
-        <section :show="step === 3" class="flex flex-col gap-6">
+        <section :show="shown === 3" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">Why not whole words?</h1>
           <p>
             Then the list would need every word, name and typo anyone could ever
@@ -96,7 +99,7 @@
           </p>
         </section>
 
-        <section :show="step === 4" class="flex flex-col gap-6">
+        <section :show="shown === 4" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">Tokens are built by gluing</h1>
           <p>
             Start with single letters. Glue one pair together. Repeat until
@@ -138,7 +141,7 @@
           </button>
         </section>
 
-        <section :show="step === 5" class="flex flex-col gap-6">
+        <section :show="shown === 5" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">How it learned what to glue</h1>
           <p>
             Before training the model, its makers took a huge pile of text and
@@ -163,7 +166,7 @@
           </p>
         </section>
 
-        <section :show="step === 6" class="flex flex-col gap-6">
+        <section :show="shown === 6" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">Spaces and capitals count</h1>
           <p>
             A space usually belongs to the word after it. So the model sees five
@@ -180,7 +183,7 @@
           </p>
         </section>
 
-        <section :show="step === 7" class="flex flex-col gap-6">
+        <section :show="shown === 7" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">What has improved</h1>
           <p>
             Gluing pairs is an old idea, and it is still how it's done, but the
@@ -213,7 +216,7 @@
           </p>
         </section>
 
-        <section :show="step === 8" class="flex flex-col gap-6">
+        <section :show="shown === 8" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">The model never sees letters</h1>
           <p>
             How many times does “r” appear in “strawberry”? Easy for you. But
@@ -227,7 +230,7 @@
           </p>
         </section>
 
-        <section :show="step === 9" class="flex flex-col gap-6">
+        <section :show="shown === 9" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">What to remember</h1>
           <ul class="flex flex-col gap-4">
             <li class="border-t border-token pt-4">
