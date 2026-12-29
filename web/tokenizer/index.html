@@ -82,6 +82,24 @@
         </section>
 
         <section :show="shown === 3" class="flex flex-col gap-6">
+          <h1 class="text-4xl font-bold">The space is part of the token</h1>
+          <p>
+            Almost every word comes after a space. A separate token for each
+            space would nearly double the count, so the space is stored with the
+            word after it.
+          </p>
+          <token-row :data="{ source: 'fun is fun' }"></token-row>
+          <p>
+            So “fun” and “␣fun” are two different tokens, with different
+            numbers.
+          </p>
+          <p>
+            It also makes it easy to turn tokens back into text. Put the pieces
+            side by side and the spaces are already there.
+          </p>
+        </section>
+
+        <section :show="shown === 4" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">Why not whole words?</h1>
           <p>
             Then the list would need every word, name and typo anyone could ever
@@ -99,7 +117,7 @@
           </p>
         </section>
 
-        <section :show="shown === 4" class="flex flex-col gap-6">
+        <section :show="shown === 5" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">Tokens are built by gluing</h1>
           <p>
             Start with single letters. Glue one pair together. Repeat until
@@ -141,7 +159,7 @@
           </button>
         </section>
 
-        <section :show="shown === 5" class="flex flex-col gap-6">
+        <section :show="shown === 6" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">How it learned what to glue</h1>
           <p>
             Before training the model, its makers took a huge pile of text and
@@ -166,12 +184,9 @@
           </p>
         </section>
 
-        <section :show="shown === 6" class="flex flex-col gap-6">
-          <h1 class="text-4xl font-bold">Spaces and capitals count</h1>
-          <p>
-            A space usually belongs to the word after it. So the model sees five
-            different things here:
-          </p>
+        <section :show="shown === 7" class="flex flex-col gap-6">
+          <h1 class="text-4xl font-bold">Capitals count too</h1>
+          <p>To the model, these are three different tokens:</p>
           <ul class="flex flex-col gap-3">
             <li :for="spelling in spellings">
               <token-row :data="{ source: spelling }"></token-row>
@@ -183,7 +198,7 @@
           </p>
         </section>
 
-        <section :show="shown === 7" class="flex flex-col gap-6">
+        <section :show="shown === 8" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">What has improved</h1>
           <p>
             Gluing pairs is an old idea, and it is still how it's done, but the
@@ -216,7 +231,7 @@
           </p>
         </section>
 
-        <section :show="shown === 8" class="flex flex-col gap-6">
+        <section :show="shown === 9" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">The model never sees letters</h1>
           <p>
             How many times does “r” appear in “strawberry”? Easy for you. But
@@ -230,7 +245,7 @@
           </p>
         </section>
 
-        <section :show="shown === 9" class="flex flex-col gap-6">
+        <section :show="shown === 10" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">What to remember</h1>
           <ul class="flex flex-col gap-4">
             <li class="border-t border-token pt-4">

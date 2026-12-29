@@ -17,7 +17,7 @@ interface Token {
   id: number;
 }
 
-const STEPS = 9;
+const STEPS = 10;
 // Matches duration-150 in the page.
 const FADE_MS = 150;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,13 +36,13 @@ const state = {
   steps: Array.from({ length: STEPS }, (_, i) => i + 1),
   ready: false,
   failed: false,
-  text: "Hello! Tokenizers are surprisingly fun.",
+  text: "Hello! Tokenizers are fun.",
   word: "strawberry",
   pieces: splitBytes("strawberry"),
   last: null as Merge | null,
   finished: false,
   sentence: "The cat ate my ratatouille",
-  spellings: ["cat", " cat", "Cat", " Cat", "CAT"],
+  spellings: ["cat", "Cat", "CAT"],
   comparison,
   visible,
   number: (n: number) => n.toLocaleString("en"),
