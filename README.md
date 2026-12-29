@@ -39,7 +39,7 @@ Pushing to `main` deploys to GitHub Pages.
 
 ## Credits
 
-The first chapter's tokenizer is from
+The tokenizer in chapter 1 and the experts in chapter 12 are from
 [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
 by Mistral, under the
 [Mistral 5 Ecosystem Open-Weight License](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md).
