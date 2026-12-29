@@ -5,7 +5,6 @@
     "": {
       "name": "llm-tutorial",
       "dependencies": {
-        "@huggingface/tokenizers": "0.3.0",
         "mancha": "0.32.1",
       },
       "devDependencies": {
@@ -37,8 +36,6 @@
     "@csstools/css-tokenizer": ["@csstools/css-tokenizer@4.0.3", "", {}, "sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA=="],
 
     "@exodus/bytes": ["@exodus/bytes@1.16.0", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA=="],
-
-    "@huggingface/tokenizers": ["@huggingface/tokenizers@0.3.0", "", {}, "sha512-QcDF5ptcpX7hy2UBY2cMfNXnixwlvnIfEb8KQQU+UrrpPJZ9DCCuD5aBYfhrAQB0Q/IL7R3aOOXKoCWEUUJkUA=="],
 
     "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.14", "", {}, "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q=="],
 

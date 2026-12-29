@@ -9,7 +9,6 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@huggingface/tokenizers": "0.3.0",
     "mancha": "0.32.1"
   },
   "devDependencies": {

@@ -3,7 +3,7 @@
 How language models work, one small idea per screen:
 <https://owahltinez.github.io/llm-tutorial>
 
-Every output shown comes from a real model. Models run in the browser when they
+Every output shown is actual model output. Models run in the browser when they
 are small enough; otherwise the page shows a recorded sample and says so.
 
 ## Layout
@@ -12,6 +12,7 @@ are small enough; otherwise the page shows a recorded sample and says so.
 *   `web/tokenizer/`: chapter 1, Mistral's tokenizer running live
 *   `web/theme.css`: colors for light and dark mode
 *   `src/tokenizer/merges.ts`: byte-pair merging, one step at a time
+*   `src/tokenizer/encoder.ts`: turns text into token IDs
 *   `src/tokenizer/*.json`: outputs recorded from Mistral's and OpenAI's own
     libraries, for the comparison screen and the tests
 *   `scripts/record_tokens.py`: records those files
@@ -30,6 +31,7 @@ Pushing to `main` deploys to GitHub Pages.
 ## Credits
 
 The tokenizer is from
-[Ministral 3](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512) by
-Mistral AI (Apache 2.0). It runs on
-[tokenizers.js](https://github.com/huggingface/tokenizers.js) (Apache 2.0).
+[Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
+by Mistral, under the
+[Mistral 5 Ecosystem Open-Weight License](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md).
+The site serves a copy of that license next to the tokenizer's vocabulary.

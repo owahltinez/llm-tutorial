@@ -1,19 +1,37 @@
-import { cp, exists, mkdir, rm } from "node:fs/promises";
+import { cp, exists, rm } from "node:fs/promises";
+import type { Vocabulary } from "../src/tokenizer/encoder";
+import { byteChars } from "../src/tokenizer/merges";
 
-const TOKENIZER =
-  "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512/resolve/d07744a1b69c36ce86636d90ac03c7ca710d40d4";
-const CACHE = ".cache/mistral";
+const MODEL =
+  "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/resolve/001e8a39c5a0559a4da5683056bcc5547f0a2a18";
+const CACHE = ".cache/mistral-5";
 const PAGES = ["index", "tokenizer/index"];
 
-export async function fetchTokenizer(): Promise<string> {
-  await mkdir(CACHE, { recursive: true });
-  for (const name of ["tokenizer.json", "tokenizer_config.json"]) {
-    if (await exists(`${CACHE}/${name}`)) continue;
-    const response = await fetch(`${TOKENIZER}/${name}`);
+async function download(name: string) {
+  const path = `${CACHE}/${name}`;
+  if (!(await exists(path))) {
+    const response = await fetch(`${MODEL}/${name}`);
     if (!response.ok) throw new Error(`${response.status} for ${response.url}`);
-    await Bun.write(`${CACHE}/${name}`, response);
+    await Bun.write(path, response);
   }
-  return CACHE;
+  return Bun.file(path);
+}
+
+/** Keeps only what the page needs from Mistral's tokenizer file. */
+export async function fetchVocabulary(): Promise<Vocabulary> {
+  const { config, vocab } = await (await download("tekken.json")).json();
+  const firstId: number = config.default_num_special_tokens;
+  const used: { token_bytes: string }[] = vocab.slice(
+    0,
+    config.default_vocab_size - firstId,
+  );
+  return {
+    pattern: config.pattern,
+    firstId,
+    pieces: used.map(({ token_bytes }) =>
+      byteChars(Buffer.from(token_bytes, "base64")).join(""),
+    ),
+  };
 }
 
 if (import.meta.main) {
@@ -26,5 +44,9 @@ if (import.meta.main) {
   });
   for (const page of PAGES) await cp(`web/${page}.html`, `dist/${page}.html`);
   await cp("web/theme.css", "dist/theme.css");
-  await cp(await fetchTokenizer(), "dist/mistral", { recursive: true });
+  await Bun.write(
+    "dist/mistral/vocabulary.json",
+    JSON.stringify(await fetchVocabulary()),
+  );
+  await Bun.write("dist/mistral/LICENSE.md", await download("LICENSE.md"));
 }

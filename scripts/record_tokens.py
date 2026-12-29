@@ -34,7 +34,7 @@ TRICKY = [
 def main(out: pathlib.Path) -> None:
     """Writes comparison.json and mistral-ids.json to OUT."""
     path = huggingface_hub.hf_hub_download(
-        "mistralai/Ministral-3-3B-Instruct-2512", "tekken.json"
+        "mistralai/NemoChonk-Nano-95B-A7B-Preview", "tekken.json"
     )
     mistral = Tekkenizer.from_file(path)
     gpt2 = tiktoken.get_encoding("gpt2")

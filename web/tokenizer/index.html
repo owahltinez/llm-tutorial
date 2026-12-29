@@ -50,15 +50,15 @@
           <div class="rounded-xl bg-panel p-5 text-center">
             <p class="text-2xl mb-2">The cat sat</p>
             <p class="text-soft mb-2" aria-hidden="true">↓</p>
-            <p class="text-2xl font-mono text-accent">1784 7990 4846</p>
+            <p class="text-2xl font-mono text-accent">2599 11218 12921</p>
           </div>
         </section>
 
         <section :show="step === 2" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">Try it</h1>
           <p>
-            This is the real tokenizer from Ministral 3, one of Mistral's recent
-            models. Type anything.
+            This is the tokenizer from Mistral 5, released in December 2026.
+            Type anything.
           </p>
           <input
             type="text"
@@ -105,7 +105,7 @@
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
-              :for="example in ['strawberry', 'banana', 'tokenizer']"
+              :for="example in ['strawberry', 'pineapple', 'tokenizer']"
               :on:click="startWord(example)"
               :attr:aria-pressed="word === example"
               class="rounded-lg border-2 border-token px-4 py-2 aria-pressed:bg-token"
@@ -143,12 +143,12 @@
           <p>
             Before training the model, its makers took a huge pile of text and
             found the pair that appeared most often. They glued it, counted
-            again, and repeated that about 130,000 times.
+            again, and kept going until they had a list of about 260,000 pieces.
           </p>
-          <p>The first five pieces it learned, and a very late one:</p>
+          <p>The first five pieces on the list, and a very late one:</p>
           <ul class="rounded-xl bg-panel p-5 flex flex-col gap-2 font-mono">
             <li
-              :for="piece in learned([1256, 1257, 1258, 1259, 1260, 131047], ready)"
+              :for="piece in listed([1256, 1257, 1258, 1259, 1260, 262084], ready)"
               class="flex gap-4"
             >
               <span class="w-20 shrink-0 text-soft"
@@ -157,7 +157,10 @@
               <b>{{ piece.text }}</b>
             </li>
           </ul>
-          <p>When several pairs fit, the one learned first gets glued first.</p>
+          <p>
+            When several pairs fit, the one nearest the top of the list gets
+            glued first.
+          </p>
         </section>
 
         <section :show="step === 6" class="flex flex-col gap-6">
@@ -180,15 +183,15 @@
         <section :show="step === 7" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">What has improved</h1>
           <p>
-            Gluing pairs is an old idea, and it is still how it's done. What
-            changed is the list. Tokens needed:
+            Gluing pairs is an old idea, and it is still how it's done, but the
+            list has changed. Tokens needed:
           </p>
           <table class="w-full rounded-xl bg-panel text-left">
             <thead>
               <tr class="text-base text-soft">
                 <th class="p-3 font-normal">Text</th>
                 <th class="p-3 font-normal">GPT-2, 2019</th>
-                <th class="p-3 font-normal">Mistral</th>
+                <th class="p-3 font-normal">Mistral 5, 2026</th>
               </tr>
             </thead>
             <tbody>
@@ -205,8 +208,8 @@
             </tbody>
           </table>
           <p>
-            Mistral's list is more than twice as long, and was learned from many
-            languages and code. Fewer tokens means less work for the same text.
+            Mistral's list is five times as long, and covers many languages and
+            code. Fewer tokens means less work for the same text.
           </p>
         </section>
 
@@ -227,14 +230,15 @@
         <section :show="step === 9" class="flex flex-col gap-6">
           <h1 class="text-4xl font-bold">What to remember</h1>
           <ul class="flex flex-col gap-4">
-            <li class="rounded-xl bg-panel p-4">
+            <li class="border-t border-token pt-4">
               A tokenizer turns text into a list of numbers.
             </li>
-            <li class="rounded-xl bg-panel p-4">
+            <li class="border-t border-token pt-4">
               Common words are one token. Rare ones are several.
             </li>
-            <li class="rounded-xl bg-panel p-4">
-              The numbers are just positions in a list. They carry no meaning.
+            <li class="border-t border-token pt-4">
+              The numbers are just positions in a list. They don't mean
+              anything.
             </li>
           </ul>
           <p>

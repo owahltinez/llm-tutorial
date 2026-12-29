@@ -1,6 +1,10 @@
-import { Tokenizer } from "@huggingface/tokenizers";
 import { initMancha } from "mancha/browser";
 import comparison from "../../src/tokenizer/comparison.json";
+import {
+  encode,
+  numberPieces,
+  type Vocabulary,
+} from "../../src/tokenizer/encoder";
 import {
   type Merge,
   mergeOnce,
@@ -19,14 +23,8 @@ const visible = (piece: string) =>
 const hashStep = () =>
   Math.min(Math.max(Number(location.hash.slice(1)) || 1, 1), STEPS);
 
-let tokenizer: Tokenizer | undefined;
+let vocabulary: Vocabulary | undefined;
 let ids = new Map<string, number>();
-
-async function loadJson(name: string) {
-  const response = await fetch(`../mistral/${name}`);
-  if (!response.ok) throw new Error(`${response.status} for ${response.url}`);
-  return response.json();
-}
 
 const state = {
   step: hashStep(),
@@ -48,21 +46,19 @@ const state = {
   },
   // `ready` is a parameter so that templates update once the tokenizer loads.
   tokens(text: string, ready: boolean): Token[] {
-    if (!ready || !tokenizer) return [];
-    const encoded = tokenizer.encode(text, {
-      add_special_tokens: false,
-    });
-    return encoded.ids.map((id, i) => ({
+    if (!ready || !vocabulary) return [];
+    return encode(text, vocabulary.pattern, ids).map(({ piece, id }) => ({
       id,
-      text: visible(encoded.tokens[i]),
+      text: visible(piece),
     }));
   },
-  // Piece numbers follow the order they were learned, after 1,256 fixed ones.
-  learned(numbers: number[], ready: boolean) {
-    if (!ready) return [];
+  // The first 1,256 numbers are special tokens and single bytes.
+  listed(numbers: number[], ready: boolean) {
+    if (!ready || !vocabulary) return [];
+    const { pieces, firstId } = vocabulary;
     return numbers.map((id) => ({
       order: id - 1255,
-      text: visible(tokenizer?.id_to_token(id) ?? ""),
+      text: visible(pieces[id - firstId]),
     }));
   },
   startWord(word: string) {
@@ -85,12 +81,11 @@ let $: typeof state = state;
 
 async function loadTokenizer() {
   try {
-    const [json, config] = await Promise.all([
-      loadJson("tokenizer.json"),
-      loadJson("tokenizer_config.json"),
-    ]);
-    tokenizer = new Tokenizer(json, config);
-    ids = tokenizer.get_vocab();
+    const response = await fetch("../mistral/vocabulary.json");
+    if (!response.ok) throw new Error(`${response.status} for ${response.url}`);
+    const loaded: Vocabulary = await response.json();
+    vocabulary = loaded;
+    ids = numberPieces(loaded);
     $.ready = true;
   } catch (error) {
     console.error("tokenizer failed to load", { error });

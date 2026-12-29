@@ -5,7 +5,7 @@ export interface Merge {
   pieces: string[];
 }
 
-// Tokenizer files write each byte as a printable character; unprintable bytes shift past 255.
+// Pieces hold each byte as a printable character; unprintable bytes shift past 255.
 const BYTE_TO_CHAR: string[] = [];
 for (let byte = 0, shifted = 256; byte < 256; byte++) {
   const printable = (byte > 32 && byte < 127) || (byte > 160 && byte !== 173);
@@ -13,9 +13,14 @@ for (let byte = 0, shifted = 256; byte < 256; byte++) {
 }
 const CHAR_TO_BYTE = new Map(BYTE_TO_CHAR.map((char, byte) => [char, byte]));
 
+/** Writes each byte as the character that stands for it in a piece. */
+export function byteChars(bytes: Uint8Array): string[] {
+  return [...bytes].map((byte) => BYTE_TO_CHAR[byte]);
+}
+
 /** Splits text into single bytes, the pieces merging starts from. */
 export function splitBytes(text: string): string[] {
-  return [...new TextEncoder().encode(text)].map((byte) => BYTE_TO_CHAR[byte]);
+  return byteChars(new TextEncoder().encode(text));
 }
 
 /** Turns a piece back into readable text, or hex if it is part of a character. */
