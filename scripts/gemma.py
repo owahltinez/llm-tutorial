@@ -35,7 +35,10 @@ class RemoteFile:
 
     def read(self, start: int, end: int) -> bytes:
         """Returns the bytes from START up to END."""
-        return self._files.cat_file(self._path, start=start, end=end)
+        # Without this, every read also fetches the next few megabytes.
+        return self._files.cat_file(
+            self._path, start=start, end=end, cache_type="none"
+        )
 
 
 class TableRows(torch.nn.Module):
