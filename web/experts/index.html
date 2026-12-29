@@ -1,3 +1,260 @@
+<template is="shared-experts">
+  <div class="flex flex-col gap-2">
+    <div :for="sentence in bySentence(tokens)" class="flex flex-wrap gap-1">
+      <button
+        type="button"
+        :for="token in sentence"
+        :on:click="compared[block] = tokens.indexOf(token)"
+        :attr:aria-pressed="tokens[compared[block]] === token"
+        class="rounded-lg border-2 px-2 py-1 text-center"
+        :class="(tokens[compared[block]] === token ? 'border-accent ' : 'border-page ') + (sharedCount(token, tokens[compared[block]]) ? 'bg-token' : 'bg-panel')"
+      >
+        <span class="block text-base leading-tight">{{ token.text }}</span>
+        <span class="block text-sm leading-tight text-soft"
+          >{{ sharedCount(token, tokens[compared[block]]) }}</span
+        >
+      </button>
+    </div>
+  </div>
+</template>
+
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">Every word pays for everything</h1>
+  <p>
+    Most of a model's weights are in its MLPs. Make them bigger, and the model
+    can store more of what it learned.
+  </p>
+  <p>But every token has to go through all of it:</p>
+  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-3">
+    <li
+      :for="token in prompt.slice(1, 4)"
+      class="flex items-center gap-3 text-base"
+    >
+      <span class="w-20 shrink-0">{{ token.text }}</span>
+      <span class="flex-1 rounded bg-token py-2 text-center"
+        >the whole MLP</span
+      >
+    </li>
+  </ul>
+  <p>
+    Twice the MLP means twice the work, even for “of”. Could a token use only
+    the part it needs?
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Many small MLPs</h1>
+  <p>
+    Mistral 5 Nano has 512 small MLPs in one block, side by side. Each one is
+    called an <b>expert</b>. A token uses just 10 of them.
+  </p>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-3">
+    <svg
+      viewBox="-1 -1 33 17"
+      role="img"
+      aria-label="512 dots, 10 of them highlighted"
+      class="w-full"
+    >
+      <path
+        :attr:d="allExperts"
+        stroke="currentColor"
+        stroke-width="0.6"
+        stroke-linecap="round"
+        class="text-token"
+      ></path>
+      <path
+        :attr:d="expertDots(prompt[3])"
+        stroke="currentColor"
+        stroke-width="0.9"
+        stroke-linecap="round"
+        class="text-accent"
+      ></path>
+    </svg>
+    <p class="text-base">
+      The 10 experts used for “France” in “The capital of France is”
+    </p>
+  </div>
+  <p>The other 502 do nothing for this token.</p>
+  <p class="text-base text-soft">
+    Gemma 4 E2B, used in the other chapters, has no experts, so this chapter
+    goes back to Mistral 5 Nano from chapter 1. The examples were recorded from
+    it.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">A router picks them</h1>
+  <p>
+    Next to the experts is a small <b>router</b>. It gives every expert a score
+    for this token and keeps ten. Pick a token:
+  </p>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="token in prompt"
+      :on:click="asked = $index"
+      :attr:aria-pressed="asked === $index"
+      class="rounded-lg border-2 border-token px-3 py-2 text-base aria-pressed:bg-token"
+    >
+      {{ token.text }}
+    </button>
+  </div>
+  <ol
+    class="rounded-xl bg-panel p-4 flex flex-col gap-1 text-base"
+    aria-live="polite"
+  >
+    <li
+      :for="expert in prompt[asked].experts"
+      class="flex items-center gap-3 leading-tight"
+    >
+      <span class="w-24 shrink-0">Expert {{ expert }}</span>
+      <span class="flex-1" aria-hidden="true">
+        <span
+          class="block h-2 rounded bg-accent"
+          :attr:style="'width: ' + prompt[asked].shares[$index] * 100 + '%'"
+        ></span>
+      </span>
+      <span class="w-12 text-right"
+        >{{ percent(prompt[asked].shares[$index]) }}</span
+      >
+    </li>
+  </ol>
+  <p>
+    Each of the ten works on the token. Their answers are mixed in these
+    proportions.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">First, the word decides</h1>
+  <p>
+    Tap a token. The numbers show how many of its 10 experts the others use too.
+  </p>
+  <shared-experts :data="{ tokens: early, block: 'early' }"></shared-experts>
+  <p>
+    On average, the same word in two sentences shares
+    <b>{{ averages.earlySameWord }}</b> experts. Two different words share
+    <b>{{ averages.earlyDifferent }}</b>.
+  </p>
+  <p class="text-base text-soft">
+    This is block 4 of 40, the first one with experts.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Later, the sentence counts too</h1>
+  <p>The same sentences in block 11. Look at the two about cooking:</p>
+  <shared-experts :data="{ tokens: late, block: 'late' }"></shared-experts>
+  <p>
+    Different words from the cooking sentences now share
+    <b>{{ averages.lateCooking }}</b> experts on average. A cooking word and a
+    word from another sentence share <b>{{ averages.lateMixed }}</b>.
+  </p>
+  <p class="text-base text-soft">
+    The change isn't steady. Some blocks in between still go mostly by the word.
+  </p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Is there a cooking expert?</h1>
+  <p>Expert 310 in block 11 looks like one. It was used for these tokens:</p>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-2">
+    <p :for="sentence in bySentence(late)">
+      <span
+        :for="token in sentence"
+        class="whitespace-pre-wrap"
+        :class="usesExpert(token, 310) ? 'text-accent font-bold underline' : ''"
+        >{{ token.text }}</span
+      >
+    </p>
+  </div>
+  <p>
+    That is {{ countUsing(310, true) }} cooking tokens, and {{ countUsing(310,
+    false) }} others.
+  </p>
+  <p>
+    But both sentences are also short instructions. Maybe that is what it reacts
+    to. Six sentences can't tell us.
+  </p>
+  <p>Nobody gave it a job. The router and the experts learn together.</p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">A big model with little work</h1>
+  <p>
+    Mistral 5 Nano has 95.2 billion weights. For each token it uses 6.7 billion
+    of them, about 7%.
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-4 text-base">
+    <div class="flex flex-col gap-1">
+      <span>All its weights: 95.2 billion</span>
+      <span class="block h-4 rounded bg-token" aria-hidden="true"></span>
+    </div>
+    <div class="flex flex-col gap-1">
+      <span>Used for one token: 6.7 billion</span>
+      <span
+        class="block h-4 rounded bg-accent"
+        :attr:style="'width: ' + (6.7 / 95.2) * 100 + '%'"
+        aria-hidden="true"
+      ></span>
+    </div>
+  </div>
+  <p>
+    So it can store what a big model stores, for about the work of a model with
+    7 billion weights.
+  </p>
+  <p>This design is called a <b>mixture of experts</b>.</p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">It still needs the memory</h1>
+  <p>
+    {{ expertBlocks }} of the 40 blocks have experts, {{ expertCount }} in
+    total. To read “The capital of France is”, the model used {{ usedCount }}:
+  </p>
+  <svg
+    viewBox="-1 -1 129 113"
+    role="img"
+    aria-label="One dot for every expert, with the used ones highlighted"
+    class="w-full rounded-xl bg-panel"
+  >
+    <path
+      :attr:d="everyExpert"
+      stroke="currentColor"
+      stroke-width="0.6"
+      stroke-linecap="round"
+      class="text-token"
+    ></path>
+    <path
+      :attr:d="usedExperts"
+      stroke="currentColor"
+      stroke-width="1"
+      stroke-linecap="round"
+      class="text-accent"
+    ></path>
+  </svg>
+  <p>
+    Other text needs other experts, so all of them have to be loaded and
+    waiting.
+  </p>
+  <p><b>Experts save work, but they don't save memory.</b></p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      A mixture of experts has many small MLPs. Each token uses only a few.
+    </li>
+    <li class="border-t border-token pt-4">
+      A router picks them, first by the word, later also by its sentence.
+    </li>
+    <li class="border-t border-token pt-4">
+      This saves work, but every expert still has to be in memory.
+    </li>
+  </ul>
+  <p>
+    What else are people trying? The last chapter looks at newer ideas, such as
+    looping and running memory.
+  </p>
 </section>
