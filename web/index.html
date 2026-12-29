@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="How language models work, one idea at a time."
+    >
+    <title>How language models work</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="theme.css">
+    <script src="index.js"></script>
+  </head>
+  <body class="bg-page text-ink font-sans">
+    <main class="max-w-[36rem] mx-auto px-5 py-12">
+      <h1 class="text-4xl font-bold mb-4">How language models work</h1>
+      <p class="text-xl text-soft mb-10">
+        One small idea per screen. The outputs come from real models.
+      </p>
+      <ol class="flex flex-col gap-2">
+        <li :for="chapter in chapters">
+          <a
+            :if="chapter.href"
+            href="./"
+            :attr:href="chapter.href"
+            class="flex gap-4 items-center rounded-xl p-4 bg-panel text-ink no-underline hover:bg-token"
+          >
+            <span class="w-6 text-xl font-bold text-accent"
+              >{{ $index + 1 }}</span
+            >
+            <span>
+              <span class="block text-xl font-bold">{{ chapter.title }}</span>
+              <span class="block text-soft">{{ chapter.about }}</span>
+            </span>
+          </a>
+          <div
+            :if="!chapter.href"
+            class="flex gap-4 items-center px-4 py-2 text-soft"
+          >
+            <span class="w-6">{{ $index + 1 }}</span>
+            <span>{{ chapter.title }} (coming later)</span>
+          </div>
+        </li>
+      </ol>
+    </main>
+  </body>
+</html>

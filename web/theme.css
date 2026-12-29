@@ -1,0 +1,22 @@
+:root {
+  --color-page: #ffffff;
+  --color-ink: #10233a;
+  --color-soft: #52667c;
+  --color-panel: #eaf4fc;
+  --color-token: #bfe3fb;
+  --color-accent: #d6266a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: #0a2540;
+    --color-ink: #ffffff;
+    --color-soft: #b3c9de;
+    --color-panel: #143a60;
+    --color-token: #2b5f8c;
+    --color-accent: #ff7da2;
+  }
+}
+html {
+  background: var(--color-page);
+  color-scheme: light dark;
+}

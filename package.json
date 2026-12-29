@@ -1,0 +1,20 @@
+{
+  "name": "llm-tutorial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "start": "bun run build && python3 -m http.server -d dist 4190",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.3.0",
+    "mancha": "0.32.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}
