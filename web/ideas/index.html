@@ -255,16 +255,14 @@
       </dd>
     </div>
     <div class="border-t border-token pt-4">
-      <dt class="font-bold">Still open</dt>
-      <dd>
-        How many loops are worth it, and how many blocks should look back.
-      </dd>
+      <dt class="font-bold">Not known yet</dt>
+      <dd>How many loops to run, and how many blocks should look back.</dd>
     </div>
   </dl>
 </section>
 
 <section :show="shown === 9" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">The whole path</h1>
+  <h1 class="text-4xl font-bold">The full path</h1>
   <p>How your text gets its next word, chapter by chapter:</p>
   <ol class="flex flex-col">
     <li :for="stop in path" class="border-t border-token py-2">
