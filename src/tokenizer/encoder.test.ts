@@ -1,9 +1,10 @@
 import { expect, test } from "bun:test";
-import { fetchVocabulary } from "../../scripts/build";
-import { encode, numberPieces } from "./encoder";
+import { encode, numberPieces, type Vocabulary } from "./encoder";
 import recorded from "./mistral-ids.json";
 
-const vocabulary = await fetchVocabulary();
+const vocabulary: Vocabulary = await Bun.file(
+  "src/tokenizer/mistral/vocabulary.json",
+).json();
 const ids = numberPieces(vocabulary);
 
 test.each(recorded)("agrees with Mistral's own library on %p", (sample) => {
