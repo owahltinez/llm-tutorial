@@ -39,6 +39,9 @@ async function walk(
   await page.goto(`${site}${chapter}/`);
   await page.locator("section").filter({ visible: true }).first().waitFor();
   await page.waitForTimeout(1000);
+  // Browsers cache files separately, so a new page could get an old script.
+  if (await page.locator("script[src], link[rel=stylesheet]").count())
+    problems.push(`${name}: script or styles are not inlined`);
   const count = await page.locator("section").count();
   for (let step = 1; step <= count; step++) {
     if (step > 1) await page.click("nav >> text=Next");

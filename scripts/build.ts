@@ -1,6 +1,22 @@
 import { cp, rm } from "node:fs/promises";
 import { CHAPTERS } from "../web/chapters";
 
+/** Writes a page with its script and styles inside, so they can't mismatch. */
+async function writePage(path: string, html: string) {
+  const script = await Bun.file(`dist/${path}index.js`).text();
+  const styles = await Bun.file("web/theme.css").text();
+  await Bun.write(
+    `dist/${path}index.html`,
+    html
+      .replace(/<link rel="stylesheet".*?>/, () => `<style>${styles}</style>`)
+      .replace(
+        '<script src="index.js"></script>',
+        () => `<script>${script.replaceAll("</script", "<\\/script")}</script>`,
+      ),
+  );
+  await rm(`dist/${path}index.js`);
+}
+
 /** Puts each chapter's screens into the shared layout. */
 async function writeChapters() {
   const layout = await Bun.file("web/layout.html").text();
@@ -13,8 +29,8 @@ async function writeChapters() {
       NEXT_LABEL: next ? "Next chapter" : "All chapters",
       SECTIONS: await Bun.file(`web/${path}/index.html`).text(),
     };
-    await Bun.write(
-      `dist/${path}/index.html`,
+    await writePage(
+      `${path}/`,
       layout.replace(/%([A-Z_]+)%/g, (_, name) => values[name]),
     );
   }
@@ -31,6 +47,5 @@ await Bun.build({
   minify: true,
 });
 await writeChapters();
-for (const name of ["index.html", "theme.css"])
-  await cp(`web/${name}`, `dist/${name}`);
+await writePage("", await Bun.file("web/index.html").text());
 await cp("src/tokenizer/mistral", "dist/mistral", { recursive: true });

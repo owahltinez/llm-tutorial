@@ -23,7 +23,9 @@ let vocabulary: Vocabulary | undefined;
 let ids = new Map<string, number>();
 
 async function loadTokenizer() {
-  const response = await fetch("../mistral/vocabulary.json");
+  const response = await fetch("../mistral/vocabulary.json", {
+    cache: "no-cache",
+  });
   if (!response.ok) throw new Error(`${response.status} for ${response.url}`);
   const loaded: Vocabulary = await response.json();
   vocabulary = loaded;
