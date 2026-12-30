@@ -6,7 +6,7 @@ import recorded from "./scores.json";
 const scores = recorded.counts as [number, number][];
 
 test("covers the model's whole list of tokens", () => {
-  expect(scores.reduce((sum, [, count]) => sum + count, 0)).toBe(131_072);
+  expect(scores.reduce((sum, [, count]) => sum + count, 0)).toBe(262_144);
 });
 
 for (const { temperature, top, rest, kept } of expected) {

@@ -13,7 +13,7 @@ from gemma import load
 import torch
 import transformers
 
-PROMPT = "My favorite food is"
+PROMPT = "My favorite color is"
 KEPT_WORDS = 5000
 SETTINGS = [(0.5, 1.0), (1.0, 1.0), (1.5, 1.0), (1.0, 0.9)]
 
@@ -80,7 +80,6 @@ def main(out: pathlib.Path) -> None:
     scores = {
         "prompt": PROMPT,
         "words": [writer.decode(i) for i in ids[:KEPT_WORDS].tolist()],
-        "lowest": writer.decode(int(ids[-1])),
         "counts": sorted(counts.items(), reverse=True),
     }
 

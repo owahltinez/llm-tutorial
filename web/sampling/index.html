@@ -16,7 +16,7 @@
 <section :show="shown === 1" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">The model never picks a word</h1>
   <p>
-    After the last block, the final token of the text has become a list of 3,072
+    After the last block, the final token of the text has become a list of 1,536
     numbers. But you wanted a word.
   </p>
   <div class="rounded-xl bg-panel p-5 text-center">
@@ -45,20 +45,17 @@
       </tr>
       <tr class="text-soft">
         <td colspan="2" class="px-4 py-2">
-          {{ number(tokenCount - 5) }} more tokens
+          {{ number(tokenCount - 6) }} more tokens
         </td>
       </tr>
       <tr>
-        <th scope="row" class="px-4 py-2 font-mono font-normal">
-          {{ lowest.word }}
-        </th>
-        <td class="px-4 py-2 text-right">{{ lowest.score.toFixed(1) }}</td>
+        <th scope="row" class="px-4 py-2 font-normal">the lowest score</th>
+        <td class="px-4 py-2 text-right">{{ lowest.toFixed(1) }}</td>
       </tr>
     </tbody>
   </table>
   <p class="text-base text-soft">
-    Recorded from Ministral 3 3B, like everything in this chapter. ␣ marks a
-    space.
+    Recorded from Gemma 4 E2B, like everything in this chapter. ␣ marks a space.
   </p>
 </section>
 
@@ -70,8 +67,8 @@
   </p>
   <chance-bars :data="{ rows: bars('1') }"></chance-bars>
   <p>
-    Each extra point makes a token about 2.7 times as likely. So “pizza” leads
-    “ice” by only 1.6 points, but is nearly five times as likely.
+    Each extra point makes a token about 2.7 times as likely. “blue” scored one
+    point more than “pink”, so it gets 18% and “pink” gets 7%.
   </p>
 </section>
 
@@ -109,17 +106,17 @@
   <h1 class="text-4xl font-bold">The top token gets stuck</h1>
   <p>Let that loop run on, and this is what the model writes:</p>
   <p class="rounded-xl bg-panel p-4 text-base">
-    {{ prompt }}{{ greedyText(0, 43) }}<b class="text-accent"
-      >{{ greedyText(43, 90) }}…</b
+    {{ prompt }}{{ greedyText(0, 15) }}<b class="text-accent"
+      >{{ greedyText(15, 90) }}…</b
     >
   </p>
   <p>
     Text it has already seen looks like a good guess, so each repeat makes the
-    next one more likely. The chance of “pets”:
+    next one more likely. The chance of “blue” after “I like to wear”:
   </p>
   <ul class="flex flex-col gap-1">
     <li
-      :for="step in [41, 55, 69]"
+      :for="step in [6, 19, 32]"
       class="flex justify-between border-t border-token pt-1"
     >
       <span>{{ ['First', 'Second', 'Third'][$index] }} time</span>
@@ -132,7 +129,7 @@
   <h1 class="text-4xl font-bold">Roll the dice instead</h1>
   <p>
     Instead of always taking the top token, pick one at random and let the
-    percentages set the odds. “pizza” should come up about 29 times in 100.
+    percentages set the odds. “blue” should come up about 18 times in 100.
   </p>
   <button
     type="button"
@@ -146,7 +143,7 @@
       {{ prompt }}<b class="text-accent">{{ picks.at(-1) ?? ' …' }}</b>
     </p>
     <p class="text-base text-soft">
-      {{ picks.length }} picked, {{ favoriteCount(picks) }} of them “pizza”
+      {{ picks.length }} picked, {{ favoriteCount(picks) }} of them “blue”
     </p>
     <div class="flex flex-wrap gap-2 text-base font-mono">
       <span :for="word in picks.slice(-12)" class="rounded bg-token px-2 py-1"

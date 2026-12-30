@@ -30,8 +30,12 @@ const greedyText = (from: number, to: number) =>
 startChapter({
   prompt,
   tokenCount,
-  lowest: { word: recorded.lowest, score: scores.at(-1)?.[0] ?? 0 },
-  best: scores.slice(0, 4).map(([score], i) => ({ word: words[i], score })),
+  lowest: scores.at(-1)?.[0] ?? 0,
+  best: scores
+    .slice(0, SHOWN)
+    .flatMap(([score, count]) => Array(count).fill(score))
+    .slice(0, SHOWN)
+    .map((score, i) => ({ word: words[i], score })),
   written: 0,
   loopSteps: LOOP_STEPS,
   picks: [] as string[],
