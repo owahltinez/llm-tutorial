@@ -172,7 +172,6 @@
       step="0.1"
       :bind="temperature"
       class="w-full"
-      style="accent-color: var(--color-accent);"
     >
   </label>
   <chance-bars
@@ -225,7 +224,7 @@
 
 <section :show="shown === 9" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">Same start, different dice</h1>
-  <p>How the model continues “{{ prompt }}” at each setting:</p>
+  <p>How the model continues “{{ prompt }}” at each temperature:</p>
   <div class="flex flex-wrap gap-2 text-base">
     <button
       type="button"
@@ -245,8 +244,7 @@
   ></p>
   <p>At 1.5, unlikely tokens keep getting in and the text falls apart.</p>
   <p class="text-base text-soft">
-    The buttons show the temperature. We recorded one text for each setting and
-    did not pick the best.
+    We recorded one text for each and did not pick the best.
   </p>
 </section>
 

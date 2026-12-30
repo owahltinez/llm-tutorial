@@ -84,14 +84,17 @@
         <th scope="row" class="py-2 px-3 text-left text-base whitespace-nowrap">
           {{ row.name }}
         </th>
-        <td :for="number in row.numbers" class="py-2 pr-3 font-mono text-sm">
+        <td
+          :for="number in row.numbers.slice(0, 3)"
+          class="py-2 pr-3 font-mono text-sm"
+        >
           {{ decimal(number) }}
         </td>
       </tr>
     </tbody>
   </table>
   <p class="text-base text-soft">
-    The first 4 of the {{ number(width) }} numbers for “is”, in block {{
+    The first 3 of the {{ number(width) }} numbers for “is”, in block {{
     shownBlock }}. The extra input is a small one that this model looks up for
     each token.
   </p>
@@ -176,7 +179,6 @@
       :attr:max="blocks"
       :bind="peeked"
       class="w-full"
-      style="accent-color: var(--color-accent);"
     >
   </label>
   <div class="rounded-xl bg-panel p-5">
@@ -240,7 +242,6 @@
       :attr:max="blocks"
       :bind="removed"
       class="w-full"
-      style="accent-color: var(--color-accent);"
     >
   </label>
   <div class="rounded-xl bg-panel p-5">

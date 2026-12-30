@@ -16,14 +16,15 @@
     <main class="max-w-[36rem] mx-auto px-5 py-12">
       <h1 class="text-4xl font-bold mb-4">How language models work</h1>
       <p class="text-xl text-soft mb-10">
-        One small idea per screen. The outputs come from real models.
+        One small idea per screen, with examples from Gemma 4 and other open
+        models.
       </p>
-      <ol class="flex flex-col gap-2">
-        <li :for="chapter in chapters">
+      <ol>
+        <li :for="chapter in chapters" class="border-t border-token">
           <a
             href="./"
             :attr:href="chapter.path + '/'"
-            class="flex gap-4 items-center rounded-xl p-4 bg-panel text-ink no-underline hover:bg-token"
+            class="flex gap-4 items-center py-4 text-ink no-underline hover:text-accent"
           >
             <span class="w-6 text-xl font-bold text-accent"
               >{{ $index + 1 }}</span

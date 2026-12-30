@@ -18,5 +18,6 @@
 }
 html {
   background: var(--color-page);
+  accent-color: var(--color-accent);
   color-scheme: light dark;
 }
