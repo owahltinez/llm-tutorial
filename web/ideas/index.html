@@ -1,3 +1,304 @@
+<template is="labeled-bar">
+  <div>
+    <p class="flex justify-between gap-4">
+      <span>{{ label }}</span><b class="shrink-0">{{ value }}</b>
+    </p>
+    <div class="h-2 mt-1" aria-hidden="true">
+      <div
+        class="h-2 rounded bg-accent"
+        :attr:style="'width: ' + share * 100 + '%'"
+      ></div>
+    </div>
+  </div>
+</template>
+
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">Two things that cost a lot</h1>
+  <p>The models in this tutorial work well, but two things are expensive.</p>
+  <dl class="flex flex-col gap-4">
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">More steps</dt>
+      <dd>
+        Gemma 4 E2B sends each token through its 35 blocks once. For more steps,
+        it would need more blocks, and those make the model bigger.
+      </dd>
+    </div>
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Longer texts</dt>
+      <dd>The cache grows with every token, and it can fill the memory.</dd>
+    </div>
+  </dl>
+  <p>
+    Newer models try an idea for each: <b>looping</b> and
+    <b>running memory</b>.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Run the same blocks again</h1>
+  <p>
+    When a token has been through the last block, send the result back to the
+    first one and go again. That is <b>looping</b>.
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col items-center gap-3">
+    <p>The token's numbers</p>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <div class="w-full rounded-lg border-2 border-accent p-3">
+      <div class="grid grid-cols-12 gap-1" aria-hidden="true">
+        <span
+          :for="block in Array.from({ length: 24 })"
+          class="h-6 rounded bg-token"
+        ></span>
+      </div>
+      <p class="text-center text-base mt-3">
+        <span aria-hidden="true">↻</span> 24 blocks, 4 times
+      </p>
+    </div>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <p>A guess for the next word</p>
+  </div>
+  <p>That's 96 steps with the weights of only 24 blocks.</p>
+  <p class="text-base text-soft">
+    This is Ouro 1.4B, an open model from ByteDance. Gemma doesn't loop, so the
+    next two screens use Ouro.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">It changes its mind</h1>
+  <p>
+    What does Ouro guess after “The animal didn't cross the street because it
+    was too”?
+  </p>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="name in ['Loop 1', 'Loop 2', 'Loop 3', 'Loop 4']"
+      :on:click="loop = $index"
+      :attr:aria-pressed="loop === $index"
+      class="rounded-lg border-2 border-token px-3 py-2 text-base aria-pressed:bg-token"
+    >
+      {{ name }}
+    </button>
+  </div>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3" aria-live="polite">
+    <labeled-bar
+      :for="word in words"
+      :data="{
+        label: word.text.trim(),
+        value: $computed(() => percent(word.chances[loop])),
+        share: $computed(() => word.chances[loop]),
+      }"
+    ></labeled-bar>
+  </div>
+  <p>
+    After two loops its top guess is “busy”, which fits the street. After four
+    it's “tired”, which fits the animal.
+  </p>
+  <p class="text-base text-soft">
+    Just one example, recorded from a compressed copy of Ouro.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">More loops, fewer mistakes</h1>
+  <p>
+    We gave Ouro 200 sums of five numbers, like 4 + 7 + 1 + 9 + 6. It got this
+    many right:
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3">
+    <labeled-bar
+      :for="share in sums"
+      :data="{
+        label: ['After 1 loop', 'After 2 loops', 'After 3 loops', 'After 4 loops'][$index],
+        value: percent(share),
+        share: share,
+      }"
+    ></labeled-bar>
+  </div>
+  <p>
+    The second loop helps the most. The later ones add little here, and each is
+    as much work as the first.
+  </p>
+  <p>
+    NVIDIA saw something similar in its own looped model, Dory 2.0. Most of the
+    gain came from the second loop.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Take notes instead</h1>
+  <p>
+    A block with <b>running memory</b> has no cache. It keeps one grid of
+    numbers, like a page of notes. Each new token fades some of it and writes
+    something new, but the grid never grows.
+  </p>
+  <label class="flex flex-col gap-2">
+    <span
+      >One block's memory after <b>{{ number(tokens(power)) }} tokens</b>:</span
+    >
+    <input
+      type="range"
+      min="6"
+      max="16"
+      :bind="power"
+      :attr:aria-valuetext="number(tokens(power)) + ' tokens'"
+      class="w-full"
+      style="accent-color: var(--color-accent);"
+    >
+  </label>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3" aria-live="polite">
+    <labeled-bar
+      :data="{
+        label: 'With a cache',
+        value: $computed(() => megabytes(tokens(power) * memory.bytesPerToken)),
+        share: $computed(() => tokens(power) / memory.context),
+      }"
+    ></labeled-bar>
+    <labeled-bar
+      :data="{
+        label: 'With running memory',
+        value: megabytes(memory.summaryBytes),
+        share: memory.summaryBytes / memory.bytesPerToken / memory.context,
+      }"
+    ></labeled-bar>
+  </div>
+  <p class="text-base text-soft">
+    Measured in Olmicro 275M, a small open model from Ai2. It has both kinds of
+    block. Gemma has no running memory.
+  </p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Notes lose details</h1>
+  <p>
+    We told Olmicro “My dog's name is Rosie”, added a piece of Alice in
+    Wonderland, and asked for the name. It was always right.
+  </p>
+  <p>
+    Then we deleted that sentence from the cache, so only the running memory
+    could know:
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3">
+    <labeled-bar
+      :for="row in memory.recall"
+      :data="{
+        label: number(row.distance) + ' tokens later',
+        value: percent(row.summaryOnly) + ' right',
+        share: row.summaryOnly,
+      }"
+    ></labeled-bar>
+  </div>
+  <p>
+    The grid has a fixed size, so new text pushes out old details. Other models
+    may forget faster or slower.
+  </p>
+  <p class="text-base text-soft">
+    {{ memory.trials }} tries for each length, with {{ memory.trials / 4 }}
+    names.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">So models use both</h1>
+  <p>
+    Mistral 5 Nano, from the last chapter, has {{ mistralLooksBack.length }}
+    blocks. This is their order, row by row:
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <div class="grid grid-cols-10 gap-2" aria-hidden="true">
+      <span
+        :for="looksBack in mistralLooksBack"
+        class="h-8 rounded"
+        :class="looksBack ? 'bg-accent' : 'bg-token'"
+      ></span>
+    </div>
+    <ul class="flex flex-col gap-2 text-base">
+      <li class="flex items-center gap-3">
+        <span class="w-4 h-4 rounded bg-token" aria-hidden="true"></span>
+        {{ mistralLooksBack.length - lookBackCount }} have running memory
+      </li>
+      <li class="flex items-center gap-3">
+        <span class="w-4 h-4 rounded bg-accent" aria-hidden="true"></span>
+        {{ lookBackCount }} look back, with a cache
+      </li>
+    </ul>
+  </div>
+  <p>
+    Most blocks keep cheap notes. A few keep a cache, so exact details can still
+    be found.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What we know so far</h1>
+  <dl class="flex flex-col gap-4">
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Tested by several teams</dt>
+      <dd>
+        Extra loops help with reasoning. Running memory alone is bad at exact
+        details.
+      </dd>
+    </div>
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Promising</dt>
+      <dd>
+        In one careful comparison, a model with both kinds of block beat a very
+        similar one without running memory.
+      </dd>
+    </div>
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">What looping doesn't do</dt>
+      <dd>
+        Store more facts. The makers of Inkling 2 Mini, another looped model,
+        saw no gain on knowledge tests.
+      </dd>
+    </div>
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Still open</dt>
+      <dd>
+        How many loops are worth it, and how many blocks should look back.
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The whole path</h1>
+  <p>How your text gets its next word, chapter by chapter:</p>
+  <ol class="flex flex-col">
+    <li :for="stop in path" class="border-t border-token py-2">
+      <p>{{ stop.text }}</p>
+      <p class="flex flex-wrap gap-4 text-base">
+        <a
+          :for="chapter in stop.chapters"
+          href="./"
+          :attr:href="'../' + chapter.path + '/'"
+          class="py-1 text-accent"
+          >{{ chapter.title }}</a
+        >
+      </p>
+    </li>
+  </ol>
+</section>
+
+<section :show="shown === 10" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      Looping runs the same blocks several times. The model gets more steps
+      without more weights.
+    </li>
+    <li class="border-t border-token pt-4">
+      Running memory keeps notes of a fixed size. It saves memory but loses
+      details.
+    </li>
+    <li class="border-t border-token pt-4">
+      So models that use it keep a few blocks that look back.
+    </li>
+  </ul>
+  <p>
+    That was the last chapter. You have followed a piece of text all the way
+    from tokens to the next word.
+  </p>
 </section>

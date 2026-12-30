@@ -3,6 +3,7 @@
 # dependencies = [
 #   "click",
 #   "gguf",
+#   "httpx",
 #   "torch",
 #   "transformers>=5.12,<5.16",
 # ]
@@ -13,10 +14,10 @@ import json
 import pathlib
 import random
 from typing import Any
-import urllib.request
 
 import click
 import gguf
+import httpx
 import huggingface_hub
 import torch
 from torch.nn import functional
@@ -190,8 +191,7 @@ def record_memory(rng: random.Random) -> dict:
         name, revision=revision, trust_remote_code=True, dtype=torch.bfloat16
     )
     model = model.to(DEVICE).eval()
-    with urllib.request.urlopen(STORY) as response:
-        book = response.read().decode()
+    book = httpx.get(STORY).raise_for_status().text
     story = tokenizer.encode(" ".join(book.split("CHAPTER I.")[2].split()))
     facts = [tokenizer.encode(f"My dog's name is {dog}.\n\n") for dog in NAMES]
     question = tokenizer.encode("\n\nMy dog's name is")

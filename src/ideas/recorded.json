@@ -1,0 +1,95 @@
+{
+  "words": [
+    {
+      "text": " tired",
+      "chances": [0.0078, 0.0301, 0.1599, 0.2395]
+    },
+    {
+      "text": " busy",
+      "chances": [0.0476, 0.3039, 0.2637, 0.1646]
+    },
+    {
+      "text": " lazy",
+      "chances": [0.0029, 0.0598, 0.1099, 0.1453]
+    },
+    {
+      "text": " afraid",
+      "chances": [0.0132, 0.0081, 0.0048, 0.0269]
+    },
+    {
+      "text": " dangerous",
+      "chances": [0.0447, 0.0496, 0.0756, 0.0056]
+    }
+  ],
+  "sums": [0.535, 0.925, 0.925, 0.93],
+  "memory": {
+    "recall": [
+      {
+        "distance": 16,
+        "normal": 1.0,
+        "summaryOnly": 0.7844827586206896
+      },
+      {
+        "distance": 64,
+        "normal": 1.0,
+        "summaryOnly": 0.4224137931034483
+      },
+      {
+        "distance": 256,
+        "normal": 1.0,
+        "summaryOnly": 0.1810344827586207
+      },
+      {
+        "distance": 1024,
+        "normal": 1.0,
+        "summaryOnly": 0.02586206896551724
+      }
+    ],
+    "trials": 116,
+    "bytesPerToken": 4096.0,
+    "summaryBytes": 1073152,
+    "context": 65536
+  },
+  "mistralLooksBack": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+  ]
+}
