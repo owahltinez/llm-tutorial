@@ -1,0 +1,39 @@
+{
+  "tiny": {
+    "masked": {
+      "together": 0.571,
+      "oneByOne": 0.571,
+      "text": "Alice was sure to go and all the whiting. But all sorts of the h"
+    },
+    "open": {
+      "together": 0.992,
+      "oneByOne": 0.1,
+      "text": "Alice was iccscccccuccccccccccrcccccccccccucccccccccccsccchcuccc"
+    }
+  },
+  "triangle": {
+    "tokens": ["<bos>", "The", " capital", " of", " France", " is"],
+    "scores": [
+      [5.778, 3.703, 3.145, 2.282, 3.482, 3.555],
+      [4.934, 4.384, 5.044, 3.15, 3.976, 2.5],
+      [5.21, 3.835, 4.992, 6.329, 5.978, 5.419],
+      [4.225, 5.128, 6.207, 3.992, 5.782, 3.583],
+      [4.964, 3.106, 3.908, 5.177, 5.482, 5.305],
+      [4.09, 3.874, 4.743, 6.03, 5.579, 2.746]
+    ]
+  },
+  "passages": { "total": 500, "tokens": 64, "masked": 271, "open": 199 },
+  "order": [
+    {
+      "tokens": ["<bos>", "The", " dog", " bit", " the", " man", "."],
+      "plain": [5.595, 3.422, 4.951, 3.998, 4.119, 4.336, 3.8],
+      "turned": [3.938, -5.872, -4.74, -0.63, 6.009, 7.572, 3.793]
+    },
+    {
+      "tokens": ["<bos>", "The", " man", " bit", " the", " dog", "."],
+      "plain": [5.595, 3.422, 4.336, 3.998, 4.119, 4.951, 3.8],
+      "turned": [3.938, -5.872, -6.51, -0.63, 6.009, 7.659, 3.793]
+    }
+  ],
+  "turn": 0.17782793939113617
+}

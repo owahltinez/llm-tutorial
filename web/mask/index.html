@@ -1,3 +1,269 @@
+<template is="either-or">
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="choice in [false, true]"
+      :on:click="choose(choice)"
+      :attr:aria-pressed="chosen === choice"
+      class="rounded-lg border-2 border-token px-4 py-2 aria-pressed:bg-token"
+    >
+      {{ choice ? yes : no }}
+    </button>
+  </div>
+</template>
+
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">The answer is on the page</h1>
+  <p>
+    A model learns by guessing the next word of a text. To save time, it guesses
+    after every word at once:
+  </p>
+  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-2">
+    <li>The → <b>animal</b></li>
+    <li>The animal → <b>didn't</b></li>
+    <li>The animal didn't → <b>cross</b></li>
+    <li>The animal didn't cross → <b>the</b></li>
+  </ul>
+  <p>One pass over the text, one lesson per word.</p>
+  <p>
+    But the whole text goes in together, answers included. If “The” may look at
+    “animal”, there is nothing left to guess.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What cheating does</h1>
+  <p>
+    We trained the same tiny model twice on Alice in Wonderland, to guess the
+    next letter. How often it was right:
+  </p>
+  <table class="w-full rounded-xl bg-panel text-left">
+    <thead>
+      <tr class="text-base text-soft">
+        <th class="p-3 font-normal">Text given</th>
+        <th class="p-3 font-normal">Looks back only</th>
+        <th class="p-3 font-normal">Looks ahead too</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-3 text-base">The whole text at once</td>
+        <td class="p-3">{{ percent(tiny.masked.together) }}</td>
+        <td class="p-3 font-bold text-accent">
+          {{ percent(tiny.open.together) }}
+        </td>
+      </tr>
+      <tr>
+        <td class="p-3 text-base">One letter at a time</td>
+        <td class="p-3">{{ percent(tiny.masked.oneByOne) }}</td>
+        <td class="p-3 font-bold text-accent">
+          {{ percent(tiny.open.oneByOne) }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    The second one only learned to copy. When it writes one letter at a time,
+    there is nothing ahead to copy:
+  </p>
+  <dl class="flex flex-col gap-3">
+    <div>
+      <dt class="text-base text-soft">Looks back only</dt>
+      <dd class="font-mono text-base">{{ excerpt(tiny.masked.text) }}…</dd>
+    </div>
+    <div>
+      <dt class="text-base text-soft">Looks ahead too</dt>
+      <dd class="font-mono text-base break-all">
+        {{ excerpt(tiny.open.text) }}…
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The mask</h1>
+  <p>
+    Each row is one word, and shows where one head of Gemma 4 E2B looks. The
+    <b>mask</b> hides every later word.
+  </p>
+  <either-or
+    :data="{ no: 'Without mask', yes: 'With mask', chosen: $computed(() => masked), choose: (value) => masked = value }"
+  ></either-or>
+  <table class="w-full text-center text-sm">
+    <thead>
+      <tr class="text-soft">
+        <td></td>
+        <th :for="word in words" class="font-normal">{{ word }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr :for="row in triangle(masked)">
+        <th class="font-normal text-right text-soft pr-2">{{ row.text }}</th>
+        <td
+          :for="cell in row.cells"
+          class="h-10 border border-page"
+          :class="cell.color"
+        >
+          {{ cell.text }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    It works by setting the score of every later word to minus infinity. After
+    softmax that is 0%, and the rest of the row still adds up to 100.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Why not slide a window?</h1>
+  <p>
+    You could show the model a few words at a time, and fill the gaps with a
+    special “empty” token:
+  </p>
+  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-2">
+    <li><span class="text-soft">empty empty</span> The → <b>animal</b></li>
+    <li><span class="text-soft">empty</span> The animal → <b>didn't</b></li>
+    <li>The animal didn't → <b>cross</b></li>
+  </ul>
+  <p>
+    That works, and nothing can cheat. But each line is a separate pass through
+    the model, for a single lesson. A text of 1,000 words takes 1,000 passes.
+  </p>
+  <p>
+    With the mask it takes one. Every row of the triangle is one of these
+    windows: a word, and only what came before it.
+  </p>
+  <p class="text-base text-soft">
+    Models do use windows too, to save work. Most layers of Gemma 4 E2B look
+    back 512 tokens at most. Those layers still need the mask.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Is it only for training?</h1>
+  <p>
+    That is where it's needed most. When the model writes, the next word doesn't
+    exist yet, so there is nothing to hide from the last word.
+  </p>
+  <p>
+    But the words before it should be read the way they were in training. We
+    took the mask away and let Gemma 4 E2B finish {{ passages }} passages from a
+    book. It guessed the next token right:
+  </p>
+  <dl class="rounded-xl bg-panel p-5 flex flex-col gap-2">
+    <div class="flex justify-between">
+      <dt>With the mask</dt>
+      <dd class="font-bold text-accent">{{ right.masked }}</dd>
+    </div>
+    <div class="flex justify-between">
+      <dt>Without it</dt>
+      <dd class="font-bold">{{ right.open }}</dd>
+    </div>
+  </dl>
+  <p>
+    The mask also saves work. A new word never changes the words before it, so
+    their results can be kept. The chapter about the cache builds on that.
+  </p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Who bit whom?</h1>
+  <p>
+    Something is still missing. A query and a key say what a word is, not where
+    it is. Here is where the full stop looks, in one head:
+  </p>
+  <either-or
+    :data="{ no: 'Without order', yes: 'With order', chosen: $computed(() => ordered), choose: (value) => ordered = value }"
+  ></either-or>
+  <div :for="reading in readings(ordered)" class="flex gap-1">
+    <span
+      :for="word in reading"
+      class="rounded-lg px-1 py-2 text-center flex-1"
+      :class="word.color"
+    >
+      <span class="block text-base font-mono">{{ word.text }}</span>
+      <span class="block text-sm">{{ word.percent }}</span>
+    </span>
+  </div>
+  <p>
+    {{ ordered ? 'Now this head can tell the sentences apart. It looks at
+    whoever came last.' : 'Every word gets the same share in both sentences. To
+    this head they are the same bag of words.' }}
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Turning adds the order</h1>
+  <p>
+    The fix is to turn every query and key, a bit more for each place in the
+    text. Picture two numbers from a list as an arrow:
+  </p>
+  <div class="flex items-center gap-6">
+    <svg
+      viewBox="-50 -50 100 100"
+      class="w-40 h-40 shrink-0"
+      aria-hidden="true"
+    >
+      <circle r="48" fill="none" stroke="currentColor" class="text-token" />
+      <g
+        class="text-accent"
+        :attr:transform="'rotate(' + angle(Number(place) + 3) + ')'"
+      >
+        <path
+          d="M0 0V-40M-6 -32L0 -42L6 -32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+        />
+      </g>
+      <g :attr:transform="'rotate(' + angle(place) + ')'">
+        <path
+          d="M0 0V-40M-6 -32L0 -42L6 -32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+        />
+      </g>
+    </svg>
+    <p class="flex flex-col gap-2 text-base">
+      <span>Word {{ place }}: {{ angle(place) }}°</span>
+      <span class="text-accent"
+        >Word {{ Number(place) + 3 }}: {{ angle(Number(place) + 3) }}°</span
+      >
+      <b>Between them: {{ angle(3) }}°</b>
+    </p>
+  </div>
+  <label class="flex flex-col gap-2">
+    Move both words along the text
+    <input type="range" min="1" max="30" :bind="place" class="w-full">
+  </label>
+  <p>
+    Both turn, but the angle between them stays the same. It only says how far
+    apart the words are, and that is what the score notices.
+  </p>
+  <p class="text-base text-soft">
+    This is called rotary position embedding, or RoPE. Other pairs of numbers
+    turn faster or slower, to cover short and long distances.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      In training, the model guesses after every word at the same time.
+    </li>
+    <li class="border-t border-token pt-4">
+      The mask hides later words, so it can't copy the answers.
+    </li>
+    <li class="border-t border-token pt-4">
+      Queries and keys are turned by their place in the text. That is how the
+      model knows word order.
+    </li>
+  </ul>
+  <p>
+    Attention gathers information from other words. What does a word do with it?
+    That is the next chapter: the MLP.
+  </p>
 </section>
