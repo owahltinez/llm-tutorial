@@ -31,8 +31,9 @@ const dots = (places: number[], columns: number) =>
   places.map((at) => `M${at % columns} ${Math.floor(at / columns)}h0`).join("");
 const upTo = (count: number) => [...Array(count).keys()];
 
+// Skips the token that marks the start, like the other screens.
 const usedByPrompt = routing.picks.flatMap(({ sentences }, block) =>
-  [...new Set(sentences[0].experts.flat())].map(
+  [...new Set(sentences[0].experts.slice(1).flat())].map(
     (expert) => block * routing.experts + expert,
   ),
 );

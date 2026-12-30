@@ -66,7 +66,7 @@ startChapter({
   parts: biggest.slice(0, 3).map((i) => ({
     text: words[i],
     percent: mine[i].percent,
-    numbers: firstFour(head.values[i]),
+    numbers: firstFour(head.values[i].map((value) => value * mine[i].share)),
   })),
   othersPercent: percent(
     biggest.slice(3).reduce((sum, i) => sum + mine[i].share, 0),

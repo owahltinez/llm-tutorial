@@ -84,8 +84,7 @@
   <h1 class="text-4xl font-bold">Each neuron has a gate</h1>
   <p>
     A neuron works out two numbers for a word: a value, and a <b>gate</b> that
-    decides how much of the value gets through. Here is one from layer {{ layer
-    }}. Pick a word:
+    the value is multiplied by. Here is one from layer {{ layer }}. Pick a word:
   </p>
   <div class="flex flex-wrap gap-2">
     <button
@@ -182,9 +181,9 @@
     </li>
   </ul>
   <p>
-    The tables are big, but only the rows of your own words are used. Among the
-    weights that work on every word, most are in the MLPs: {{ timesAttention }}
-    times as many as in attention.
+    The tables are big, but most of them are only looked up: just the rows of
+    your own words are read. Among the weights that work on every word, most are
+    in the MLPs: {{ timesAttention }} times as many as in attention.
   </p>
 </section>
 

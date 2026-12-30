@@ -41,6 +41,6 @@ startChapter({
     ].map((cache) => ({ ...cache, share: cache.bytes / longest }));
   },
   addToken() {
-    this.rows = this.rows < MAX_ROWS ? this.rows + 1 : 1;
+    this.rows = this.rows < MAX_ROWS ? this.rows + 1 : 3;
   },
 });

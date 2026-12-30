@@ -52,6 +52,9 @@
   <p class="text-base text-soft">
     Recorded from Gemma 4 E2B, before and after. Cut off after 40 tokens, and
     shown without formatting marks.
+    <span :show="questions[picked].base.includes('[User')"
+      >Gemma made up the name [User 0001].</span
+    >
   </p>
 </section>
 
@@ -71,8 +74,8 @@
     </p>
   </div>
   <p>
-    The last tag says it's the model's turn. Whatever it writes next is its
-    answer.
+    &lt;bos&gt; marks the start of the text. The last tag says it's the model's
+    turn. Whatever it writes next is its answer.
   </p>
   <p>
     Your next question goes on the end, and the model carries on from there.
@@ -137,8 +140,8 @@
       class="rounded-lg border-2 border-token p-3 text-left text-base whitespace-pre-line aria-pressed:bg-token"
     ></button>
   </div>
-  <p :show="preferred !== null" role="status">
-    From many choices like yours, a second model learns to predict what people
+  <p>
+    From many choices like this, a second model learns to predict what people
     prefer. Then it can score new answers by itself.
   </p>
 </section>
@@ -160,9 +163,8 @@
     </li>
   </ul>
   <p>
-    Right answers earn a <b>reward</b>, like a good score on the last screen.
-    Then every weight is nudged so that what led to a reward becomes more
-    likely.
+    Right answers earn a <b>reward</b>. Then every weight is nudged so that what
+    led to a reward becomes more likely.
   </p>
 </section>
 

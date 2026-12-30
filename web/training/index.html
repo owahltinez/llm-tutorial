@@ -42,7 +42,7 @@
   <h1 class="text-4xl font-bold">Every word is a question</h1>
   <p>
     Thanks to the mask, a model can guess at every position at once. Here is the
-    chance the trained Olmicro gave each actual next token:
+    chance Olmicro gave each actual next token, late in its training:
   </p>
   <div class="rounded-xl bg-panel p-4 text-base">
     <p class="font-mono mb-1">The</p>
@@ -76,7 +76,7 @@
       viewBox="0 -6 306 130"
       role="img"
       aria-label="The loss falls steeply as the chance goes up, reaching zero at 100%"
-      class="w-full"
+      class="w-full overflow-visible"
     >
       <path d="M0 120H300" stroke="currentColor" class="text-soft"></path>
       <path
@@ -189,7 +189,7 @@
     </div>
   </dl>
   <p :show="saved.length === 4" class="text-base">
-    ✓ marks real countries. The rest are made up, but they sound right.
+    ✓ marks real countries. By the end, even the made-up ones sound right.
   </p>
 </section>
 
@@ -221,6 +221,9 @@
     Learning isn't smooth. After 26 billion tokens it knows Paris, but has
     trouble with bread.
   </p>
+  <p class="text-base text-soft">
+    This is the main stage of its training. Two shorter ones follow.
+  </p>
 </section>
 
 <section :show="shown === 8" class="flex flex-col gap-6">
@@ -233,12 +236,12 @@
     </div>
     <div>
       <dt class="text-base text-soft">Olmicro 275M</dt>
-      <dd class="text-2xl">423 billion tokens</dd>
+      <dd class="text-2xl">623 billion tokens</dd>
     </div>
   </dl>
   <p>
     Reading five tokens a second, day and night, Olmicro's share would take you
-    about 2,700 years.
+    about 3,900 years.
   </p>
   <p>
     Google's report on Gemma 4 doesn't say how much it read. It does say that
@@ -271,10 +274,7 @@
     “the” isn't wrong either, as in “the largest city in France”. A small model
     learns more from each guess this way.
   </p>
-  <p>
-    It's called <b>distillation</b>, and Google's Gemma models learn like this
-    from bigger ones.
-  </p>
+  <p>It's called <b>distillation</b>, and Google trained Gemma 3 like this.</p>
 </section>
 
 <section :show="shown === 10" class="flex flex-col gap-6">

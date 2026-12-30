@@ -5,7 +5,7 @@
     </p>
     <div class="h-2 mt-1" aria-hidden="true">
       <div
-        class="h-2 rounded bg-accent"
+        class="h-2 min-w-0.5 rounded bg-accent"
         :attr:style="'width: ' + share * 100 + '%'"
       ></div>
     </div>
@@ -33,12 +33,10 @@
     and writes something new, but the grid never grows.
   </p>
   <label class="flex flex-col gap-2">
-    <span
-      >One block's memory after <b>{{ number(tokens(power)) }} tokens</b>:</span
-    >
+    <span>Memory after <b>{{ number(tokens(power)) }} tokens</b>:</span>
     <input
       type="range"
-      min="6"
+      min="10"
       max="16"
       :bind="power"
       :attr:aria-valuetext="number(tokens(power)) + ' tokens'"
@@ -62,8 +60,8 @@
     ></labeled-bar>
   </div>
   <p class="text-base text-soft">
-    Measured in Olmicro 275M, a small open model from Ai2. It has both kinds of
-    block. Gemma has no running memory.
+    This is one block of Olmicro 275M, a small open model from Ai2. It has both
+    kinds of block. Gemma has no running memory.
   </p>
 </section>
 
@@ -98,7 +96,7 @@
 </section>
 
 <section :show="shown === 4" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">So models use both</h1>
+  <h1 class="text-4xl font-bold">So some models use both</h1>
   <p>
     Mistral 5 Nano, from the chapter about experts, has {{
     mistralLooksBack.length }} blocks. This is their order, row by row:
@@ -137,13 +135,21 @@
   <dl class="flex flex-col gap-4">
     <div class="border-t border-token pt-4">
       <dt class="font-bold">Tested by several teams</dt>
-      <dd>Running memory alone is bad at exact details.</dd>
+      <dd>
+        Running memory alone is
+        <a class="text-accent underline" href="https://arxiv.org/abs/2402.01032"
+          >bad at exact details</a
+        >.
+      </dd>
     </div>
     <div class="border-t border-token pt-4">
       <dt class="font-bold">Promising</dt>
       <dd>
-        In one careful comparison, a model with both kinds of block beat a very
-        similar one without running memory.
+        In
+        <a class="text-accent underline" href="https://arxiv.org/abs/2604.03444"
+          >one comparison</a
+        >, a model with both kinds of block beat a very similar one without
+        running memory.
       </dd>
     </div>
     <div class="border-t border-token pt-4">
@@ -182,7 +188,7 @@
       It saves a lot of memory, but it loses details.
     </li>
     <li class="border-t border-token pt-4">
-      So models that use it keep a few blocks that look back.
+      So models often keep a few blocks that look back as well.
     </li>
   </ul>
   <p>

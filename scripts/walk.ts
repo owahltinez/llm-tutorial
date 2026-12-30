@@ -53,14 +53,29 @@ async function walk(
       );
     }, step);
     await page.waitForTimeout(200);
-    const { title, wide, tall } = await page.evaluate(() => ({
+    const { title, blanks, wide, tall } = await page.evaluate(() => ({
       title: [...document.querySelectorAll("h1")].find((h) => h.offsetParent)
         ?.textContent,
+      // A line ending in a colon promises something below it.
+      blanks: [...document.querySelectorAll("section p")]
+        .filter((p) => p.textContent?.trim().endsWith(":"))
+        .filter((p) => {
+          const next = p.nextElementSibling as HTMLElement | null;
+          const filled =
+            next?.innerText?.trim() ||
+            [...(next?.querySelectorAll("*") ?? [])].some(
+              (part) => part.getBoundingClientRect().height > 0,
+            );
+          return (p as HTMLElement).offsetParent && !filled;
+        })
+        .map((p) => p.textContent?.trim().slice(-40)),
       wide: document.documentElement.scrollWidth - innerWidth,
       tall: document.documentElement.scrollHeight - innerHeight,
     }));
     console.log(`${name} ${step}/${count} "${title}" scrolls ${tall}px`);
     if (!title) problems.push(`${name} ${step}: no visible heading`);
+    for (const text of blanks)
+      problems.push(`${name} ${step}: nothing shows after "${text}"`);
     if (wide > 0) problems.push(`${name} ${step}: ${wide}px too wide`);
     await page.screenshot({
       path: `${out}/${name}-${step}.png`,

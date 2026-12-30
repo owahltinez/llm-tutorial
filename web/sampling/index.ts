@@ -62,8 +62,14 @@ startChapter({
     this.written = this.written < LOOP_STEPS ? this.written + 1 : 0;
   },
   pick() {
-    const rank = countToReach(normal, Math.random()) - 1;
-    this.picks = [...this.picks, words[rank] ?? ""];
+    // Only the likeliest words are stored, so a rarer one is drawn again.
+    let word: string | undefined;
+    while (!word) word = words[countToReach(normal, Math.random()) - 1];
+    this.picks = [...this.picks, word];
+  },
+  lastPick(picks: string[]) {
+    const word = picks.at(-1) ?? " …";
+    return word.trim() ? word : ` ${visible(word)}`;
   },
   favoriteCount: (picks: string[]) =>
     picks.filter((word) => word === words[0]).length,

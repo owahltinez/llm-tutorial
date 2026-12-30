@@ -11,7 +11,10 @@ const percent = (share: number) =>
 
 startChapter({
   words: triangle.tokens.map(label),
-  masked: false,
+  masked: true,
+  setMasked(masked: boolean) {
+    this.masked = masked;
+  },
   // Hidden words are left out, which equals giving them a score of -Infinity.
   triangle(masked: boolean) {
     return triangle.scores.map((scores, row) => {
@@ -38,6 +41,9 @@ startChapter({
   },
   passages: passages.total,
   ordered: false,
+  setOrdered(ordered: boolean) {
+    this.ordered = ordered;
+  },
   readings(ordered: boolean) {
     return order.map(({ tokens, plain, turned }) =>
       softmax(ordered ? turned : plain).map((share, i) => ({

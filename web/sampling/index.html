@@ -1,7 +1,7 @@
 <template is="chance-bars">
   <ol class="rounded-xl bg-panel p-4 flex flex-col gap-1 text-base">
     <li :for="row in rows" class="flex items-center gap-3">
-      <span class="w-24 shrink-0 font-mono">{{ row.label }}</span>
+      <span class="w-28 shrink-0 font-mono">{{ row.label }}</span>
       <span class="flex-1" aria-hidden="true">
         <span
           class="block h-2 rounded bg-accent"
@@ -55,7 +55,8 @@
     </tbody>
   </table>
   <p class="text-base text-soft">
-    Recorded from Gemma 4 E2B, like everything in this chapter. ␣ marks a space.
+    Recorded from Gemma 4 E2B, like everything in this chapter. ␣ marks a space,
+    and ⏎ a new line.
   </p>
 </section>
 
@@ -68,7 +69,7 @@
   <chance-bars :data="{ rows: bars('1') }"></chance-bars>
   <p>
     Each extra point makes a token about 2.7 times as likely. “blue” scored one
-    point more than “pink”, so it gets 18% and “pink” gets 7%.
+    point more than “pink”, so it gets 18% and “pink” gets 6.7%.
   </p>
 </section>
 
@@ -140,7 +141,7 @@
   </button>
   <div class="rounded-xl bg-panel p-4 flex flex-col gap-3">
     <p aria-live="polite" class="text-2xl">
-      {{ prompt }}<b class="text-accent">{{ picks.at(-1) ?? ' …' }}</b>
+      {{ prompt }}<b class="text-accent">{{ lastPick(picks) }}</b>
     </p>
     <p class="text-base text-soft">
       {{ picks.length }} picked, {{ favoriteCount(picks) }} of them “blue”

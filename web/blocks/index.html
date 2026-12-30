@@ -1,14 +1,16 @@
 <template is="guess-list">
   <ol class="flex flex-col gap-3" aria-live="polite">
     <li :for="guess in guesses" class="flex items-center gap-3">
-      <span class="w-32 shrink-0 font-mono">{{ visible(guess.text) }}</span>
+      <span class="w-36 shrink-0 text-base font-mono"
+        >{{ visible(guess.text) }}</span
+      >
       <span class="flex-1" aria-hidden="true">
         <span
           class="block h-3 rounded bg-accent"
           :attr:style="'width: ' + guess.percent + '%'"
         ></span>
       </span>
-      <span class="w-16 text-right">{{ percent(guess.percent) }}</span>
+      <span class="w-14 shrink-0 text-right">{{ percent(guess.percent) }}</span>
     </li>
   </ol>
 </template>
@@ -37,7 +39,8 @@
   </div>
   <p>So the model repeats the same two steps {{ blocks }} times.</p>
   <p class="text-base text-soft">
-    All results in this chapter are recorded from Gemma 4 E2B. ␣ marks a space.
+    All results in this chapter are recorded from Gemma 4 E2B. ␣ marks a space,
+    and ⏎ a new line.
   </p>
 </section>
 
@@ -95,8 +98,8 @@
   </table>
   <p class="text-base text-soft">
     The first 3 of the {{ number(width) }} numbers for “is”, in block {{
-    shownBlock }}. The extra input is a small one that this model looks up for
-    each token.
+    shownBlock }}. The extra input is one that this model looks up for each
+    token.
   </p>
   <p>
     So each word has a running total, and every block adds to it. The usual name
@@ -197,13 +200,13 @@
   <p>How likely “␣Au” looks when we peek after each block:</p>
   <figure class="rounded-xl bg-panel p-4">
     <div
-      class="flex items-end gap-0.5 h-40"
+      class="flex items-end gap-0.5 h-40 border-b border-soft"
       role="img"
       :attr:aria-label="'Bar chart. Au stays near 0% for most blocks, then climbs to ' + percent(answer[blocks - 1]) + ' after the last one.'"
     >
       <span
         :for="value in answer"
-        class="flex-1 rounded-t bg-accent min-h-px"
+        class="flex-1 rounded-t bg-accent"
         :attr:style="'height: ' + value + '%'"
         :attr:title="'After block ' + ($index + 1) + ': ' + percent(value)"
       ></span>

@@ -28,3 +28,9 @@ test("shows spaces, and the raw bytes of a split character", () => {
   expect(tokenText(splitBytes("é")[0])).toBe("<C3>");
   expect(tokenText(splitBytes(" é").slice(0, 2).join(""))).toBe(" <C3>");
 });
+
+test("shows characters that would be invisible as bytes", () => {
+  expect(tokenText(splitBytes("\u200d").join(""))).toBe("<E2808D>");
+  expect(tokenText(splitBytes("\ufe0f").join(""))).toBe("<EFB88F>");
+  expect(tokenText(splitBytes("❤️").join(""))).toBe("❤️");
+});

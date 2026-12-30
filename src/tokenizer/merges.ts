@@ -23,17 +23,23 @@ export function splitBytes(text: string): string[] {
   return byteChars(new TextEncoder().encode(text));
 }
 
-/** Turns a piece back into readable text, or hex if it is part of a character. */
+// Joiners and emoji style marks, which show nothing on their own.
+const INVISIBLE = /^[\p{Cf}\p{Variation_Selector}]+$/u;
+
+/** Turns a piece back into text, or hex if that would not be readable. */
 export function tokenText(piece: string): string {
   if (piece[0] === BYTE_TO_CHAR[32]) return ` ${tokenText(piece.slice(1))}`;
   const bytes = [...piece].map((char) => CHAR_TO_BYTE.get(char) ?? 0);
+  const hex = bytes.map((b) => b.toString(16).toUpperCase().padStart(2, "0"));
   try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(
       new Uint8Array(bytes),
     );
+    if (!INVISIBLE.test(text)) return text;
   } catch {
-    return `<${bytes.map((b) => b.toString(16).toUpperCase().padStart(2, "0")).join("")}>`;
+    // The bytes are only part of a character.
   }
+  return `<${hex.join("")}>`;
 }
 
 /** Glues the pair whose result was learned first, or returns null if none was. */

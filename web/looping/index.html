@@ -66,14 +66,14 @@
     before. The answer here is {{ answer }}.
   </p>
   <p>
-    We gave Dory {{ questions }} of these, and it had to answer right away. No
-    notes allowed.
+    We gave Dory chains like this, and it had to answer right away. No notes
+    allowed.
   </p>
 </section>
 
 <section :show="shown === 4" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">Longer chains need more loops</h1>
-  <p>How often Dory was right:</p>
+  <p>How often Dory was right, out of {{ questions }} chains of each length:</p>
   <div class="flex flex-wrap gap-2">
     <button
       type="button"
@@ -142,11 +142,15 @@
     ></labeled-bar>
   </div>
   <p>
-    That saves time. But people also read a model's notes to check what it is up
-    to. Steps done in the loops can't be checked that way.
+    That is less text, but more work for each token. With two loops, solving a
+    problem got cheaper in 10 of the 13 tests. With four, in only 6.
+  </p>
+  <p>
+    People also read a model's notes to check what it is up to. Steps done in
+    the loops can't be checked that way.
   </p>
   <p class="text-base text-soft">
-    The average of 13 tests in
+    The average, and the costs, are from
     <a
       class="text-accent underline"
       href="https://research.nvidia.com/labs/nemotron/dory2.0/"
@@ -203,7 +207,8 @@
         The weights don't change, so there is no room for more of them. In
         <a class="text-accent underline" href="https://arxiv.org/abs/2610.12582"
           >the paper behind Dory</a
-        >, four loops raised the score on a test of facts from 8% to just 9%.
+        >, a similar model went from 8% to just 9% on a test of facts with four
+        loops.
       </dd>
     </div>
     <div class="border-t border-token pt-4">
@@ -218,7 +223,7 @@
       <dt class="font-bold">Come for free</dt>
       <dd>
         With four loops, a token goes through more than twice as many layers.
-        The cache gets 2.5 times as big.
+        The cache gets 2.5 times as big, unless you give up a little accuracy.
       </dd>
     </div>
   </dl>

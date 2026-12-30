@@ -3,7 +3,7 @@
     <p :show="!ready && !failed" class="text-soft">Loading…</p>
     <span
       :for="token in tokens(source, ready)"
-      class="rounded-lg bg-token px-3 py-2 text-center"
+      class="max-w-full break-all rounded-lg bg-token px-3 py-2 text-center"
     >
       <span class="block text-xl font-mono">{{ token.text }}</span>
       <span class="block text-sm text-soft">{{ token.id }}</span>
@@ -75,7 +75,7 @@
     <b>Common words stay whole. Rare words get split.</b>
   </p>
   <token-row :data="{ source: $computed(() => sentence) }"></token-row>
-  <p class="text-soft">
+  <p :show="ready" class="text-soft">
     {{ sentence.length }} characters, but only {{ tokens(sentence, ready).length
     }} tokens.
   </p>
@@ -129,8 +129,12 @@
     pair that appeared most often. They glued it, counted again, and kept going
     until they had a list of about 260,000 pieces.
   </p>
-  <p>The first five pieces on the list, and a very late one:</p>
-  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-2 font-mono">
+  <p>The first five pieces they glued, and a very late one:</p>
+  <ul
+    :show="!failed"
+    class="rounded-xl bg-panel p-5 flex flex-col gap-2 font-mono"
+  >
+    <li :show="!ready" class="text-soft">Loading…</li>
     <li
       :for="piece in listed([1256, 1257, 1258, 1259, 1260, 262084], ready)"
       class="flex gap-4"
@@ -140,13 +144,13 @@
     </li>
   </ul>
   <p>
-    When several pairs fit, the one nearest the top of the list gets glued
+    When several pairs fit, the one nearest the top of this list gets glued
     first.
   </p>
 </section>
 
 <section :show="shown === 7" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Most emoji are four bytes</h1>
+  <h1 class="text-4xl font-bold">Many emoji are four bytes</h1>
   <p>
     To a computer, text is a row of <b>bytes</b>. An English letter is one byte.
     🍓 is four:

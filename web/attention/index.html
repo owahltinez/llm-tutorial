@@ -130,7 +130,8 @@
     nearly everything.
   </p>
   <p class="text-base text-soft">
-    “start” is a marker the model puts before every text.
+    “start” is a marker the model puts before every text. The shares are
+    rounded.
   </p>
 </section>
 
@@ -168,7 +169,10 @@
 
 <section :show="shown === 6" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">Update the word</h1>
-  <p>The mix is added to the row that “it” already had.</p>
+  <p>
+    A learned table stretches the mix to the length of a row. Then it is added
+    to the row that “it” already had.
+  </p>
   <div class="flex flex-col gap-2 text-center">
     <div class="rounded-xl bg-panel p-4">
       <p class="font-bold">Row for “it”</p>
@@ -211,7 +215,8 @@
     </button>
   </div>
   <p>
-    Words only look back, never ahead. The chapter about the mask explains why.
+    A word can look at itself and back, never ahead. The chapter about the mask
+    explains why.
   </p>
 </section>
 

@@ -87,7 +87,7 @@
     <b>mask</b> hides every later word.
   </p>
   <either-or
-    :data="{ no: 'Without mask', yes: 'With mask', chosen: $computed(() => masked), choose: (value) => masked = value }"
+    :data="{ no: 'Without mask', yes: 'With mask', chosen: $computed(() => masked), choose: (value) => setMasked(value) }"
   ></either-or>
   <table class="w-full text-center text-sm">
     <thead>
@@ -148,8 +148,8 @@
   </p>
   <p>
     But the words before it should be read the way they were in training. We
-    took the mask away and let Gemma 4 E2B finish {{ passages }} passages from a
-    book. It guessed the next token right:
+    took the mask away and let Gemma 4 E2B guess the next token of {{ passages
+    }} passages from a book. It was right:
   </p>
   <dl class="rounded-xl bg-panel p-5 flex flex-col gap-2">
     <div class="flex justify-between">
@@ -174,7 +174,7 @@
     it is. Here is where the full stop looks, in one head:
   </p>
   <either-or
-    :data="{ no: 'Without order', yes: 'With order', chosen: $computed(() => ordered), choose: (value) => ordered = value }"
+    :data="{ no: 'Without order', yes: 'With order', chosen: $computed(() => ordered), choose: (value) => setOrdered(value) }"
   ></either-or>
   <div :for="reading in readings(ordered)" class="flex gap-1">
     <span

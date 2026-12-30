@@ -37,7 +37,8 @@
   <h1 class="text-4xl font-bold">{{ total }} heads</h1>
   <p>
     The model is a stack of {{ layers }} layers, and every layer has {{ heads }}
-    heads. Each square is one head, looking from “it” in the same sentence.
+    heads. Each square is one head, looking from “it” in the same sentence. The
+    stronger the color, the bigger the share.
   </p>
   <p>How much “it” looks at:</p>
   <div class="flex flex-wrap gap-2">
@@ -78,9 +79,7 @@
 
 <section :show="shown === 3" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">One looks one word back</h1>
-  <p>
-    The next screens show four of the heads. Tap a word to see where it looks.
-  </p>
+  <p>This is one of those heads. Tap a word to see where it looks.</p>
   <word-picker :data="{ example: 'previous' }"></word-picker>
   <p>Whatever the word is, this head mostly looks at the one just before it.</p>
   <p class="text-base text-soft">
@@ -91,8 +90,8 @@
 <section :show="shown === 4" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">One finds repeats</h1>
   <p>
-    Here a list of colors comes twice. Tap the words in the second half, then
-    some in the first.
+    Here a list of colors comes twice. Tap “green”, “blue” and “yellow” in the
+    second half, then some words in the first.
   </p>
   <word-picker :data="{ example: 'repeated' }"></word-picker>
   <p>
