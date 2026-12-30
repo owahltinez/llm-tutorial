@@ -1,3 +1,209 @@
+<template is="fired-sentence">
+  <p class="flex flex-wrap gap-y-2">
+    <span :for="token in tokens" class="text-center">
+      <span
+        class="block px-0.5 py-1 whitespace-pre border-b-4 border-accent"
+        :attr:style="'border-color: color-mix(in srgb, var(--color-accent) ' + shade(token) + '%, var(--color-token))'"
+        >{{ token.text }}</span
+      >
+      <span class="block text-sm text-soft"
+        >{{ decimal(output(token), 1) }}</span
+      >
+    </span>
+  </p>
+</template>
+
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">Found it. Now what?</h1>
+  <p>Attention lets a word gather information from the words before it.</p>
+  <div class="rounded-xl bg-panel p-5 text-center flex flex-col gap-2">
+    <p class="text-2xl">angry <b class="text-accent">with</b> us</p>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <p>“with”, plus a bit of “angry”</p>
+  </div>
+  <p>
+    But it only gathers. Something still has to notice what the mix means. That
+    is the job of the next step, the <b>MLP</b>.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Every word on its own</h1>
+  <p>
+    The MLP is a small, ordinary neural network. It gets the numbers of one word
+    and returns new ones. Then it does the same for the next word.
+  </p>
+  <div class="grid grid-cols-4 gap-2 text-center" aria-hidden="true">
+    <div
+      :for="word in ['angry', 'with', 'us', '.']"
+      class="flex flex-col gap-2"
+    >
+      <p>{{ word }}</p>
+      <p class="text-soft">↓</p>
+      <p class="rounded-lg bg-token py-4">MLP</p>
+      <p class="text-soft">↓</p>
+      <p class="rounded-lg bg-panel py-3">{{ word }}</p>
+    </div>
+  </div>
+  <p>
+    It is the same network with the same weights each time. It can't see the
+    other words. All it knows about them is what attention already mixed in.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Wide in the middle</h1>
+  <p>
+    Inside, the numbers of a word are spread out over a much longer row, and
+    then squeezed again.
+  </p>
+  <div class="flex flex-col items-center gap-2 text-center">
+    <p class="w-32 rounded-lg bg-panel py-3">{{ number(width) }}</p>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <p class="w-full rounded-lg bg-token py-3">
+      <b>{{ number(neurons[layer - 1]) }}</b> neurons
+    </p>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <p class="w-32 rounded-lg bg-panel py-3">{{ number(width) }}</p>
+  </div>
+  <p>
+    Each number in the middle is called a <b>neuron</b>. It reacts to some
+    pattern in the word's numbers.
+  </p>
+  <p>
+    The stronger it reacts, or <b>fires</b>, the more it changes the numbers
+    that come out.
+  </p>
+  <p class="text-base text-soft">
+    All numbers in this chapter are from Gemma 4 E2B. Its later layers have {{
+    number(neurons[neurons.length - 1]) }} neurons.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Each neuron has a gate</h1>
+  <p>
+    A neuron works out two numbers for a word: a value, and a <b>gate</b> that
+    decides how much of the value gets through. Here is one from layer {{ layer
+    }}. Pick a word:
+  </p>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="token in firing[0]"
+      :on:click="picked = $index"
+      :attr:aria-pressed="picked === $index"
+      class="rounded-lg border-2 border-token px-3 py-2 aria-pressed:bg-token"
+    >
+      {{ token.text }}
+    </button>
+  </div>
+  <dl
+    class="rounded-xl bg-panel p-5 grid grid-cols-2 gap-y-2"
+    aria-live="polite"
+  >
+    <dt>Value</dt>
+    <dd class="text-right font-mono">
+      {{ decimal(firing[0][picked].value, 2) }}
+    </dd>
+    <dt>Gate</dt>
+    <dd class="text-right font-mono">
+      × {{ decimal(firing[0][picked].gate, 2) }}
+    </dd>
+    <dt class="font-bold">Fires with</dt>
+    <dd class="text-right font-mono font-bold text-accent">
+      = {{ decimal(output(firing[0][picked]), 2) }}
+    </dd>
+  </dl>
+  <p>
+    When the gate is near 0, almost nothing gets through, whatever the value is.
+    Try “The”.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What makes it fire?</h1>
+  <p>Here is the same neuron on four sentences:</p>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-4">
+    <fired-sentence
+      :for="sentence in firing"
+      :data="{ tokens: sentence }"
+    ></fired-sentence>
+  </div>
+  <p>
+    In our examples, this neuron fires on <b>anger</b>. It even fires on “with”
+    and “at”. The MLP can't see the angry word next to them, so attention must
+    have passed it on.
+  </p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">And what doesn't?</h1>
+  <p>Similar sentences, without an angry person:</p>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-4">
+    <fired-sentence
+      :for="sentence in quiet"
+      :data="{ tokens: sentence }"
+    ></fired-sentence>
+  </div>
+  <p>
+    “with”, “at” and “lost” do nothing on their own. A barking dog sets it off a
+    little.
+  </p>
+  <p class="text-base text-soft">
+    We picked this neuron because it is easy to read. Most of the ones we looked
+    at react to a mix of topics.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Where the weights are</h1>
+  <p>
+    Every layer has its own MLP. This is how the weights of the whole model are
+    split:
+  </p>
+  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <li :for="part in parts">
+      <span class="flex justify-between">
+        <span>
+          {{ part.name }}
+          <span class="pl-1 text-base text-soft"
+            >{{ number(part.millions) }} million</span
+          >
+        </span>
+        <b>{{ Math.round(part.share) }}%</b>
+      </span>
+      <span class="block" aria-hidden="true">
+        <span
+          class="block h-3 rounded bg-accent"
+          :attr:style="'width: ' + part.share + '%'"
+        ></span>
+      </span>
+    </li>
+  </ul>
+  <p>
+    The tables are big, but only the rows of your own words are used. Among the
+    weights that work on every word, most are in the MLPs: {{ timesAttention }}
+    times as many as in attention.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      Attention moves information between words. The MLP works on each word
+      alone.
+    </li>
+    <li class="border-t border-token pt-4">
+      It has thousands of neurons, each reacting to its own pattern.
+    </li>
+    <li class="border-t border-token pt-4">
+      A gate decides how much of a neuron's value gets through.
+    </li>
+  </ul>
+  <p>
+    One round of attention and MLP isn't enough for a good guess. What happens
+    when you stack them? That is the next chapter: stacking blocks.
+  </p>
 </section>

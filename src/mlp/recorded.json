@@ -1,0 +1,266 @@
+{
+  "layer": 5,
+  "width": 1536,
+  "neurons": [
+    6144, 6144, 6144, 6144, 6144, 6144, 6144, 6144, 6144, 6144, 6144, 6144,
+    6144, 6144, 6144, 12288, 12288, 12288, 12288, 12288, 12288, 12288, 12288,
+    12288, 12288, 12288, 12288, 12288, 12288, 12288, 12288, 12288, 12288, 12288,
+    12288
+  ],
+  "weights": {
+    "tables": 2751463424,
+    "mlp": 1557135360,
+    "attention": 278412288,
+    "rest": 41558272
+  },
+  "firing": [
+    [
+      {
+        "text": "The",
+        "gate": -0.03,
+        "value": -0.84
+      },
+      {
+        "text": " boss",
+        "gate": -0.03,
+        "value": -0.75
+      },
+      {
+        "text": " was",
+        "gate": -0.05,
+        "value": 0.26
+      },
+      {
+        "text": " angry",
+        "gate": 6.44,
+        "value": 4.59
+      },
+      {
+        "text": " with",
+        "gate": 4.91,
+        "value": 3.11
+      },
+      {
+        "text": " us",
+        "gate": -0.12,
+        "value": -0.02
+      },
+      {
+        "text": ".",
+        "gate": 0.86,
+        "value": 0.46
+      }
+    ],
+    [
+      {
+        "text": "He",
+        "gate": -0.07,
+        "value": 0.06
+      },
+      {
+        "text": " yelled",
+        "gate": 1.65,
+        "value": 1.72
+      },
+      {
+        "text": " at",
+        "gate": 3.62,
+        "value": 3.08
+      },
+      {
+        "text": " them",
+        "gate": -0.08,
+        "value": -0.12
+      },
+      {
+        "text": ".",
+        "gate": 0.58,
+        "value": 0.7
+      }
+    ],
+    [
+      {
+        "text": "He",
+        "gate": -0.07,
+        "value": 0.06
+      },
+      {
+        "text": " lost",
+        "gate": -0.08,
+        "value": -0.53
+      },
+      {
+        "text": " his",
+        "gate": -0.15,
+        "value": -0.14
+      },
+      {
+        "text": " temper",
+        "gate": 5.88,
+        "value": 3.94
+      },
+      {
+        "text": ".",
+        "gate": 0.73,
+        "value": 0.98
+      }
+    ],
+    [
+      {
+        "text": "Her",
+        "gate": -0.16,
+        "value": 1.33
+      },
+      {
+        "text": " anger",
+        "gate": 6.75,
+        "value": 4.94
+      },
+      {
+        "text": " faded",
+        "gate": 0.05,
+        "value": 1.32
+      },
+      {
+        "text": " slowly",
+        "gate": -0.06,
+        "value": -0.09
+      },
+      {
+        "text": ".",
+        "gate": 0.5,
+        "value": 1.77
+      }
+    ]
+  ],
+  "quiet": [
+    [
+      {
+        "text": "The",
+        "gate": -0.03,
+        "value": -0.84
+      },
+      {
+        "text": " boss",
+        "gate": -0.03,
+        "value": -0.75
+      },
+      {
+        "text": " was",
+        "gate": -0.05,
+        "value": 0.26
+      },
+      {
+        "text": " pleased",
+        "gate": 2.77,
+        "value": 0.59
+      },
+      {
+        "text": " with",
+        "gate": 3.47,
+        "value": 0.09
+      },
+      {
+        "text": " us",
+        "gate": -0.17,
+        "value": -0.99
+      },
+      {
+        "text": ".",
+        "gate": -0.11,
+        "value": -0.36
+      }
+    ],
+    [
+      {
+        "text": "She",
+        "gate": -0.03,
+        "value": -0.15
+      },
+      {
+        "text": " looked",
+        "gate": -0.14,
+        "value": -0.28
+      },
+      {
+        "text": " at",
+        "gate": -0.15,
+        "value": -0.57
+      },
+      {
+        "text": " them",
+        "gate": -0.16,
+        "value": -0.23
+      },
+      {
+        "text": ".",
+        "gate": -0.12,
+        "value": 0.08
+      }
+    ],
+    [
+      {
+        "text": "He",
+        "gate": -0.07,
+        "value": 0.06
+      },
+      {
+        "text": " lost",
+        "gate": -0.08,
+        "value": -0.53
+      },
+      {
+        "text": " his",
+        "gate": -0.15,
+        "value": -0.14
+      },
+      {
+        "text": " keys",
+        "gate": -0.04,
+        "value": 0.55
+      },
+      {
+        "text": ".",
+        "gate": -0.1,
+        "value": 0.66
+      }
+    ],
+    [
+      {
+        "text": "The",
+        "gate": -0.03,
+        "value": -0.84
+      },
+      {
+        "text": " dog",
+        "gate": -0.04,
+        "value": -0.67
+      },
+      {
+        "text": " bark",
+        "gate": 0.44,
+        "value": 0.22
+      },
+      {
+        "text": "ed",
+        "gate": 2.64,
+        "value": 1.49
+      },
+      {
+        "text": " at",
+        "gate": 3.08,
+        "value": 1.33
+      },
+      {
+        "text": " them",
+        "gate": 0.1,
+        "value": -0.77
+      },
+      {
+        "text": ".",
+        "gate": 0.1,
+        "value": -0.53
+      }
+    ]
+  ]
+}
