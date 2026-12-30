@@ -46,8 +46,8 @@
     list.
   </p>
   <p class="text-base text-soft">
-    ␣ marks a space. 🍓 has no token of its own, so it's split into fragments,
-    shown as codes like &lt;8D&gt;.
+    ␣ marks a space. 🍓 becomes three odd-looking tokens. A later screen shows
+    why.
   </p>
 </section>
 
@@ -147,6 +147,50 @@
 </section>
 
 <section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">🍓 is four bytes</h1>
+  <p>
+    To a computer, text is a row of <b>bytes</b>. An English letter is one byte.
+    Most emoji are four:
+  </p>
+  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <li :for="character in ['a', '🍓']" class="flex items-center gap-4">
+      <span class="w-8 shrink-0 text-2xl">{{ character }}</span>
+      <span class="flex flex-wrap gap-1 font-mono">
+        <span :for="byte in bytes(character)" class="rounded bg-token px-2 py-2"
+          >{{ byte }}</span
+        >
+      </span>
+    </li>
+  </ul>
+  <p>
+    Codes like 8D are just how programmers write a byte. One byte of 🍓 means
+    nothing alone, so all we can show is its code.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Gluing an emoji</h1>
+  <p>Gluing works on bytes too. Here is 🍓 before and after:</p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3 font-mono">
+    <div class="flex flex-wrap gap-1">
+      <span :for="byte in bytes('🍓')" class="rounded bg-token px-2 py-2"
+        >{{ byte }}</span
+      >
+    </div>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <token-row :data="{ source: '🍓' }"></token-row>
+  </div>
+  <p>
+    F0 and 9F got glued, because most emoji start with them. Nothing else fits,
+    so 🍓 stays in three pieces.
+  </p>
+  <p>Put the three tokens side by side and you get 🍓 back.</p>
+  <p class="text-base text-soft">
+    &lt; &gt; marks a code, so it isn't mistaken for typed letters.
+  </p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">Capitals count too</h1>
   <p>To the model, these are three different tokens:</p>
   <ul class="flex flex-col gap-3">
@@ -160,7 +204,7 @@
   </p>
 </section>
 
-<section :show="shown === 8" class="flex flex-col gap-6">
+<section :show="shown === 10" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">The model never sees letters</h1>
   <p>
     How many times does “r” appear in “strawberry”? Easy for you. But this is
@@ -173,7 +217,7 @@
   </p>
 </section>
 
-<section :show="shown === 9" class="flex flex-col gap-6">
+<section :show="shown === 11" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">What to remember</h1>
   <ul class="flex flex-col gap-4">
     <li class="border-t border-token pt-4">

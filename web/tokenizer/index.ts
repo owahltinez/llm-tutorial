@@ -40,6 +40,10 @@ startChapter(
     sentence: "The cat ate my ratatouille",
     spellings: ["cat", "Cat", "CAT"],
     visible,
+    bytes: (text: string) =>
+      Array.from(new TextEncoder().encode(text), (byte) =>
+        byte.toString(16).toUpperCase(),
+      ),
     number: (n: number) => n.toLocaleString("en"),
     // `ready` is a parameter so that templates update once the tokenizer loads.
     tokens(text: string, ready: boolean): Token[] {
