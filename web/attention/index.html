@@ -1,3 +1,256 @@
+<template is="look-row">
+  <div class="flex flex-wrap gap-2">
+    <span
+      :for="word in look(from)"
+      class="rounded-lg px-2 py-2 text-center"
+      :class="shade(word)"
+    >
+      <span class="block font-mono">{{ word.text }}</span>
+      <span class="block text-sm">{{ word.percent }}</span>
+    </span>
+  </div>
+</template>
+
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">What does “it” mean?</h1>
+  <p class="rounded-xl bg-panel p-5 text-2xl">
+    The animal didn't cross the street because
+    <b class="text-accent">it</b> was too tired
+  </p>
+  <p>
+    You know “it” is the animal. The model starts out not knowing: the row of
+    numbers for “it” is the same in every sentence.
+  </p>
+  <p>
+    To find out, “it” has to look at the other words and collect something from
+    them. That is <b>attention</b>. This chapter follows one word through it,
+    one step at a time.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Three lists for every word</h1>
+  <p>
+    Think of a dictionary in code. You have something to look up, you find the
+    key that matches, and you get its value.
+  </p>
+  <p>
+    Attention works like that. Every word turns its row into three lists, using
+    tables of numbers learned in training:
+  </p>
+  <dl class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <div>
+      <dt class="font-bold text-accent">Query</dt>
+      <dd>What this word is looking for</dd>
+    </div>
+    <div>
+      <dt class="font-bold text-accent">Key</dt>
+      <dd>How other words can find this one</dd>
+    </div>
+    <div>
+      <dt class="font-bold text-accent">Value</dt>
+      <dd>What this word gives when found</dd>
+    </div>
+  </dl>
+  <p>
+    A dictionary needs an exact match. Here, every key matches a little, and
+    some match a lot more.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Compare a query with a key</h1>
+  <p>
+    Each list has {{ listLength }} numbers. Multiply them pair by pair, then add
+    everything up. Compare “it” with:
+  </p>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="choice in choices"
+      :on:click="compared = choice"
+      :attr:aria-pressed="compared === choice"
+      class="rounded-lg border-2 border-token px-4 py-2 aria-pressed:bg-token"
+    >
+      {{ words[choice] }}
+    </button>
+  </div>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-3" aria-live="polite">
+    <div :for="row in comparison(compared).rows">
+      <p class="text-base text-soft">{{ row.name }}</p>
+      <p
+        class="grid grid-cols-[1fr_1fr_1fr_1fr_1.5rem] text-right text-lg font-mono"
+      >
+        <span :for="number in row.numbers">{{ number }}</span>
+        <span>…</span>
+      </p>
+    </div>
+    <p class="flex justify-between border-t border-token pt-3 font-bold">
+      <span>All {{ listLength }} added up</span>
+      <span class="font-mono text-accent"
+        >{{ comparison(compared).score }}</span
+      >
+    </p>
+  </div>
+  <p>That total is the <b>score</b>. A higher score means a better match.</p>
+  <p class="text-base text-soft">Numbers recorded from Gemma 4 E2B.</p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Scores to shares</h1>
+  <p>
+    “it” now has a score for every word so far. <b>Softmax</b> turns them into
+    percentages that add up to 100.
+  </p>
+  <table class="w-full text-left text-base">
+    <thead>
+      <tr class="text-base text-soft">
+        <th class="font-normal">Word</th>
+        <th class="font-normal text-right pr-4">Score</th>
+        <th class="font-normal w-[11rem]">Share</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr :for="word in mine">
+        <td class="font-mono">{{ word.text }}</td>
+        <td class="font-mono text-right pr-4">{{ word.score }}</td>
+        <td>
+          <span class="flex items-center gap-2">
+            <span
+              class="h-4 shrink-0 rounded-r bg-accent"
+              :attr:style="'width: ' + word.share * 75 + '%'"
+            ></span>
+            <span>{{ word.percent }}</span>
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    One point more makes a share 2.7 times bigger, so the best matches take
+    nearly everything.
+  </p>
+  <p class="text-base text-soft">
+    “start” is a marker the model puts before every text.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Mix the values</h1>
+  <p>
+    Now “it” collects. It takes {{ animalPercent }} of the value of “animal”, a
+    bit of the others, and adds them all together.
+  </p>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-3">
+    <div :for="part in parts">
+      <p class="text-base text-soft">
+        {{ part.percent }} of the value of “{{ part.text }}”
+      </p>
+      <p
+        class="grid grid-cols-[1fr_1fr_1fr_1fr_1.5rem] text-right text-lg font-mono"
+      >
+        <span :for="number in part.numbers">{{ number }}</span>
+        <span>…</span>
+      </p>
+    </div>
+    <p class="text-base text-soft">{{ othersPercent }} from the other words</p>
+    <div class="border-t border-token pt-3">
+      <p class="font-bold">The mix</p>
+      <p
+        class="grid grid-cols-[1fr_1fr_1fr_1fr_1.5rem] text-right text-lg font-mono text-accent font-bold"
+      >
+        <span :for="number in mixed">{{ number }}</span>
+        <span>…</span>
+      </p>
+    </div>
+  </div>
+  <p>The result is mostly “animal”, because “animal” had the best score.</p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Update the word</h1>
+  <p>The mix is added to the row that “it” already had.</p>
+  <div class="flex flex-col gap-2 text-center">
+    <div class="rounded-xl bg-panel p-4">
+      <p class="font-bold">Row for “it”</p>
+      <p class="text-base text-soft">before it looked around</p>
+    </div>
+    <p aria-hidden="true">+</p>
+    <div class="rounded-xl bg-panel p-4">
+      <p class="font-bold">The mix</p>
+      <p class="text-base text-soft">mostly from “animal”</p>
+    </div>
+    <p aria-hidden="true">=</p>
+    <div class="rounded-xl bg-token p-4">
+      <p class="font-bold">New row for “it”</p>
+      <p class="text-base">now includes something from “animal”</p>
+    </div>
+  </div>
+  <p>
+    Every word does this at the same moment, with its own query. Afterwards each
+    row says something about its sentence as well as its word.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Tap a word</h1>
+  <p>
+    See where each word looks. The stronger the color, the bigger the share.
+  </p>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="word in look(asker)"
+      :key="word.place"
+      :on:click="asker = word.place"
+      :attr:aria-pressed="asker === word.place"
+      class="rounded-lg px-2 py-2 text-center border-2 border-token aria-pressed:border-ink"
+      :class="shade(word)"
+    >
+      <span class="block font-mono">{{ word.text }}</span>
+      <span class="block text-sm">{{ word.percent }}</span>
+    </button>
+  </div>
+  <p>
+    Words only look back, never ahead. The chapter about the mask explains why.
+  </p>
+  <p class="text-base text-soft">
+    The percentages are computed on this page from the recorded lists.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Looking at nothing</h1>
+  <p>
+    Many words look at the start marker a lot. “tired” gives it about half of
+    its share:
+  </p>
+  <look-row :data="{ from: words.indexOf('tired') }"></look-row>
+  <p>
+    The percentages must add up to 100, so a word can't choose to look nowhere.
+    When nothing matches well, models learn to look at the start.
+  </p>
+  <p>
+    That does no harm. The start comes before everything else, so it never sees
+    your text, and what it gives is the same every time.
+  </p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      Attention lets a word collect information from other words.
+    </li>
+    <li class="border-t border-token pt-4">
+      Its query is compared with every key. Better matches get a bigger share.
+    </li>
+    <li class="border-t border-token pt-4">
+      It adds the values together by those shares, and updates its own row.
+    </li>
+  </ul>
+  <p>
+    You followed one <b>head</b>: one query, key and value per word. The model
+    has many, and they look for different things. That is the next chapter.
+  </p>
 </section>
