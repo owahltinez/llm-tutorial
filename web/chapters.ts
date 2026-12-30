@@ -22,7 +22,7 @@ export const CHAPTERS: Chapter[] = [
     about: "Looking for several things at once",
   },
   { path: "mask", title: "The mask", about: "Why a word can't see the future" },
-  { path: "mlp", title: "The MLP", about: "Thinking about what was found" },
+  { path: "mlp", title: "The MLP", about: "Working on each word alone" },
   {
     path: "blocks",
     title: "Stacking blocks",
