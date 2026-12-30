@@ -1,3 +1,249 @@
+<template is="question-picker">
+  <div class="flex flex-wrap gap-2 text-base">
+    <button
+      type="button"
+      :for="question in questions"
+      :on:click="picked = $index"
+      :attr:aria-pressed="picked === $index"
+      class="rounded-lg border-2 border-token px-3 py-2 aria-pressed:bg-token"
+    >
+      {{ question.label }}
+    </button>
+  </div>
+</template>
+
+<template is="chance-list">
+  <ol class="flex flex-col gap-1 text-base">
+    <li :for="guess in guesses" class="flex items-center gap-3">
+      <span class="w-20 shrink-0 font-mono">{{ guess.text }}</span>
+      <span class="flex-1" aria-hidden="true">
+        <span
+          class="block h-2 rounded bg-accent"
+          :attr:style="'width: ' + guess.chance * 100 + '%'"
+        ></span>
+      </span>
+      <span>{{ percent(guess.chance) }}</span>
+    </li>
+  </ol>
+</template>
+
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">It doesn't answer you</h1>
+  <p>
+    Training teaches a model to continue text. Ask it something, and it may just
+    carry on. The version you chat with has had extra training.
+  </p>
+  <question-picker></question-picker>
+  <div class="flex flex-col gap-4" aria-live="polite">
+    <div class="rounded-xl bg-panel p-4">
+      <p class="text-sm text-soft">Before the extra training</p>
+      <p class="text-base">
+        <b>{{ questions[picked].question }}</b
+        ><span class="text-accent">{{ shorten(questions[picked].base) }}</span>
+      </p>
+    </div>
+    <div class="rounded-xl bg-panel p-4">
+      <p class="text-sm text-soft">After</p>
+      <p class="text-base text-accent">
+        {{ shorten(questions[picked].assistant) }}
+      </p>
+    </div>
+  </div>
+  <p class="text-base text-soft">
+    Recorded from Gemma 4 E2B, before and after. Cut off after 40 tokens, and
+    shown without formatting marks.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">A chat is just text</h1>
+  <p>
+    The model still only sees one long text. The app puts special tokens around
+    your question to mark who said what:
+  </p>
+  <div class="rounded-xl bg-panel p-5 font-mono text-base">
+    <p :for="line in chat">
+      <span
+        :for="part in line"
+        :class="part.special ? 'text-accent font-bold' : ''"
+        >{{ part.text }}</span
+      >
+    </p>
+  </div>
+  <p>
+    The last tag says it's the model's turn. Whatever it writes next is its
+    answer.
+  </p>
+  <p>
+    Your next question goes on the end, and the model carries on from there.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The tags aren't enough</h1>
+  <p>
+    Here is the model without the extra training again. This time its questions
+    have the tags around them:
+  </p>
+  <question-picker></question-picker>
+  <p class="rounded-xl bg-panel p-4 text-base text-accent" aria-live="polite">
+    {{ shorten(questions[picked].baseWithTags) }}
+  </p>
+  <p>
+    It repeats the question and goes in circles. It hasn't learned what the tags
+    are asking for.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">First, good examples</h1>
+  <p>
+    So its makers show it many conversations with good answers, using the same
+    tags:
+  </p>
+  <div class="rounded-xl bg-panel p-5 font-mono text-base">
+    <p>
+      <b class="text-accent">&lt;|turn&gt;</b>user<br>How long do I boil an egg?<b
+        class="text-accent"
+        >&lt;turn|&gt;</b
+      ><br><b class="text-accent">&lt;|turn&gt;</b>model<br>About ten minutes
+      for a hard yolk, six for a soft one.<b class="text-accent"
+        >&lt;turn|&gt;</b
+      >
+    </p>
+  </div>
+  <p>
+    It's the loop from the training chapter, with different text: guess the next
+    token, measure, nudge.
+  </p>
+  <p>The last tag means “I'm done”, so the model also learns when to stop.</p>
+  <p class="text-base text-soft">We made up this example.</p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Then, which is better?</h1>
+  <p>
+    It's easier to compare two answers than to write the best one. Which of
+    these do you prefer?
+  </p>
+  <p class="text-base font-bold">{{ preference.question }}</p>
+  <div class="flex flex-col gap-3">
+    <button
+      type="button"
+      :for="answer in preference.answers"
+      :on:click="preferred = $index"
+      :attr:aria-pressed="preferred === $index"
+      :text="answer"
+      class="rounded-lg border-2 border-token p-3 text-left text-base whitespace-pre-line aria-pressed:bg-token"
+    ></button>
+  </div>
+  <p :show="preferred !== null" role="status">
+    From many choices like yours, a second model learns to predict what people
+    prefer. Then it can score new answers by itself.
+  </p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">And answers you can check</h1>
+  <p>
+    Some questions have one right answer, so a program can do the grading. Here
+    are {{ easy.answers.length }} tries by Gemma:
+  </p>
+  <p class="text-base">{{ easy.question }}</p>
+  <ul class="flex flex-wrap gap-2 text-base">
+    <li
+      :for="answer in easy.answers"
+      class="rounded-lg px-3 py-1"
+      :class="answer === easy.right ? 'bg-token font-bold' : 'bg-panel'"
+    >
+      {{ answer }} {{ answer === easy.right ? '✓' : '✗' }}
+    </li>
+  </ul>
+  <p>
+    Right answers earn a <b>reward</b>, like a good score on the last screen.
+    Then every weight is nudged so that what led to a reward becomes more
+    likely.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">It helps to think first</h1>
+  <p>
+    Now the same cinema with 12 rows. Gemma can write notes before it answers,
+    so we tried it both ways:
+  </p>
+  <dl class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <div :for="way in ways">
+      <dt class="text-base text-soft">{{ way.label }}</dt>
+      <dd class="text-2xl">{{ way.right }} of {{ way.tries }} right</dd>
+    </div>
+  </dl>
+  <p>
+    Each token gets the same fixed amount of work: one trip through the layers.
+    Writing notes gives the model more trips, and it can look back at what it
+    wrote.
+  </p>
+  <p class="text-base text-soft">
+    We picked a sum that Gemma finds hard, and told it to reply with only the
+    number.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Learning to think first</h1>
+  <p>
+    The notes go between two more special tokens. Here is how one try began:
+  </p>
+  <div class="rounded-xl bg-panel p-4 font-mono text-sm">
+    <p><b class="text-accent">{{ thinking.open }}</b>{{ thinking.title }}</p>
+    <p :for="line in thinking.lines">{{ line }}</p>
+    <p>…<b class="text-accent">{{ thinking.close }}</b>{{ thinking.answer }}</p>
+  </div>
+  <p>
+    Rewards teach this too. When notes lead to a right answer, they earn one.
+  </p>
+  <p>
+    With rewards alone, Mistral's Magistral Medium went from 27% to 74% on the
+    problems of a math contest.
+  </p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Still one token at a time</h1>
+  <p>
+    The model still turns text into chances for the next token. Training changed
+    those chances. After “{{ questions[0].question }}”, tags included:
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-5">
+    <div>
+      <p class="text-base text-soft mb-2">Before the extra training</p>
+      <chance-list :data="{ guesses: questions[0].baseGuesses }"></chance-list>
+    </div>
+    <div>
+      <p class="text-base text-soft mb-2">After</p>
+      <chance-list
+        :data="{ guesses: questions[0].assistantGuesses }"
+      ></chance-list>
+    </div>
+  </div>
+  <p>“What” repeats the question. “The” starts an answer.</p>
+</section>
+
+<section :show="shown === 10" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      A chat is one long text, with special tokens marking who speaks.
+    </li>
+    <li class="border-t border-token pt-4">
+      Examples, comparisons and rewards teach a model to give good answers.
+    </li>
+    <li class="border-t border-token pt-4">
+      Underneath, it's still guessing the next token.
+    </li>
+  </ul>
+  <p>
+    Next: how a much bigger model can stay fast, by using only some of its
+    experts for each token.
+  </p>
 </section>

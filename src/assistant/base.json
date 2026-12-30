@@ -1,0 +1,61 @@
+{
+  "questions": [
+    {
+      "question": "What is the capital of Australia?",
+      "plain": "\n\nWhat is the capital of New Zealand?\n\nWhat is the capital of Canada?\n\nWhat is the capital of the United States?\n\nWhat is the capital of the United Kingdom?\n\nWhat is",
+      "chat": "What is the capital of Australia?\nWhat is the capital of Australia?\nWhat is the capital of Australia?\nWhat is the capital of Australia?\nWhat is the capital of Australia?\n",
+      "guesses": [
+        {
+          "text": "What",
+          "chance": 0.3565
+        },
+        {
+          "text": "The",
+          "chance": 0.0426
+        },
+        {
+          "text": "How",
+          "chance": 0.0258
+        }
+      ]
+    },
+    {
+      "question": "How do I boil an egg?",
+      "plain": "\n\n[User 0001]\n\nI'm not sure if this is the right place to ask this, but I'm not sure where else to ask.\n\nI'm",
+      "chat": "How do I boil an egg?\nThe egg is boiled by placing it in a pot of water and heating it until the water boils.\nThe egg is boiled by placing it in a pot of",
+      "guesses": [
+        {
+          "text": "How",
+          "chance": 0.1122
+        },
+        {
+          "text": "The",
+          "chance": 0.0413
+        },
+        {
+          "text": "I",
+          "chance": 0.0321
+        }
+      ]
+    },
+    {
+      "question": "What should I cook for dinner tonight?",
+      "plain": "\n\n[User 0001]\n\nI'm not a big fan of cooking, but I'm trying to get better. I'm not a big fan of meat, so",
+      "chat": "What should I cook for dinner tonight?\nWhat should I cook for dinner tonight?\nWhat should I cook for dinner tonight?\nWhat should I cook for dinner tonight?\nWhat should I cook",
+      "guesses": [
+        {
+          "text": "What",
+          "chance": 0.1149
+        },
+        {
+          "text": "I",
+          "chance": 0.0423
+        },
+        {
+          "text": "The",
+          "chance": 0.0373
+        }
+      ]
+    }
+  ]
+}

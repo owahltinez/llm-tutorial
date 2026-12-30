@@ -1,0 +1,138 @@
+{
+  "questions": [
+    {
+      "question": "What is the capital of Australia?",
+      "plain": "<turn|>",
+      "chat": "The capital of Australia is **Canberra**.<turn|>",
+      "guesses": [
+        {
+          "text": "The",
+          "chance": 1.0
+        },
+        {
+          "text": "I",
+          "chance": 0.0
+        },
+        {
+          "text": "Capital",
+          "chance": 0.0
+        }
+      ]
+    },
+    {
+      "question": "How do I boil an egg?",
+      "plain": "<turn|>",
+      "chat": "Boiling an egg is a simple and classic cooking method! Here are the step-by-step instructions for the most common types of boiled eggs (hard-boiled, soft-boiled, and medium",
+      "guesses": [
+        {
+          "text": "Bo",
+          "chance": 0.9983
+        },
+        {
+          "text": "There",
+          "chance": 0.0017
+        },
+        {
+          "text": "Whether",
+          "chance": 0.0
+        }
+      ]
+    },
+    {
+      "question": "What should I cook for dinner tonight?",
+      "plain": "<turn|>",
+      "chat": "That depends entirely on what you're in the mood for, what ingredients you have on hand, and how much time you have to cook!\n\nTo give you the best suggestion, could you tell",
+      "guesses": [
+        {
+          "text": "That",
+          "chance": 0.9241
+        },
+        {
+          "text": "To",
+          "chance": 0.0759
+        },
+        {
+          "text": "I",
+          "chance": 0.0001
+        }
+      ]
+    }
+  ],
+  "prompt": "<bos><|turn>user\nWhat is the capital of Australia?<turn|>\n<|turn>model\n",
+  "preference": {
+    "question": "Tell me a joke about cats.",
+    "answers": [
+      "Why don't cats play hide-and-seek?\n\nBecause they're always *cat*-tastic!<turn|>",
+      "Why are cats bad at playing hide-and-seek?\n\nBecause they always *cat*-ch up!<turn|>"
+    ]
+  },
+  "easy": {
+    "question": "A cinema has 10 rows with 15 seats each. 47 seats are taken. How many are free?",
+    "right": "103",
+    "answers": [
+      "103",
+      "53",
+      "103",
+      "103",
+      "53",
+      "53",
+      "78",
+      "103",
+      "38",
+      "103",
+      "53",
+      "103",
+      "103",
+      "103",
+      "103",
+      "103"
+    ],
+    "example": "103<turn|>"
+  },
+  "atOnce": {
+    "question": "A cinema has 12 rows with 15 seats each. 47 seats are taken. How many are free?",
+    "right": "133",
+    "answers": [
+      "243",
+      "38",
+      "30",
+      "213",
+      "38",
+      "213",
+      "31",
+      "31",
+      "30",
+      "41",
+      "38",
+      "30",
+      "31",
+      "103",
+      "103",
+      "30"
+    ],
+    "example": "243<turn|>"
+  },
+  "thinking": {
+    "question": "A cinema has 12 rows with 15 seats each. 47 seats are taken. How many are free?",
+    "right": "133",
+    "answers": [
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133",
+      "133"
+    ],
+    "example": "<|channel>thought\n1.  **Calculate the total number of seats:**\n    *   Number of rows = 12\n    *   Seats per row = 15\n    *   Total seats = $12 \\times 15$\n    *   $12 \\times 10 = 120$\n    *   $12 \\times 5 = 60$\n    *   $120 + 60 = 180$\n    *   Total seats = 180.\n\n2.  **Identify the number of taken seats:**\n    *   Taken seats = 47.\n\n3.  **Calculate the number of free seats:**\n    *   Free seats = Total seats - Taken seats\n    *   Free seats = $180 - 47$\n    *   $180 - 40 = 140$\n    *   $140 - 7 = 133$\n\n4.  **Final Answer Check:**\n    *   Total seats = 180.\n    *   Taken = 47.\n    *   Free = 133.\n    *   $133 + 47 = 180$. (Correct)\n\n5.  **Format the output:** The request asks for only the number.<channel|>133<turn|>"
+  }
+}
