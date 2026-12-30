@@ -1,3 +1,193 @@
+<template is="word-picker">
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="word in look(example, askers[example])"
+      :key="word.place"
+      :on:click="pick(example, word.place)"
+      :attr:aria-pressed="askers[example] === word.place"
+      class="rounded-lg px-2 py-2 text-center border-2 border-token aria-pressed:border-ink"
+      :class="word.color"
+    >
+      <span class="block font-mono">{{ word.text }}</span>
+      <span class="block text-sm">{{ word.percent }}</span>
+    </button>
+  </div>
+</template>
+
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">One look isn't enough</h1>
+  <p>Say the model has to guess what comes after this:</p>
+  <p class="rounded-xl bg-panel p-5 text-2xl">
+    The animal didn't cross the street because it was too
+  </p>
+  <p>It helps to know several things at once:</p>
+  <ul class="list-disc pl-6 flex flex-col gap-2">
+    <li>Who is “it”?</li>
+    <li>Which word came just before?</li>
+    <li>Has any of this been said already?</li>
+  </ul>
+  <p>
+    A <b>head</b> has one query per word, so it can ask only one question. The
+    answer is to run many heads side by side.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">{{ total }} heads</h1>
+  <p>
+    The model is a stack of {{ layers }} layers, and every layer has {{ heads }}
+    heads. Each square is one head, looking from “it” in the same sentence.
+  </p>
+  <p>How much “it” looks at:</p>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="choice in ['animal', 'start']"
+      :on:click="target = choice"
+      :attr:aria-pressed="target === choice"
+      class="rounded-lg border-2 border-token px-4 py-2 aria-pressed:bg-token"
+    >
+      {{ choice }}
+    </button>
+  </div>
+  <div>
+    <div
+      class="grid"
+      style="gap: 1px;"
+      role="img"
+      :attr:aria-label="total + ' heads, colored by how much they look at ' + target"
+      :attr:style="'gap: 1px; grid-template-columns: repeat(' + layers + ', 1fr)'"
+    >
+      <span
+        :for="square in squares(target)"
+        class="h-6 border border-token"
+        :class="square"
+      ></span>
+    </div>
+    <p class="flex justify-between text-base text-soft pt-2">
+      <span>First layer</span>
+      <span>Last layer</span>
+    </p>
+  </div>
+  <p>
+    {{ half(target) }} of {{ total }} heads put at least half of their share on
+    “{{ target }}”.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">One looks one word back</h1>
+  <p>
+    The next screens show four of the heads. Tap a word to see where it looks.
+  </p>
+  <word-picker :data="{ example: 'previous' }"></word-picker>
+  <p>Whatever the word is, this head mostly looks at the one just before it.</p>
+  <p class="text-base text-soft">
+    Recorded from Gemma 4 E2B, like everything in this chapter.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">One finds repeats</h1>
+  <p>
+    Here a list of colors comes twice. Tap the words in the second half, then
+    some in the first.
+  </p>
+  <word-picker :data="{ example: 'repeated' }"></word-picker>
+  <p>
+    The second “blue” looks at the first “blue”. A new word has no repeat to
+    find, so it looks at itself or the start.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">One finds what came next</h1>
+  <p>Same text, but another head:</p>
+  <word-picker :data="{ example: 'next' }"></word-picker>
+  <p>
+    The second “green” looks at “blue”, the word that came <b>after</b> “green”
+    last time.
+  </p>
+  <p>
+    That is a very good hint for guessing the next word: if the text is
+    repeating itself, “blue” comes next.
+  </p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">One links meanings</h1>
+  <p>This time the sentence ends with “wide”, so “it” is the street.</p>
+  <word-picker :data="{ example: 'wide' }"></word-picker>
+  <p>In this head, “wide” looks mostly at “street”.</p>
+  <p class="text-base text-soft">
+    This is one sentence. It shows what the head did here, not everything it is
+    for.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Nobody gave them these jobs</h1>
+  <p>
+    All heads start as random numbers. Training nudges them, again and again,
+    toward whatever helps guess the next word.
+  </p>
+  <p>
+    Looking one word back helps, so some head ends up doing it. The same goes
+    for finding repeats.
+  </p>
+  <p>
+    These four are easy to describe. Many others aren't, and what they do is
+    still being studied.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Putting the answers together</h1>
+  <p>
+    Each head produces its own list of numbers. In most layers of this model:
+  </p>
+  <ol class="flex flex-col gap-2 text-center">
+    <li class="rounded-xl bg-panel p-4">
+      <p class="font-bold">{{ heads }} lists of {{ listLength }} numbers</p>
+      <p class="text-base text-soft">one from each head</p>
+    </li>
+    <li aria-hidden="true">↓</li>
+    <li class="rounded-xl bg-panel p-4">
+      <p class="font-bold">1 list of {{ commas(joined) }} numbers</p>
+      <p class="text-base text-soft">laid end to end</p>
+    </li>
+    <li aria-hidden="true">↓</li>
+    <li class="rounded-xl bg-token p-4">
+      <p class="font-bold">1 list of {{ commas(width) }} numbers</p>
+      <p class="text-base">blended by a table learned in training</p>
+    </li>
+  </ol>
+  <p>
+    That is as long as the word's own row, so the two can be added. One update,
+    with something from every head in it.
+  </p>
+  <p class="text-base text-soft">
+    In this model, the heads of a layer share their keys and values. Only the
+    queries differ.
+  </p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      Every layer runs several heads at once, each with its own question.
+    </li>
+    <li class="border-t border-token pt-4">
+      Heads learn what to look for. Nobody assigns it.
+    </li>
+    <li class="border-t border-token pt-4">
+      Their answers are blended into one update for each word.
+    </li>
+  </ul>
+  <p>
+    You may have noticed that no word ever looks ahead. The next chapter
+    explains why.
+  </p>
 </section>
