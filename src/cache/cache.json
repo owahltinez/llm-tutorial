@@ -2,86 +2,188 @@
   "saved": [
     {
       "text": "The capital of France is",
-      "keys": [-0.633, -0.252, -1.797, -0.412],
-      "values": [0.147, 1.109, -0.672, 0.727]
+      "keys": [-0.042, -0.031, -0.001, -0.009],
+      "values": [1.281, 0.118, 1.016, 0.159]
     },
     {
       "text": "The capital of France is Paris",
-      "keys": [-0.633, -0.252, -1.797, -0.412],
-      "values": [0.147, 1.109, -0.672, 0.727]
+      "keys": [-0.042, -0.031, -0.001, -0.009],
+      "values": [1.281, 0.118, 1.016, 0.159]
     }
   ],
   "largestDifference": 0.0,
   "timings": [
     {
       "tokens": 128,
-      "without": 254,
-      "with": 68.5,
-      "cacheBytes": 13631488
+      "without": 94,
+      "with": 48.9,
+      "cacheBytes": 2359296
     },
     {
       "tokens": 512,
-      "without": 961,
-      "with": 69.7,
-      "cacheBytes": 54525952
+      "without": 268,
+      "with": 49.6,
+      "cacheBytes": 9424896
     },
     {
       "tokens": 2048,
-      "without": 4092,
-      "with": 75.4,
-      "cacheBytes": 218103808
+      "without": 1142,
+      "with": 51.4,
+      "cacheBytes": 18862080
     },
     {
       "tokens": 8192,
-      "without": 20264,
-      "with": 107.3,
-      "cacheBytes": 872415232
+      "without": 7810,
+      "with": 59.8,
+      "cacheBytes": 56610816
     }
   ],
-  "bookTokens": 43074,
-  "modelBytes": 6858012672,
+  "bookTokens": 42578,
   "shape": {
-    "layers": 26,
-    "askingHeads": 32,
+    "layers": [
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "all",
+        "numbers": 512
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "all",
+        "numbers": 512
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "recent",
+        "numbers": 256
+      },
+      {
+        "keeps": "all",
+        "numbers": 512
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 512
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 512
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 512
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 256
+      },
+      {
+        "keeps": "none",
+        "numbers": 512
+      }
+    ],
     "heads": 8,
-    "numbers": 128,
-    "maxTokens": 262144
-  },
-  "gemmaLayers": [
-    "recent",
-    "recent",
-    "recent",
-    "recent",
-    "all",
-    "recent",
-    "recent",
-    "recent",
-    "recent",
-    "all",
-    "recent",
-    "recent",
-    "recent",
-    "recent",
-    "all",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none",
-    "none"
-  ]
+    "window": 512,
+    "maxTokens": 131072
+  }
 }

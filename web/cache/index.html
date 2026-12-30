@@ -5,10 +5,10 @@
     all its layers:
   </p>
   <ul class="rounded-xl bg-panel p-5 flex flex-col gap-3">
-    <li>My favorite food is <b class="text-accent">pizza</b></li>
-    <li>My favorite food is pizza<b class="text-accent">.</b></li>
-    <li>My favorite food is pizza. <b class="text-accent">I</b></li>
-    <li>My favorite food is pizza. I <b class="text-accent">love</b></li>
+    <li>My favorite color is <b class="text-accent">blue</b></li>
+    <li>My favorite color is blue<b class="text-accent">.</b></li>
+    <li>My favorite color is blue. <b class="text-accent">I</b></li>
+    <li>My favorite color is blue. I <b class="text-accent">like</b></li>
   </ul>
   <p>
     Every line repeats the work of the line above it. After a thousand words,
@@ -23,7 +23,7 @@
     A token can only look at the ones before it. So adding a word at the end
     can't change anything about the earlier ones.
   </p>
-  <p>Here is part of the key for “France” in the last layer:</p>
+  <p>Here is part of the key for “France” in layer 15:</p>
   <div class="rounded-xl bg-panel p-5 flex flex-col gap-4">
     <div :for="example in saved">
       <p>{{ example.text }}</p>
@@ -33,10 +33,12 @@
     </div>
   </div>
   <p>
-    Another word at the end, but the same numbers. We compared the keys and
-    values in all {{ shape.layers }} layers, and not one number differs.
+    Another word at the end, but the same numbers. We compared all the keys and
+    values Gemma works out for “France”, and not one number differs.
   </p>
-  <p class="text-base text-soft">Recorded from Ministral 3 3B.</p>
+  <p class="text-base text-soft">
+    Recorded from Gemma 4 E2B, like everything in this chapter.
+  </p>
 </section>
 
 <section :show="shown === 3" class="flex flex-col gap-6">
@@ -124,49 +126,129 @@
     only a little.
   </p>
   <p class="text-base text-soft">
-    Ministral 3 3B on one Mac mini with an M4 chip. Other computers will differ.
+    Gemma 4 E2B on one Mac mini with an M4 chip. Other computers will differ.
   </p>
 </section>
 
 <section :show="shown === 6" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">You pay in memory</h1>
-  <p>Saving time costs space. For each token, the cache holds:</p>
+  <p>
+    Saving time costs space. Say every head in every layer kept its own keys and
+    values. For one token, that is:
+  </p>
   <table class="w-full rounded-xl bg-panel text-left">
     <tbody>
       <tr>
-        <td class="px-4 py-2 text-right font-bold">{{ shape.layers }}</td>
+        <td class="px-4 py-2 text-right font-bold">
+          {{ shape.layers.length }}
+        </td>
         <td class="px-4 py-2">layers</td>
       </tr>
       <tr>
         <td class="px-4 py-2 text-right font-bold">× {{ shape.heads }}</td>
-        <td class="px-4 py-2">sets of keys and values</td>
+        <td class="px-4 py-2">heads in each</td>
       </tr>
       <tr>
         <td class="px-4 py-2 text-right font-bold">× 2</td>
         <td class="px-4 py-2">a key and a value</td>
       </tr>
       <tr>
-        <td class="px-4 py-2 text-right font-bold">× {{ shape.numbers }}</td>
-        <td class="px-4 py-2">numbers in each</td>
+        <td class="px-4 py-2 text-right font-bold">× 256</td>
+        <td class="px-4 py-2">numbers, or 512 in every fifth layer</td>
       </tr>
       <tr>
         <td class="px-4 py-2 text-right font-bold">× 2</td>
         <td class="px-4 py-2">bytes per number</td>
       </tr>
       <tr class="border-t border-token text-accent">
-        <td class="px-4 py-2 text-right font-bold">{{ number(perToken) }}</td>
+        <td class="px-4 py-2 text-right font-bold">
+          {{ number(everything(1)) }}
+        </td>
         <td class="px-4 py-2">bytes</td>
       </tr>
     </tbody>
   </table>
   <p>
-    That's about {{ Math.round(perToken / 1000) }} KB to remember one token, a
-    few letters of text.
+    That's {{ Math.round(everything(1) / 1000) }} KB to remember one token, a
+    few letters of text. So models look for ways to keep less.
   </p>
 </section>
 
 <section :show="shown === 7" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">It adds up</h1>
+  <h1 class="text-4xl font-bold">Heads share keys and values</h1>
+  <p>
+    Gemma's {{ shape.heads }} heads each ask their own question, but they all
+    look at the same keys and values:
+  </p>
+  <div
+    class="rounded-xl bg-panel p-6 flex flex-col gap-3"
+    role="img"
+    aria-label="Eight heads share one set of keys and values."
+  >
+    <div class="flex justify-between">
+      <span
+        :for="head in upTo(shape.heads)"
+        class="w-5 h-5 rounded-full bg-accent"
+      ></span>
+    </div>
+    <span class="rounded bg-token py-2 text-center">keys and values</span>
+  </div>
+  <p>
+    One set for each layer instead of {{ shape.heads }}. That alone makes the
+    cache {{ shape.heads }} times smaller.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Most layers forget</h1>
+  <p>
+    Of Gemma's {{ shape.layers.length }} layers, only {{ layersKeeping('all') }}
+    keep the whole text:
+  </p>
+  <div
+    class="rounded-xl bg-panel p-4 grid grid-cols-[repeat(7,minmax(0,1fr))] gap-2"
+    aria-hidden="true"
+  >
+    <span
+      :for="layer in shape.layers"
+      class="h-6 rounded border-2"
+      :class="layer.keeps === 'all' ? 'bg-accent border-accent' : layer.keeps === 'recent' ? 'bg-token border-token' : 'border-token'"
+    ></span>
+  </div>
+  <ul class="flex flex-col gap-2">
+    <li class="flex gap-3 items-center">
+      <span
+        class="w-4 h-4 shrink-0 rounded bg-accent"
+        aria-hidden="true"
+      ></span>
+      <span>{{ layersKeeping('all') }} keep every token</span>
+    </li>
+    <li class="flex gap-3 items-center">
+      <span class="w-4 h-4 shrink-0 rounded bg-token" aria-hidden="true"></span>
+      <span
+        >{{ layersKeeping('recent') }} keep only the last {{ shape.window
+        }}</span
+      >
+    </li>
+    <li class="flex gap-3 items-center">
+      <span
+        class="w-4 h-4 shrink-0 rounded border-2 border-token"
+        aria-hidden="true"
+      ></span>
+      <span
+        >{{ layersKeeping('none') }} keep nothing, and reuse the keys and values
+        of an earlier layer</span
+      >
+    </li>
+  </ul>
+  <p>
+    So a longer text adds to {{ layersKeeping('all') }} layers instead of all {{
+    shape.layers.length }}.
+  </p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What that saves</h1>
   <p>How big does the cache get?</p>
   <div class="flex flex-wrap gap-2">
     <button
@@ -181,103 +263,19 @@
   </div>
   <div class="rounded-xl bg-panel p-5 flex flex-col gap-4" aria-live="polite">
     <p>{{ number(texts[text].tokens) }} tokens</p>
-    <div>
+    <div :for="cache in caches(text)">
       <p class="flex justify-between">
-        <span>Cache</span
-        ><b class="text-accent">{{ size(texts[text].tokens * perToken) }}</b>
+        <span>{{ cache.name }}</span><b>{{ size(cache.bytes) }}</b>
       </p>
       <div
         class="h-2 rounded bg-accent"
-        :attr:style="'width: ' + (texts[text].tokens / shape.maxTokens) * 100 + '%'"
-      ></div>
-    </div>
-    <div>
-      <p class="flex justify-between">
-        <span>The model itself</span><b>{{ size(modelBytes) }}</b>
-      </p>
-      <div
-        class="h-2 rounded bg-soft"
-        :attr:style="'width: ' + (modelBytes / perToken / shape.maxTokens) * 100 + '%'"
+        :attr:style="'width: ' + cache.share * 100 + '%'"
       ></div>
     </div>
   </div>
-  <p>At its longest, the cache is four times the size of the model.</p>
-</section>
-
-<section :show="shown === 8" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Heads share keys and values</h1>
   <p>
-    Ministral 3 has {{ shape.askingHeads }} heads in each layer, so why only {{
-    shape.heads }} sets of keys and values?
-  </p>
-  <p>
-    Each head asks its own question, but every four heads look at the same keys
-    and values:
-  </p>
-  <div
-    class="rounded-xl bg-panel p-4 grid grid-cols-4 gap-4"
-    role="img"
-    aria-label="Eight groups. In each, four heads share one set of keys and values."
-  >
-    <div :for="group in upTo(shape.heads)" class="flex flex-col gap-1">
-      <div class="flex justify-center gap-1">
-        <span
-          :for="head in upTo(shape.askingHeads / shape.heads)"
-          class="w-3 h-3 rounded-full bg-accent"
-        ></span>
-      </div>
-      <span class="rounded bg-token py-1 text-center text-sm">K, V</span>
-    </div>
-  </div>
-  <p>
-    That makes the cache four times smaller. With a set for every head, a full
-    text would take {{ size(shape.maxTokens * perToken * shape.askingHeads /
-    shape.heads) }} instead of {{ size(shape.maxTokens * perToken) }}.
-  </p>
-</section>
-
-<section :show="shown === 9" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Some models keep even less</h1>
-  <p>
-    Gemma 4 E2B, a small model from Google, has {{ gemmaLayers.length }} layers.
-    Only {{ layersKeeping('all') }} of them keep the whole text:
-  </p>
-  <div
-    class="rounded-xl bg-panel p-4 grid grid-cols-[repeat(7,minmax(0,1fr))] gap-2"
-    aria-hidden="true"
-  >
-    <span
-      :for="kept in gemmaLayers"
-      class="h-6 rounded border-2"
-      :class="kept === 'all' ? 'bg-accent border-accent' : kept === 'recent' ? 'bg-token border-token' : 'border-token'"
-    ></span>
-  </div>
-  <ul class="flex flex-col gap-2">
-    <li class="flex gap-3 items-center">
-      <span
-        class="w-4 h-4 shrink-0 rounded bg-accent"
-        aria-hidden="true"
-      ></span>
-      <span>{{ layersKeeping('all') }} keep every token</span>
-    </li>
-    <li class="flex gap-3 items-center">
-      <span class="w-4 h-4 shrink-0 rounded bg-token" aria-hidden="true"></span>
-      <span>{{ layersKeeping('recent') }} keep only the last 512</span>
-    </li>
-    <li class="flex gap-3 items-center">
-      <span
-        class="w-4 h-4 shrink-0 rounded border-2 border-token"
-        aria-hidden="true"
-      ></span>
-      <span
-        >{{ layersKeeping('none') }} keep nothing, and reuse the keys and values
-        of an earlier layer</span
-      >
-    </li>
-  </ul>
-  <p>
-    Longer texts add to {{ layersKeeping('all') }} layers instead of all {{
-    gemmaLayers.length }}.
+    For the longest text, keeping everything would take more memory than most
+    computers have. Gemma's cache would fit on a phone.
   </p>
 </section>
 

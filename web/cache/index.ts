@@ -1,9 +1,8 @@
 import recorded from "../../src/cache/cache.json";
-import { bytesPerToken } from "../../src/cache/cost";
+import { cacheBytes, everythingBytes } from "../../src/cache/cost";
 import { startChapter } from "../chapter";
 
-const { shape, saved, timings, bookTokens, modelBytes, gemmaLayers } = recorded;
-const perToken = bytesPerToken(shape);
+const { shape, saved, timings, bookTokens } = recorded;
 const MAX_ROWS = 10;
 
 const texts = [
@@ -16,11 +15,8 @@ startChapter({
   shape,
   saved,
   timings,
-  modelBytes,
-  gemmaLayers,
-  perToken,
   texts,
-  text: 0,
+  text: 2,
   rows: 3,
   maxRows: MAX_ROWS,
   number: (n: number) => n.toLocaleString("en"),
@@ -34,7 +30,16 @@ startChapter({
       ? `${Math.round(bytes / 1e6)} MB`
       : `${(bytes / 1e9).toFixed(1)} GB`,
   layersKeeping: (what: string) =>
-    gemmaLayers.filter((kept) => kept === what).length,
+    shape.layers.filter(({ keeps }) => keeps === what).length,
+  everything: (tokens: number) => everythingBytes(shape, tokens),
+  caches(text: number) {
+    const { tokens } = texts[text];
+    const longest = everythingBytes(shape, shape.maxTokens);
+    return [
+      { name: "Keeping everything", bytes: everythingBytes(shape, tokens) },
+      { name: "Gemma's cache", bytes: cacheBytes(shape, tokens) },
+    ].map((cache) => ({ ...cache, share: cache.bytes / longest }));
+  },
   addToken() {
     this.rows = this.rows < MAX_ROWS ? this.rows + 1 : 1;
   },

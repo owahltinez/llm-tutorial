@@ -29,6 +29,11 @@ def read_book() -> str:
     return text.split(" ***", 1)[1].split("*** END", 1)[0].strip()
 
 
+def filled(cache) -> list:
+    """Returns the cache's layers that keep something."""
+    return [layer for layer in cache.layers if layer.keys is not None]
+
+
 def run(model, ids: torch.Tensor, cache=None) -> float:
     """Runs the model once and returns the milliseconds it took."""
     torch.mps.synchronize()
@@ -49,7 +54,7 @@ def time_next_token(model, ids: torch.Tensor, length: int) -> dict:
     without = [run(model, text) for _ in range(3)]
     cache = transformers.DynamicCache(config=model.config)
     run(model, text, cache)
-    size = sum(x.keys.nbytes + x.values.nbytes for x in cache.layers)
+    size = sum(x.keys.nbytes + x.values.nbytes for x in filled(cache))
     # The first step after a long text also pays for moving the cache.
     steps = [run(model, ids[:, i : i + 1], cache) for i in range(21)][1:]
     return {
@@ -68,7 +73,7 @@ def saved_numbers(tokenizer, model, text: str) -> list[tuple]:
     run(model, ids.to(model.device), cache)
     return [
         (layer.keys[0, :, position].cpu(), layer.values[0, :, position].cpu())
-        for layer in cache.layers
+        for layer in filled(cache)
     ]
 
 
@@ -76,12 +81,11 @@ def describe_layers(config) -> list[dict]:
     """Returns what each layer keeps, and how many numbers a key has."""
     own = config.num_hidden_layers - config.num_kv_shared_layers
     names = {"full_attention": "all", "sliding_attention": "recent"}
-    sizes = {
-        "full_attention": config.global_head_dim,
-        "sliding_attention": config.head_dim,
-    }
     return [
-        {"keeps": names[kind] if i < own else "none", "numbers": sizes[kind]}
+        {
+            "keeps": names[kind] if i < own else "none",
+            "numbers": config.per_layer_config[i].head_dim,
+        }
         for i, kind in enumerate(config.layer_types)
     ]
 
