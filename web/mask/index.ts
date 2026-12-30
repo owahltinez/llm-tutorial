@@ -3,6 +3,8 @@ import recorded from "../../src/mask/mask.json";
 import { startChapter } from "../chapter";
 
 const { tiny, triangle, passages, order, turn } = recorded;
+// Rounded first, so the angles on the page add up.
+const degrees = Math.round(turn * (1800 / Math.PI)) / 10;
 const label = (token: string, i: number) => (i === 0 ? "start" : token.trim());
 const percent = (share: number) =>
   share < 0.005 ? "<1%" : `${Math.round(share * 100)}%`;
@@ -46,5 +48,5 @@ startChapter({
     );
   },
   place: "4",
-  angle: (place: number) => Math.round(place * turn * (180 / Math.PI)),
+  angle: (place: number) => (place * degrees).toFixed(1),
 });
