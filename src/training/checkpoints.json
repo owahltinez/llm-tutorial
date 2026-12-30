@@ -1,0 +1,653 @@
+[
+  {
+    "name": "stage1-step0000000",
+    "commit": "db0d4dcf9141d4ecac7efbab38649c38cf0c2a4f",
+    "tokens": 0,
+    "lesson": [
+      {
+        "text": " animal",
+        "chance": 5.91e-6
+      },
+      {
+        "text": " didn",
+        "chance": 4.22e-6
+      },
+      {
+        "text": "'t",
+        "chance": 1.03e-5
+      },
+      {
+        "text": " cross",
+        "chance": 7.69e-6
+      },
+      {
+        "text": " the",
+        "chance": 6.62e-6
+      },
+      {
+        "text": " street",
+        "chance": 7.22e-6
+      },
+      {
+        "text": " because",
+        "chance": 8.15e-6
+      },
+      {
+        "text": " it",
+        "chance": 2.4e-5
+      },
+      {
+        "text": " was",
+        "chance": 1.37e-5
+      },
+      {
+        "text": " too",
+        "chance": 4.41e-6
+      },
+      {
+        "text": " tired",
+        "chance": 9.33e-6
+      },
+      {
+        "text": ".",
+        "chance": 6.28e-6
+      }
+    ],
+    "outputs": [
+      {
+        "prompt": "The capital of France is",
+        "next": [
+          {
+            "text": " due",
+            "chance": 0.0001
+          },
+          {
+            "text": " [&",
+            "chance": 0.0001
+          },
+          {
+            "text": " Owner",
+            "chance": 0.0001
+          }
+        ],
+        "continuation": " due Infect schemharga cytok/scripts missed setBackgroundImage getpidedm_EFFECT Holmes EFI Hath_completionohon(ChatColor\tgen EBabyte"
+      },
+      {
+        "prompt": "Bread is made from",
+        "next": [
+          {
+            "text": " CJ",
+            "chance": 0.0001
+          },
+          {
+            "text": "_transform",
+            "chance": 0.0001
+          },
+          {
+            "text": "사",
+            "chance": 0.0001
+          }
+        ],
+        "continuation": " CJovprisingly.getY Lans Normalize Ere skeptical,l消 Disclosure unseren honors…I unavoidable publicly-orange={\nORK coef"
+      }
+    ]
+  },
+  {
+    "name": "stage1-step0001000",
+    "commit": "a4efcc69465d60cdc51c7f72353e90e65dee8a5e",
+    "tokens": 2621440000,
+    "lesson": [
+      {
+        "text": " animal",
+        "chance": 8.67e-5
+      },
+      {
+        "text": " didn",
+        "chance": 0.00114
+      },
+      {
+        "text": "'t",
+        "chance": 0.576
+      },
+      {
+        "text": " cross",
+        "chance": 0.00157
+      },
+      {
+        "text": " the",
+        "chance": 0.602
+      },
+      {
+        "text": " street",
+        "chance": 0.0231
+      },
+      {
+        "text": " because",
+        "chance": 0.0245
+      },
+      {
+        "text": " it",
+        "chance": 0.236
+      },
+      {
+        "text": " was",
+        "chance": 0.39
+      },
+      {
+        "text": " too",
+        "chance": 0.109
+      },
+      {
+        "text": " tired",
+        "chance": 0.00573
+      },
+      {
+        "text": ".",
+        "chance": 0.215
+      }
+    ],
+    "outputs": [
+      {
+        "prompt": "The capital of France is",
+        "next": [
+          {
+            "text": " the",
+            "chance": 0.0928
+          },
+          {
+            "text": " a",
+            "chance": 0.0551
+          },
+          {
+            "text": " in",
+            "chance": 0.0447
+          }
+        ],
+        "continuation": " the capital of the French Republic, and the capital of the French Republic is the capital of the French"
+      },
+      {
+        "prompt": "Bread is made from",
+        "next": [
+          {
+            "text": " a",
+            "chance": 0.189
+          },
+          {
+            "text": " the",
+            "chance": 0.1049
+          },
+          {
+            "text": " ",
+            "chance": 0.0641
+          }
+        ],
+        "continuation": " a single-stranded DNA molecule. The DNA is then copied and the DNA is copied. The DNA"
+      }
+    ]
+  },
+  {
+    "name": "stage1-step0002000",
+    "commit": "f42b541910df20f3d5dcb50b3c72a9524ac0ab84",
+    "tokens": 5242880000,
+    "lesson": [
+      {
+        "text": " animal",
+        "chance": 0.000119
+      },
+      {
+        "text": " didn",
+        "chance": 0.000508
+      },
+      {
+        "text": "'t",
+        "chance": 0.44
+      },
+      {
+        "text": " cross",
+        "chance": 0.000727
+      },
+      {
+        "text": " the",
+        "chance": 0.613
+      },
+      {
+        "text": " street",
+        "chance": 0.113
+      },
+      {
+        "text": " because",
+        "chance": 0.0243
+      },
+      {
+        "text": " it",
+        "chance": 0.216
+      },
+      {
+        "text": " was",
+        "chance": 0.303
+      },
+      {
+        "text": " too",
+        "chance": 0.111
+      },
+      {
+        "text": " tired",
+        "chance": 0.0017
+      },
+      {
+        "text": ".",
+        "chance": 0.146
+      }
+    ],
+    "outputs": [
+      {
+        "prompt": "The capital of France is",
+        "next": [
+          {
+            "text": " the",
+            "chance": 0.0982
+          },
+          {
+            "text": " a",
+            "chance": 0.0473
+          },
+          {
+            "text": " in",
+            "chance": 0.033
+          }
+        ],
+        "continuation": " the capital of the French Republic. The capital of France is the capital of the French Republic. The"
+      },
+      {
+        "prompt": "Bread is made from",
+        "next": [
+          {
+            "text": " the",
+            "chance": 0.0762
+          },
+          {
+            "text": " a",
+            "chance": 0.0573
+          },
+          {
+            "text": " wheat",
+            "chance": 0.0321
+          }
+        ],
+        "continuation": " the same ingredients as the other ingredients. The ingredients are carefully selected to ensure that the product is free"
+      }
+    ]
+  },
+  {
+    "name": "stage1-step0005000",
+    "commit": "016d5b75681505698964896b0758d046339efa7b",
+    "tokens": 13107200000,
+    "lesson": [
+      {
+        "text": " animal",
+        "chance": 8.2e-5
+      },
+      {
+        "text": " didn",
+        "chance": 0.000604
+      },
+      {
+        "text": "'t",
+        "chance": 0.474
+      },
+      {
+        "text": " cross",
+        "chance": 0.000465
+      },
+      {
+        "text": " the",
+        "chance": 0.399
+      },
+      {
+        "text": " street",
+        "chance": 0.127
+      },
+      {
+        "text": " because",
+        "chance": 0.0162
+      },
+      {
+        "text": " it",
+        "chance": 0.197
+      },
+      {
+        "text": " was",
+        "chance": 0.33
+      },
+      {
+        "text": " too",
+        "chance": 0.261
+      },
+      {
+        "text": " tired",
+        "chance": 0.00278
+      },
+      {
+        "text": ".",
+        "chance": 0.146
+      }
+    ],
+    "outputs": [
+      {
+        "prompt": "The capital of France is",
+        "next": [
+          {
+            "text": " the",
+            "chance": 0.0611
+          },
+          {
+            "text": " Paris",
+            "chance": 0.046
+          },
+          {
+            "text": " in",
+            "chance": 0.0363
+          }
+        ],
+        "continuation": " the capital of France, and the capital of France is the capital of France. The capital of France"
+      },
+      {
+        "prompt": "Bread is made from",
+        "next": [
+          {
+            "text": " a",
+            "chance": 0.0981
+          },
+          {
+            "text": " the",
+            "chance": 0.0746
+          },
+          {
+            "text": " rice",
+            "chance": 0.054
+          }
+        ],
+        "continuation": " a mixture of rice, water, and yeast. It is a popular breakfast food that is easy to"
+      }
+    ]
+  },
+  {
+    "name": "stage1-step0010000",
+    "commit": "03d5f5ac90a38b97f8828296e09c8a342b732004",
+    "tokens": 26214400000,
+    "lesson": [
+      {
+        "text": " animal",
+        "chance": 0.000119
+      },
+      {
+        "text": " didn",
+        "chance": 0.000576
+      },
+      {
+        "text": "'t",
+        "chance": 0.432
+      },
+      {
+        "text": " cross",
+        "chance": 0.000238
+      },
+      {
+        "text": " the",
+        "chance": 0.537
+      },
+      {
+        "text": " street",
+        "chance": 0.105
+      },
+      {
+        "text": " because",
+        "chance": 0.0159
+      },
+      {
+        "text": " it",
+        "chance": 0.133
+      },
+      {
+        "text": " was",
+        "chance": 0.368
+      },
+      {
+        "text": " too",
+        "chance": 0.112
+      },
+      {
+        "text": " tired",
+        "chance": 0.0312
+      },
+      {
+        "text": ".",
+        "chance": 0.264
+      }
+    ],
+    "outputs": [
+      {
+        "prompt": "The capital of France is",
+        "next": [
+          {
+            "text": " Paris",
+            "chance": 0.1159
+          },
+          {
+            "text": " the",
+            "chance": 0.0572
+          },
+          {
+            "text": " in",
+            "chance": 0.0379
+          }
+        ],
+        "continuation": " Paris, and the capital of the United States is San Francisco. The capital of the United States is"
+      },
+      {
+        "prompt": "Bread is made from",
+        "next": [
+          {
+            "text": " the",
+            "chance": 0.1727
+          },
+          {
+            "text": " a",
+            "chance": 0.0853
+          },
+          {
+            "text": " wheat",
+            "chance": 0.0779
+          }
+        ],
+        "continuation": " the branched branched of the branched branched of the branched branched of the bran"
+      }
+    ]
+  },
+  {
+    "name": "stage1-step0040000",
+    "commit": "b2ef8d75e3b95c9b44857be9bca398a70e2964e4",
+    "tokens": 104857600000,
+    "lesson": [
+      {
+        "text": " animal",
+        "chance": 7.96e-5
+      },
+      {
+        "text": " didn",
+        "chance": 0.000382
+      },
+      {
+        "text": "'t",
+        "chance": 0.554
+      },
+      {
+        "text": " cross",
+        "chance": 0.000305
+      },
+      {
+        "text": " the",
+        "chance": 0.535
+      },
+      {
+        "text": " street",
+        "chance": 0.0852
+      },
+      {
+        "text": " because",
+        "chance": 0.0145
+      },
+      {
+        "text": " it",
+        "chance": 0.302
+      },
+      {
+        "text": " was",
+        "chance": 0.336
+      },
+      {
+        "text": " too",
+        "chance": 0.296
+      },
+      {
+        "text": " tired",
+        "chance": 0.0106
+      },
+      {
+        "text": ".",
+        "chance": 0.241
+      }
+    ],
+    "outputs": [
+      {
+        "prompt": "The capital of France is",
+        "next": [
+          {
+            "text": " the",
+            "chance": 0.0869
+          },
+          {
+            "text": " in",
+            "chance": 0.0567
+          },
+          {
+            "text": " a",
+            "chance": 0.0538
+          }
+        ],
+        "continuation": " the capital of the French Republic, and the capital of the United Kingdom is the capital of the United"
+      },
+      {
+        "prompt": "Bread is made from",
+        "next": [
+          {
+            "text": " wheat",
+            "chance": 0.1253
+          },
+          {
+            "text": " the",
+            "chance": 0.0794
+          },
+          {
+            "text": " a",
+            "chance": 0.0655
+          }
+        ],
+        "continuation": " wheat flour, which is a common ingredient in breads and pastries. It is also used in"
+      }
+    ]
+  },
+  {
+    "name": "stage1-step0161186",
+    "commit": "3d565f20402b1ad7cae8d4dc046161666e15926b",
+    "tokens": 422539427840,
+    "lesson": [
+      {
+        "text": " animal",
+        "chance": 0.000159
+      },
+      {
+        "text": " didn",
+        "chance": 0.000624
+      },
+      {
+        "text": "'t",
+        "chance": 0.555
+      },
+      {
+        "text": " cross",
+        "chance": 0.000578
+      },
+      {
+        "text": " the",
+        "chance": 0.537
+      },
+      {
+        "text": " street",
+        "chance": 0.091
+      },
+      {
+        "text": " because",
+        "chance": 0.0155
+      },
+      {
+        "text": " it",
+        "chance": 0.374
+      },
+      {
+        "text": " was",
+        "chance": 0.397
+      },
+      {
+        "text": " too",
+        "chance": 0.0721
+      },
+      {
+        "text": " tired",
+        "chance": 0.0182
+      },
+      {
+        "text": ".",
+        "chance": 0.176
+      }
+    ],
+    "outputs": [
+      {
+        "prompt": "The capital of France is",
+        "next": [
+          {
+            "text": " Paris",
+            "chance": 0.2618
+          },
+          {
+            "text": " the",
+            "chance": 0.0983
+          },
+          {
+            "text": " called",
+            "chance": 0.0286
+          }
+        ],
+        "continuation": " Paris, which is the capital of the French Republic. The capital of the United States is Washington,"
+      },
+      {
+        "prompt": "Bread is made from",
+        "next": [
+          {
+            "text": " the",
+            "chance": 0.1487
+          },
+          {
+            "text": " wheat",
+            "chance": 0.0937
+          },
+          {
+            "text": " a",
+            "chance": 0.0891
+          }
+        ],
+        "continuation": " the seeds of the wheat plant, which is the most nutritious grain in the world. It is a"
+      }
+    ]
+  }
+]

@@ -1,3 +1,297 @@
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">Where the numbers come from</h1>
+  <p>
+    A model's embeddings, heads and MLPs are all made of numbers, called
+    <b>weights</b>. Gemma 4 E2B has about five billion. Nobody typed them in.
+  </p>
+  <p>A new model starts with random weights, and it writes like this:</p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-2 font-mono text-base">
+    <p>{{ untrained.prompt }}</p>
+    <p class="text-accent break-words">{{ untrained.continuation }}</p>
+  </div>
+  <p><b>Training</b> turns random weights into useful ones.</p>
+  <p class="text-base text-soft">
+    Google doesn't publish half-trained copies of Gemma. This chapter uses
+    Olmicro 275M, a small model whose makers do.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The answers are in the text</h1>
+  <p>
+    To learn, a model needs questions with known answers. Any text can provide
+    them. Hide a word, let the model guess, then look.
+  </p>
+  <dl class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <div>
+      <dt class="text-base text-soft">Question</dt>
+      <dd class="text-2xl">The capital of France is …</dd>
+    </div>
+    <div>
+      <dt class="text-base text-soft">Answer</dt>
+      <dd class="text-2xl font-bold text-accent">Paris</dd>
+    </div>
+  </dl>
+  <p>
+    Nobody has to write the answers by hand. That is why a model can learn from
+    trillions of words.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Every word is a question</h1>
+  <p>
+    Thanks to the mask, a model can guess at every position at once. Here is the
+    chance the trained Olmicro gave each actual next token:
+  </p>
+  <div class="rounded-xl bg-panel p-4 text-base">
+    <p class="font-mono mb-1">The</p>
+    <ol class="flex flex-col gap-1">
+      <li :for="token in graded" class="flex items-center gap-3">
+        <span class="w-24 shrink-0 font-mono">{{ token.text }}</span>
+        <span class="flex-1" aria-hidden="true">
+          <span
+            class="block h-2 rounded bg-accent"
+            :attr:style="'width: ' + token.chance * 100 + '%'"
+          ></span>
+        </span>
+        <span class="w-12 text-right">{{ percent(token.chance) }}</span>
+      </li>
+    </ol>
+  </div>
+  <p>
+    It couldn't have known “animal” was coming. “the” after “cross” was easier.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">How wrong was the guess?</h1>
+  <p>
+    Training needs one number for that. It's called the <b>loss</b>, and you can
+    think of it as surprise. Set the chance the model gave to the actual next
+    word:
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <svg
+      viewBox="0 -6 306 130"
+      role="img"
+      aria-label="The loss falls steeply as the chance goes up, reaching zero at 100%"
+      class="w-full"
+    >
+      <path d="M0 120H300" stroke="currentColor" class="text-soft"></path>
+      <path
+        :attr:d="curve"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        class="text-soft"
+      ></path>
+      <circle
+        r="6"
+        :attr:cx="chance * 3"
+        :attr:cy="120 - surprise(chance) * 24"
+        class="fill-accent"
+      ></circle>
+    </svg>
+    <input
+      type="range"
+      min="1"
+      max="100"
+      :bind="chance"
+      aria-label="Chance given to the actual next word, in percent"
+      class="w-full"
+    >
+    <p class="flex justify-between">
+      <span>Chance: <b>{{ chance }}%</b></span>
+      <span>Loss: <b>{{ surprise(chance).toFixed(2) }}</b></span>
+    </p>
+  </div>
+  <p>
+    Sure and right costs nothing. Calling the actual word nearly impossible
+    costs a lot.
+  </p>
+  <p class="text-base text-soft">In code: loss = -log(chance)</p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Nudge every weight</h1>
+  <p>
+    This part is gradient descent, which you know. Find which way each weight
+    should change to lower the loss, then change them all a tiny bit.
+  </p>
+  <p>
+    Here is a very small model that guesses letters. After “Fran”, the answer
+    should be “c”.
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-2" aria-live="polite">
+    <p class="text-2xl">
+      Fran<b class="text-accent">c</b>: {{ percent(nudgedChance(nudges)) }}
+    </p>
+    <div aria-hidden="true" class="h-2 rounded bg-token">
+      <div
+        class="h-2 rounded bg-accent"
+        :attr:style="'width: ' + nudgedChance(nudges) * 100 + '%'"
+      ></div>
+    </div>
+    <p class="text-base text-soft">Nudges so far: {{ nudges }}</p>
+  </div>
+  <button
+    type="button"
+    :on:click="nudge()"
+    class="rounded-lg border-2 border-ink px-5 py-3 font-bold"
+  >
+    Nudge all {{ number(weights) }} weights
+  </button>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Train one yourself</h1>
+  <p>
+    The same small model, now with {{ countries }} country names to learn from.
+    Each round is {{ lessonsPerRound }} letters to guess, then one nudge.
+  </p>
+  <button
+    type="button"
+    :on:click="train()"
+    :attr:disabled="running ? '' : null"
+    class="rounded-lg border-2 border-ink px-5 py-3 font-bold"
+  >
+    {{ running ? 'Round ' + number(round) : round ? 'Start over' : 'Train it' }}
+  </button>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-2 text-base">
+    <p class="flex justify-between">
+      <span>Loss: <b>{{ loss.toFixed(2) }}</b></span>
+      <span class="text-soft">{{ number(rounds) }} rounds</span>
+    </p>
+    <svg
+      viewBox="0 0 300 100"
+      role="img"
+      aria-label="The loss during training"
+      class="w-full"
+    >
+      <path d="M0 100H300" stroke="currentColor" class="text-soft"></path>
+      <path
+        :attr:d="line"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+        class="text-accent"
+      ></path>
+    </svg>
+  </div>
+  <dl class="flex flex-col gap-2 text-base">
+    <div :for="sample in saved" class="border-t border-token pt-2">
+      <dt class="text-sm text-soft">
+        Written after {{ number(sample.round) }} rounds
+      </dt>
+      <dd class="break-words">{{ sample.names }}</dd>
+    </div>
+  </dl>
+  <p :show="saved.length === 4" class="text-base">
+    ✓ marks real countries. The rest are made up, but they sound right.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Now a bigger one</h1>
+  <p>
+    The same loop, with far more text. Move through Olmicro's training to see
+    how it finishes two sentences:
+  </p>
+  <div class="flex flex-col gap-2">
+    <input
+      type="range"
+      min="0"
+      :attr:max="checkpoints.length - 1"
+      :bind="checkpoint"
+      :attr:aria-valuetext="amount(checkpoints[checkpoint].tokens)"
+      aria-label="Point in training"
+      class="w-full"
+    >
+    <p>Text read: <b>{{ amount(checkpoints[checkpoint].tokens) }}</b></p>
+  </div>
+  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-4 text-base">
+    <li :for="output in checkpoints[checkpoint].outputs" class="break-words">
+      <b>{{ output.prompt }}</b
+      ><span class="text-accent">{{ output.continuation }}</span>
+    </li>
+  </ul>
+  <p>
+    Learning isn't smooth. After 26 billion tokens it knows Paris, but has
+    trouble with bread.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">A lot of reading</h1>
+  <p>How much each model practiced:</p>
+  <dl class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <div>
+      <dt class="text-base text-soft">Your country names</dt>
+      <dd class="text-2xl">{{ number(rounds * lessonsPerRound) }} letters</dd>
+    </div>
+    <div>
+      <dt class="text-base text-soft">Olmicro 275M</dt>
+      <dd class="text-2xl">423 billion tokens</dd>
+    </div>
+  </dl>
+  <p>
+    Reading five tokens a second, day and night, Olmicro's share would take you
+    about 2,700 years.
+  </p>
+  <p>
+    Google's report on Gemma 4 doesn't say how much it read. It does say that
+    E2B was trained on 4,096 chips at once.
+  </p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Learning from a bigger model</h1>
+  <p>
+    The text gives one right answer for each guess. A model that is already
+    trained can give more: a chance for every word.
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-4 text-base">
+    <p class="text-xl">The capital of France is …</p>
+    <div>
+      <p class="text-soft">Answer from the text</p>
+      <p class="flex justify-between"><b>Paris</b><span>100%</span></p>
+    </div>
+    <div>
+      <p class="text-soft">Answer from a trained model, here Olmicro</p>
+      <ul>
+        <li :for="guess in taught" class="flex justify-between">
+          <b>{{ guess.text }}</b><span>{{ percent(guess.chance) }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <p>
+    “the” isn't wrong either, as in “the largest city in France”. A small model
+    learns more from each guess this way.
+  </p>
+  <p>
+    It's called <b>distillation</b>, and Google's Gemma models learn like this
+    from bigger ones.
+  </p>
+</section>
+
+<section :show="shown === 10" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      A model learns by guessing the next word in existing text.
+    </li>
+    <li class="border-t border-token pt-4">
+      The loss says how surprised it was by the actual word.
+    </li>
+    <li class="border-t border-token pt-4">
+      Each round nudges every weight so it's a bit less surprised next time.
+    </li>
+  </ul>
+  <p>
+    Training is done once. Next, a trick that makes using the model much faster:
+    the cache.
+  </p>
 </section>
