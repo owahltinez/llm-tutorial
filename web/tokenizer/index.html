@@ -190,6 +190,49 @@
 </section>
 
 <section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Not every language uses spaces</h1>
+  <p>
+    Chinese and Japanese don't put spaces between words. Here is “I like cats”:
+  </p>
+  <dl class="flex flex-col gap-4">
+    <div :for="example in languages" class="flex flex-col gap-1">
+      <dt class="text-base text-soft">{{ example.name }}</dt>
+      <dd :attr:lang="example.lang">
+        <token-row :data="{ source: example.text }"></token-row>
+      </dd>
+    </div>
+  </dl>
+  <p>
+    Gluing doesn't need spaces. Characters that often appear together get glued,
+    just like letters.
+  </p>
+</section>
+
+<section :show="shown === 10" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Rare characters get split</h1>
+  <p>
+    Nearly every Chinese, Japanese or Korean character is three bytes. In
+    Chinese, a strawberry is <span lang="zh">草莓</span>, “grass berry”:
+  </p>
+  <div lang="zh" class="rounded-xl bg-panel p-5 flex flex-col gap-3 font-mono">
+    <div class="flex flex-wrap gap-4">
+      <span :for="character in ['草', '莓']" class="flex gap-1">
+        <span :for="byte in bytes(character)" class="rounded bg-token px-2 py-2"
+          >{{ byte }}</span
+        >
+      </span>
+    </div>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <token-row :data="{ source: '草莓' }"></token-row>
+  </div>
+  <p>
+    <span lang="zh">草</span> is common enough to be on the list.
+    <span lang="zh">莓</span> isn't. Only two of its bytes get glued, so it ends
+    up as two tokens.
+  </p>
+</section>
+
+<section :show="shown === 11" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">Capitals count too</h1>
   <p>To the model, these are three different tokens:</p>
   <ul class="flex flex-col gap-3">
@@ -203,7 +246,7 @@
   </p>
 </section>
 
-<section :show="shown === 10" class="flex flex-col gap-6">
+<section :show="shown === 12" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">The model never sees letters</h1>
   <p>
     How many times does “r” appear in “strawberry”? Easy for you. But this is
@@ -216,7 +259,7 @@
   </p>
 </section>
 
-<section :show="shown === 11" class="flex flex-col gap-6">
+<section :show="shown === 13" class="flex flex-col gap-6">
   <h1 class="text-4xl font-bold">What to remember</h1>
   <ul class="flex flex-col gap-4">
     <li class="border-t border-token pt-4">

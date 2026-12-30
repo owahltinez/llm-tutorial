@@ -39,6 +39,15 @@ startChapter(
     finished: false,
     sentence: "The cat ate my ratatouille",
     spellings: ["cat", "Cat", "CAT"],
+    languages: [
+      { name: "Chinese", lang: "zh", text: "我喜欢猫" },
+      { name: "Japanese", lang: "ja", text: "猫が好きです" },
+      {
+        name: "Korean, which does use spaces",
+        lang: "ko",
+        text: "저는 고양이를 좋아해요",
+      },
+    ],
     visible,
     bytes: (text: string) =>
       Array.from(new TextEncoder().encode(text), (byte) =>
