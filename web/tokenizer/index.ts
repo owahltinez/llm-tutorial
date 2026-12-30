@@ -32,7 +32,7 @@ async function loadTokenizer() {
 
 startChapter(
   {
-    text: "Hello! Tokenizers are fun.",
+    text: "Hello! Tokenizers are fun 🍓",
     word: "strawberry",
     pieces: splitBytes("strawberry"),
     last: null as Merge | null,
