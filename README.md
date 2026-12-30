@@ -47,3 +47,7 @@ The site serves a copy of that license next to the tokenizer's vocabulary.
 
 Most other outputs come from
 [Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B) by Google (Apache 2.0).
+Chapters 9 and 13 also use
+[Olmicro 275M](https://huggingface.co/allenai/olmicro-275m-base) by Ai2, and
+chapter 13 uses [Ouro 1.4B](https://huggingface.co/ByteDance/Ouro-1.4B) by
+ByteDance (both Apache 2.0).
