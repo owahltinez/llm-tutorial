@@ -1,0 +1,246 @@
+<template is="labeled-bar">
+  <div>
+    <p class="flex justify-between gap-4">
+      <span>{{ label }}</span><b class="shrink-0">{{ value }}</b>
+    </p>
+    <div class="h-2 mt-1" aria-hidden="true">
+      <div
+        class="h-2 rounded bg-accent"
+        :attr:style="'width: ' + share * 100 + '%'"
+      ></div>
+    </div>
+  </div>
+</template>
+
+<section :show="shown === 1" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">More steps before writing</h1>
+  <p>
+    Gemma got better answers when it wrote notes first. Each token gets one trip
+    through the blocks, so more tokens mean more trips.
+  </p>
+  <p>But notes are slow. The model has to write them one token at a time.</p>
+  <p>
+    What if a token could make several trips before the model writes anything?
+    That is <b>looping</b>.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Run the same blocks again</h1>
+  <p>
+    Gemma doesn't loop, so this chapter uses Dory 2.0, an open model from
+    NVIDIA. It repeats its middle layers:
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-2 text-center">
+    <p class="rounded-lg bg-token p-2">14 layers</p>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <div class="rounded-lg border-2 border-accent p-4">
+      <p class="font-bold">24 layers</p>
+      <p class="text-base">
+        <span aria-hidden="true">↻</span> run one to four times
+      </p>
+    </div>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <p class="rounded-lg bg-token p-2">14 layers</p>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <p>A guess for the next token</p>
+  </div>
+  <p>
+    With four loops, a token goes through 124 layers. The model only has to
+    store 52.
+  </p>
+  <p class="text-base text-soft">
+    NVIDIA counts attention and the MLP as separate layers.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">One step at a time</h1>
+  <p>Some questions can't be answered in one step:</p>
+  <ol class="rounded-xl bg-panel p-5 font-mono">
+    <li :for="step in steps">{{ step }}</li>
+    <li class="font-bold text-accent">{{ last }} = ?</li>
+  </ol>
+  <p>
+    To get {{ last }}, you need the letter before it, and for that the one
+    before. The answer here is {{ answer }}.
+  </p>
+  <p>
+    We gave Dory {{ questions }} of these, and it had to answer right away. No
+    notes allowed.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Longer chains need more loops</h1>
+  <p>How often Dory was right:</p>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      :for="choice in [4, 6]"
+      :on:click="letters = choice"
+      :attr:aria-pressed="letters === choice"
+      class="rounded-lg border-2 border-token px-4 py-2 aria-pressed:bg-token"
+    >
+      {{ choice }} letters
+    </button>
+  </div>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3" aria-live="polite">
+    <labeled-bar
+      :for="name in ['1 loop', '2 loops', '3 loops', '4 loops']"
+      :data="{
+        label: name,
+        value: $computed(() => percent(chains[letters][$index])),
+        share: $computed(() => chains[letters][$index]),
+      }"
+    ></labeled-bar>
+  </div>
+  <p>
+    With 4 letters, three loops are enough. With 6, even the fourth one helps.
+  </p>
+  <p class="text-base text-soft">
+    Dory saw three solved chains before each question. This is NVIDIA's smaller
+    version, with weights of four bits.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Thinking you can't read</h1>
+  <p>Gemma's notes were words. You could follow them:</p>
+  <p class="rounded-xl bg-panel p-4 font-mono text-base">
+    12 × 10 = 120<br>12 × 5 = 60<br>120 + 60 = 180
+  </p>
+  <p>Between loops, Dory only has the token's row of numbers:</p>
+  <div class="rounded-xl bg-panel p-4 flex flex-col gap-2">
+    <div :for="state in states">
+      <p class="text-base text-soft">After loop {{ $index + 1 }}</p>
+      <p
+        class="grid grid-cols-[1fr_1fr_1fr_1.5rem] text-right text-base font-mono"
+      >
+        <span :for="number in state">{{ number }}</span>
+        <span>…</span>
+      </p>
+    </div>
+  </div>
+  <p>
+    The extra steps happen in {{ width }} numbers like these. They do a similar
+    job as notes, but they aren't words that anyone can read. That is why people
+    call it <b>hidden reasoning</b>.
+  </p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Fewer notes to read</h1>
+  <p>
+    Dory writes notes too, but with more loops it writes less. NVIDIA measured
+    how much text it needed:
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3">
+    <labeled-bar
+      :for="row in [['1 loop', 1], ['2 loops', 0.66], ['3 loops', 0.58], ['4 loops', 0.56]]"
+      :data="{ label: row[0], value: percent(row[1]), share: row[1] }"
+    ></labeled-bar>
+  </div>
+  <p>
+    That saves time. But people also read a model's notes to check what it is up
+    to. Steps done in the loops can't be checked that way.
+  </p>
+  <p class="text-base text-soft">
+    The average of 13 tests in
+    <a
+      class="text-accent underline"
+      href="https://research.nvidia.com/labs/nemotron/dory2.0/"
+      >NVIDIA's article about Dory</a
+    >.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">How worried should we be?</h1>
+  <dl class="flex flex-col gap-4">
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Notes never showed everything</dt>
+      <dd>
+        Anthropic slipped hints into its questions. When Claude 3.7 Sonnet used
+        one, its notes
+        <a
+          class="text-accent underline"
+          href="https://www.anthropic.com/research/reasoning-models-dont-say-think"
+          >mentioned it 25% of the time</a
+        >.
+      </dd>
+    </div>
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Looped models still write notes</dt>
+      <dd>
+        In
+        <a class="text-accent underline" href="https://arxiv.org/abs/2610.02741"
+          >the first study of this</a
+        >, their notes weren't generally worse for checking than those of other
+        models. On some tasks, more loops did make them worse.
+      </dd>
+    </div>
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">The big models are a guess</dt>
+      <dd>
+        GPT-6 Astra is
+        <a
+          class="text-accent underline"
+          href="https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and"
+          >rumored to loop</a
+        >. OpenAI hasn't confirmed it.
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What loops don't do</h1>
+  <dl class="flex flex-col gap-4">
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Teach it more facts</dt>
+      <dd>
+        The weights don't change, so there is no room for more of them. In
+        <a class="text-accent underline" href="https://arxiv.org/abs/2610.12582"
+          >the paper behind Dory</a
+        >, four loops raised the score on a test of facts from 8% to just 9%.
+      </dd>
+    </div>
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Keep helping forever</dt>
+      <dd>
+        We also asked Dory to add up 12 numbers. It got {{ percent(sums[0]) }}
+        right with one loop and {{ percent(sums[2]) }} with three. A fourth loop
+        added nothing.
+      </dd>
+    </div>
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Come for free</dt>
+      <dd>
+        With four loops, a token goes through more than twice as many layers.
+        The cache gets 2.5 times as big.
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      Looping runs the same blocks several times. The model gets more steps
+      without more weights.
+    </li>
+    <li class="border-t border-token pt-4">
+      It helps a lot when each step needs the one before.
+    </li>
+    <li class="border-t border-token pt-4">
+      Those steps are never written as words. That is why they are called hidden
+      reasoning.
+    </li>
+  </ul>
+  <p>
+    Loops add steps, but the cache still grows with every token. The last
+    chapter looks at a way around that.
+  </p>
+</section>

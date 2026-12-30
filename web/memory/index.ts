@@ -1,8 +1,8 @@
-import recorded from "../../src/ideas/recorded.json";
+import recorded from "../../src/memory/recorded.json";
 import { startChapter } from "../chapter";
 import { CHAPTERS } from "../chapters";
 
-const { words, sums, memory, mistralLooksBack } = recorded;
+const { memory, mistralLooksBack } = recorded;
 
 const stop = (text: string, ...paths: string[]) => ({
   text,
@@ -23,16 +23,14 @@ startChapter({
       "mask",
     ),
     stop("Then the block works on each token alone.", "mlp", "experts"),
-    stop("After the last block, one token is chosen.", "blocks", "sampling"),
-    stop("It joins the text, and it all starts again.", "cache"),
+    stop("Block after block, the guess improves.", "blocks", "looping"),
+    stop("After the last block, one token is chosen.", "sampling"),
+    stop("It joins the text, and it all starts again.", "cache", "memory"),
     stop("Training set all the weights.", "training", "assistant"),
   ],
-  words,
-  sums,
   memory,
   mistralLooksBack,
   lookBackCount: mistralLooksBack.filter(Boolean).length,
-  loop: 0,
   // The text length is 2 to this power, so the slider covers short and long.
   power: 14,
   tokens: (power: number) => 2 ** power,

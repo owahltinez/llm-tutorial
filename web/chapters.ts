@@ -49,5 +49,14 @@ export const CHAPTERS: Chapter[] = [
     title: "Mixture of experts",
     about: "Using only part of a big model",
   },
-  { path: "ideas", title: "Newer ideas", about: "Looping and running memory" },
+  {
+    path: "looping",
+    title: "Looping",
+    about: "Extra thinking that isn't written down",
+  },
+  {
+    path: "memory",
+    title: "Running memory",
+    about: "Long texts without a growing cache",
+  },
 ];

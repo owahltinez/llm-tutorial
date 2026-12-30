@@ -25,4 +25,4 @@ const vocabulary = {
   ),
 };
 await Bun.write(`${OUT}/vocabulary.json`, JSON.stringify(vocabulary));
-await Bun.write(`${OUT}/LICENSE.md`, await download("LICENSE.md"));
+await Bun.write(`${OUT}/LICENSE.txt`, await download("LICENSE.md"));

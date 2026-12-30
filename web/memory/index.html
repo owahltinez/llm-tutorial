@@ -1,0 +1,193 @@
+<template is="labeled-bar">
+  <div>
+    <p class="flex justify-between gap-4">
+      <span>{{ label }}</span><b class="shrink-0">{{ value }}</b>
+    </p>
+    <div class="h-2 mt-1" aria-hidden="true">
+      <div
+        class="h-2 rounded bg-accent"
+        :attr:style="'width: ' + share * 100 + '%'"
+      ></div>
+    </div>
+  </div>
+</template>
+
+<section :show="shown === 1" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The cache keeps growing</h1>
+  <p>
+    The cache stores a key and a value for every token, so long chats stay fast.
+    But the longer the text, the more memory it takes.
+  </p>
+  <p>
+    Gemma saves space: only 3 of its 35 blocks keep every token. Those 3 still
+    grow with the text.
+  </p>
+  <p>Some newer models have blocks that need no cache at all.</p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Keep a summary instead</h1>
+  <p>
+    A block with <b>running memory</b> has no cache. It keeps one grid of
+    numbers, like a summary of the text so far. Each new token fades some of it
+    and writes something new, but the grid never grows.
+  </p>
+  <label class="flex flex-col gap-2">
+    <span
+      >One block's memory after <b>{{ number(tokens(power)) }} tokens</b>:</span
+    >
+    <input
+      type="range"
+      min="6"
+      max="16"
+      :bind="power"
+      :attr:aria-valuetext="number(tokens(power)) + ' tokens'"
+      class="w-full"
+      style="accent-color: var(--color-accent);"
+    >
+  </label>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3" aria-live="polite">
+    <labeled-bar
+      :data="{
+        label: 'With a cache',
+        value: $computed(() => megabytes(tokens(power) * memory.bytesPerToken)),
+        share: $computed(() => tokens(power) / memory.context),
+      }"
+    ></labeled-bar>
+    <labeled-bar
+      :data="{
+        label: 'With running memory',
+        value: megabytes(memory.summaryBytes),
+        share: memory.summaryBytes / memory.bytesPerToken / memory.context,
+      }"
+    ></labeled-bar>
+  </div>
+  <p class="text-base text-soft">
+    Measured in Olmicro 275M, a small open model from Ai2. It has both kinds of
+    block. Gemma has no running memory.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Summaries lose details</h1>
+  <p>
+    We told Olmicro “My dog's name is Rosie”, added a piece of Alice in
+    Wonderland, and asked for the name. It was always right.
+  </p>
+  <p>
+    Then we deleted that sentence from the cache, so only the running memory
+    could know:
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-3">
+    <labeled-bar
+      :for="row in memory.recall"
+      :data="{
+        label: number(row.distance) + ' tokens later',
+        value: percent(row.summaryOnly) + ' right',
+        share: row.summaryOnly,
+      }"
+    ></labeled-bar>
+  </div>
+  <p>
+    The grid has a fixed size, so new text pushes out old details. Other models
+    may forget faster or slower.
+  </p>
+  <p class="text-base text-soft">
+    {{ memory.trials }} tries for each length, with {{ memory.trials / 4 }}
+    names.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">So models use both</h1>
+  <p>
+    Mistral 5 Nano, from the chapter about experts, has {{
+    mistralLooksBack.length }} blocks. This is their order, row by row:
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <div class="grid grid-cols-10 gap-2" aria-hidden="true">
+      <span
+        :for="looksBack in mistralLooksBack"
+        class="h-8 rounded"
+        :class="looksBack ? 'bg-accent' : 'bg-token'"
+      ></span>
+    </div>
+    <ul class="flex flex-col gap-2 text-base">
+      <li class="flex items-center gap-3">
+        <span class="w-4 h-4 rounded bg-token" aria-hidden="true"></span>
+        {{ mistralLooksBack.length - lookBackCount }} have running memory
+      </li>
+      <li class="flex items-center gap-3">
+        <span class="w-4 h-4 rounded bg-accent" aria-hidden="true"></span>
+        {{ lookBackCount }} look back, with a cache
+      </li>
+    </ul>
+  </div>
+  <p>
+    Most blocks keep a small summary. A few keep a cache, so exact details can
+    still be found.
+  </p>
+  <p>
+    Dory, from the last chapter, does this too. It has 23 layers with running
+    memory and 6 that look back.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What we know so far</h1>
+  <dl class="flex flex-col gap-4">
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Tested by several teams</dt>
+      <dd>Running memory alone is bad at exact details.</dd>
+    </div>
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Promising</dt>
+      <dd>
+        In one careful comparison, a model with both kinds of block beat a very
+        similar one without running memory.
+      </dd>
+    </div>
+    <div class="border-t border-token pt-4">
+      <dt class="font-bold">Not known yet</dt>
+      <dd>How many blocks should look back.</dd>
+    </div>
+  </dl>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The full path</h1>
+  <p>How your text gets its next word, chapter by chapter:</p>
+  <ol class="flex flex-col">
+    <li :for="stop in path" class="border-t border-token py-2">
+      <p>{{ stop.text }}</p>
+      <p class="flex flex-wrap gap-4 text-base">
+        <a
+          :for="chapter in stop.chapters"
+          href="./"
+          :attr:href="'../' + chapter.path + '/'"
+          class="py-1 text-accent"
+          >{{ chapter.title }}</a
+        >
+      </p>
+    </li>
+  </ol>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      Running memory is a summary that never grows.
+    </li>
+    <li class="border-t border-token pt-4">
+      It saves a lot of memory, but it loses details.
+    </li>
+    <li class="border-t border-token pt-4">
+      So models that use it keep a few blocks that look back.
+    </li>
+  </ul>
+  <p>
+    That was the last chapter. You have followed a piece of text all the way
+    from tokens to the next word.
+  </p>
+</section>
