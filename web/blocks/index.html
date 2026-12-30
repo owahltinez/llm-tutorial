@@ -1,3 +1,275 @@
+<template is="guess-list">
+  <ol class="flex flex-col gap-3" aria-live="polite">
+    <li :for="guess in guesses" class="flex items-center gap-3">
+      <span class="w-32 shrink-0 font-mono">{{ visible(guess.text) }}</span>
+      <span class="flex-1" aria-hidden="true">
+        <span
+          class="block h-3 rounded bg-accent"
+          :attr:style="'width: ' + guess.percent + '%'"
+        ></span>
+      </span>
+      <span class="w-16 text-right">{{ percent(guess.percent) }}</span>
+    </li>
+  </ol>
+</template>
+
 <section :show="shown === 1" class="flex flex-col gap-6">
-  <h1 class="text-4xl font-bold">Coming soon</h1>
+  <h1 class="text-4xl font-bold">One round is not enough</h1>
+  <p>
+    Attention lets a word gather information from other words. The MLP then
+    works on what was gathered. What if the model stopped there?
+  </p>
+  <div class="rounded-xl bg-panel p-5 flex flex-col gap-4">
+    <p class="text-2xl">The chemical symbol for gold is&nbsp;…</p>
+    <p>
+      <span class="block text-base text-soft">Best guess after one round</span>
+      <b class="font-mono">{{ visible(after[0][0].text) }}</b>, {{
+      percent(after[0][0].percent) }}
+    </p>
+    <p>
+      <span class="block text-base text-soft"
+        >Best guess after {{ blocks }} rounds</span
+      >
+      <b class="font-mono text-accent"
+        >{{ visible(after[blocks - 1][0].text) }}</b
+      >, {{ percent(after[blocks - 1][0].percent) }}
+    </p>
+  </div>
+  <p>So the model repeats the same two steps {{ blocks }} times.</p>
+  <p class="text-base text-soft">
+    All results in this chapter are recorded from Gemma 4 E2B. ␣ marks a space.
+  </p>
+</section>
+
+<section :show="shown === 2" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Two steps make a block</h1>
+  <p>
+    Attention followed by an MLP is called a <b>block</b>, or a layer. The
+    output of one block is the input of the next.
+  </p>
+  <div class="flex flex-col items-center gap-2 text-center">
+    <div class="w-full rounded-xl bg-panel p-4 flex flex-col gap-2">
+      <p class="text-base text-soft">Block 1</p>
+      <p class="rounded-lg bg-token p-3">
+        <b>Attention</b>
+        <span class="block text-base">look at the other words</span>
+      </p>
+      <p class="rounded-lg bg-token p-3">
+        <b>MLP</b>
+        <span class="block text-base">work on each word alone</span>
+      </p>
+    </div>
+    <p class="text-soft" aria-hidden="true">↓</p>
+    <p class="w-full rounded-xl bg-panel p-3">Block 2</p>
+    <p class="text-soft">… up to block {{ blocks }}</p>
+  </div>
+  <p>
+    The blocks are built almost alike, but each has its own weights, so each one
+    does something different.
+  </p>
+</section>
+
+<section :show="shown === 3" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Each step adds</h1>
+  <p>
+    A block doesn't replace the numbers it gets. Attention adds its result to
+    them, and then the MLP adds its own.
+  </p>
+  <table class="w-full rounded-xl bg-panel text-right">
+    <tbody>
+      <tr
+        :for="row in sums"
+        :class="row.name === 'New total' ? 'font-bold text-accent' : ''"
+      >
+        <th scope="row" class="py-2 px-3 text-left text-base whitespace-nowrap">
+          {{ row.name }}
+        </th>
+        <td :for="number in row.numbers" class="py-2 pr-3 font-mono text-sm">
+          {{ decimal(number) }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="text-base text-soft">
+    The first 4 of the {{ number(width) }} numbers for “is”, in block {{
+    shownBlock }}. The extra input is a small one that this model looks up for
+    each token.
+  </p>
+  <p>
+    So each word has a running total, and every block adds to it. The usual name
+    for it is the <b>residual stream</b>.
+  </p>
+</section>
+
+<section :show="shown === 4" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Keeping the size steady</h1>
+  <p>
+    All that adding changes how big the numbers are. This is their typical size
+    for “is”, going into each block:
+  </p>
+  <figure class="rounded-xl bg-panel p-4">
+    <div
+      class="flex items-end gap-0.5 h-32"
+      role="img"
+      :attr:aria-label="'Bar chart of the typical size going into each block. It moves between ' + decimal(smallest) + ' and ' + decimal(largest) + '.'"
+    >
+      <span
+        :for="size in sizes"
+        class="flex-1 rounded-t bg-accent"
+        :attr:style="'height: ' + size / largest * 100 + '%'"
+        :attr:title="'Block ' + ($index + 1) + ': ' + decimal(size)"
+      ></span>
+    </div>
+    <figcaption class="flex justify-between pt-2 text-base">
+      <span>Block 1</span>
+      <span>Block {{ blocks }}</span>
+    </figcaption>
+  </figure>
+  <p>
+    It goes from {{ decimal(smallest) }} to {{ decimal(largest) }}. So before
+    each step, the model makes a copy of the total, scaled to a typical size of
+    1. The step reads the copy, and its result is added to the original.
+  </p>
+  <p>This is called <b>normalization</b>.</p>
+  <p class="text-base text-soft">
+    This model also shrinks the total at the end of each block, multiplying it
+    by a learned number between {{ scales.least }} and {{ scales.most }}.
+  </p>
+</section>
+
+<section :show="shown === 5" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Peeking at the total</h1>
+  <p>
+    After block {{ blocks }}, the model turns the last word's total into a score
+    for every token in its list. That is its guess for the next word.
+  </p>
+  <p>
+    But the total is a row of {{ number(width) }} numbers after every block. So
+    we can do that final step early:
+  </p>
+  <ul class="rounded-xl bg-panel p-5 flex flex-col gap-3">
+    <li class="flex justify-between">
+      <span>After block 1</span><span>What would it say?</span>
+    </li>
+    <li class="flex justify-between">
+      <span>After block 2</span><span>And now?</span>
+    </li>
+    <li class="text-soft">…</li>
+    <li class="flex justify-between">
+      <span>After block {{ blocks }}</span><span>The actual guess</span>
+    </li>
+  </ul>
+  <p>
+    The model never does this. We are peeking, using a step that was made for
+    the end. Early on, expect nonsense.
+  </p>
+</section>
+
+<section :show="shown === 6" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Watch the guess form</h1>
+  <p class="text-2xl">The chemical symbol for gold is&nbsp;…</p>
+  <label class="flex flex-col gap-2">
+    <span>Peek after block <b>{{ peeked }}</b> of {{ blocks }}</span>
+    <input
+      type="range"
+      min="1"
+      :attr:max="blocks"
+      :bind="peeked"
+      class="w-full"
+      style="accent-color: var(--color-accent);"
+    >
+  </label>
+  <div class="rounded-xl bg-panel p-5">
+    <guess-list
+      :data="{ guesses: $computed(() => after[peeked - 1]) }"
+    ></guess-list>
+  </div>
+  <p>
+    Go slowly from 26 on. First comes “gold” itself, in several languages, and
+    then its symbol.
+  </p>
+</section>
+
+<section :show="shown === 7" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">The answer shows up late</h1>
+  <p>How likely “␣Au” looks when we peek after each block:</p>
+  <figure class="rounded-xl bg-panel p-4">
+    <div
+      class="flex items-end gap-0.5 h-40"
+      role="img"
+      :attr:aria-label="'Bar chart. Au stays near 0% for most blocks, then climbs to ' + percent(answer[blocks - 1]) + ' after the last one.'"
+    >
+      <span
+        :for="value in answer"
+        class="flex-1 rounded-t bg-accent min-h-px"
+        :attr:style="'height: ' + value + '%'"
+        :attr:title="'After block ' + ($index + 1) + ': ' + percent(value)"
+      ></span>
+    </div>
+    <figcaption class="flex justify-between pt-2 text-base">
+      <span>Block 1</span>
+      <span>Block {{ blocks }}</span>
+    </figcaption>
+  </figure>
+  <ul class="flex flex-col gap-1">
+    <li
+      :for="block in [blocks - 10, blocks - 5, blocks - 1, blocks]"
+      class="flex justify-between"
+    >
+      <span>After block {{ block }}</span>
+      <b>{{ percent(answer[block - 1]) }}</b>
+    </li>
+  </ul>
+  <p>
+    That doesn't mean the early blocks are idle. Their work is just not in a
+    form that our peeking can read.
+  </p>
+</section>
+
+<section :show="shown === 8" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">Leave one block out</h1>
+  <p>
+    Blocks add to the total instead of replacing it. So we can throw away what
+    one block did, and the others still have something to work with.
+  </p>
+  <label class="flex flex-col gap-2">
+    <span>Without block <b>{{ removed }}</b></span>
+    <input
+      type="range"
+      min="1"
+      :attr:max="blocks"
+      :bind="removed"
+      class="w-full"
+      style="accent-color: var(--color-accent);"
+    >
+  </label>
+  <div class="rounded-xl bg-panel p-5">
+    <guess-list
+      :data="{ guesses: $computed(() => without[removed - 1]) }"
+    ></guess-list>
+  </div>
+  <p>
+    “␣Au” stays the best guess in {{ stillRight }} of the {{ blocks }} cases.
+    Now try 5. Peeking there showed nonsense, but without it the answer is gone.
+  </p>
+</section>
+
+<section :show="shown === 9" class="flex flex-col gap-6">
+  <h1 class="text-4xl font-bold">What to remember</h1>
+  <ul class="flex flex-col gap-4">
+    <li class="border-t border-token pt-4">
+      A block is attention plus an MLP. This model has {{ blocks }} of them in a
+      row.
+    </li>
+    <li class="border-t border-token pt-4">
+      Each block adds to a running total instead of replacing it.
+    </li>
+    <li class="border-t border-token pt-4">
+      In our example, the answer only became visible in the last few blocks.
+    </li>
+  </ul>
+  <p>
+    The model ends with a percentage for every token. How does it choose one?
+    That is the next chapter: choosing a word.
+  </p>
 </section>
